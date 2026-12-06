@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { buildWordSearchGrid } from "@/lib/games/wordsearch";
 import type { WordSearchRound } from "@/content/games/schema";
 
@@ -15,7 +15,6 @@ interface Selection {
 }
 
 export function WordSearchGame({ round, seed }: WordSearchGameProps) {
-  const [mounted, setMounted] = useState(false);
   const [start, setStart] = useState<Selection | null>(null);
   const [found, setFound] = useState<Set<string>>(new Set());
 
@@ -23,12 +22,6 @@ export function WordSearchGame({ round, seed }: WordSearchGameProps) {
     const size = 9;
     return buildWordSearchGrid(round.words, size, `${seed}:${round.title}`);
   }, [round, seed]);
-
-  useEffect(() => setMounted(true), []);
-
-  function inBounds(r: number, c: number) {
-    return r >= 0 && r < board.size && c >= 0 && c < board.size;
-  }
 
   function tap(r: number, c: number) {
     if (!start) {
@@ -63,8 +56,6 @@ export function WordSearchGame({ round, seed }: WordSearchGameProps) {
     }
     setStart(null);
   }
-
-  if (!mounted) return <div className="text-sm text-stone-500">Loading…</div>;
 
   const done = found.size === board.placements.length;
   const lost = board.omitted.length > 0;

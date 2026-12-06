@@ -10,10 +10,16 @@ interface ScrambleGameProps {
   seed: string;
 }
 
+function tilesFor(item: ScrambleRound["items"][number], seed: string, index: number): string[] {
+  return shuffleWithSeed(item.de.split(""), `${seed}:${item.de}:${index}`).items;
+}
+
 export function ScrambleGame({ round, seed }: ScrambleGameProps) {
-  const [mounted, setMounted] = useState(false);
+  const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
-  const [tiles, setTiles] = useState<string[]>([]);
+  const [tiles, setTiles] = useState<string[]>(() =>
+    round.items[0] ? tilesFor(round.items[0], seed, 0) : [],
+  );
   const [chosen, setChosen] = useState<number[]>([]);
   const [secondsLeft, setSecondsLeft] = useState(round.items[0]?.timeLimit ?? 30);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "timeout">("playing");
@@ -22,19 +28,19 @@ export function ScrambleGame({ round, seed }: ScrambleGameProps) {
 
   const item = round.items[index];
 
-  useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    if (!mounted || done) return;
-    const scrambled = shuffleWithSeed(item.de.split(""), `${seed}:${item.de}:${index}`).items;
-    setTiles(scrambled);
+  function startWord(nextIndex: number) {
+    const nextItem = round.items[nextIndex];
+    if (!nextItem) return;
+    setStarted(true);
+    setIndex(nextIndex);
+    setTiles(tilesFor(nextItem, seed, nextIndex));
     setChosen([]);
-    setSecondsLeft(item.timeLimit ?? 30);
+    setSecondsLeft(nextItem.timeLimit ?? 30);
     setStatus("playing");
-  }, [mounted, index, item, seed, done]);
+  }
 
   useEffect(() => {
-    if (status !== "playing" || done) return;
+    if (!started || status !== "playing" || done) return;
     const timer = setInterval(() => {
       setSecondsLeft((s) => {
         if (s <= 1) {
@@ -46,7 +52,7 @@ export function ScrambleGame({ round, seed }: ScrambleGameProps) {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [status, done, index]);
+  }, [started, status, done, index]);
 
   function tileFor(i: number) {
     return tiles[i];
@@ -76,16 +82,14 @@ export function ScrambleGame({ round, seed }: ScrambleGameProps) {
       setDone(true);
       return;
     }
-    setIndex((i) => i + 1);
+    startWord(index + 1);
   }
 
   function retry() {
-    setIndex(0);
     setScore(0);
     setDone(false);
+    startWord(0);
   }
-
-  if (!mounted) return <div className="text-sm text-stone-500">Loading…</div>;
 
   if (done) {
     return (
@@ -104,6 +108,26 @@ export function ScrambleGame({ round, seed }: ScrambleGameProps) {
           className="mt-3 rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
         >
           Play again
+        </button>
+      </div>
+    );
+  }
+
+  if (!started) {
+    return (
+      <div>
+        <h3 className="text-base font-semibold text-stone-900">{round.title}</h3>
+        <p className="mt-1 text-sm text-stone-600">{round.instruction}</p>
+        <p className="mt-2 text-sm text-stone-500">
+          {round.items.length} words, {round.items[0]?.timeLimit ?? 30} Sekunden
+          pro Wort.
+        </p>
+        <button
+          type="button"
+          onClick={() => startWord(0)}
+          className="mt-4 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        >
+          Runde starten
         </button>
       </div>
     );
