@@ -45,3 +45,6 @@ Plan: `tasks/a1-completeness-plan.md`.
 - [x] Task 12: Add `/exam/sprechen` three-part speaking simulation with rubric
 - [x] Task 13: Fix the `/practice` and `/exam/sprechen` hydration mismatch
 - [x] Task 14: Improve the mobile header and verify mobile layouts
+- [x] Task 15: Add the seven-lesson A1 Quiz Arena for greetings, time, sentence structures, and all four skills
+- [x] Task 16: Fix all React hook lint errors and timed-round start behaviour in the games
+- [x] Task 17: Run the full gate and push the branch
