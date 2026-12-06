@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam01: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Liebe Anna, ich habe am Freitag um 15 Uhr einen Termin beim Zahnarzt. Bitte bring deine Versicherungskarte mit, ohne Karte geht es nicht. Danach gehen wir zusammen ins Sprachzentrum. Viele Grüße, Petra",
+      "Sprachzentrum am Park: Neuer Standort Beethovenstraße 23. Deutschkurs A1, montags und mittwochs von 9 bis 11 Uhr, Beginn am Montag. Anmeldung sofort im Büro oder online möglich.",
+      [
+        "Rauchen verboten",
+        "Bücherei: Mo-Fr 10-18 Uhr, Sa 10-13 Uhr",
+        "Kartenzahlung möglich",
+        "Öffentlicher Parkplatz",
+        "Kursraum: 2. Etage",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam01: Lesson = {
       ["Bitte schön.", "Tut mir leid.", "Gute Nacht."],
       0,
       "Auf 'Danke' antwortet man mit 'Bitte schön'.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie können am Samstag nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin Frau Berger.",
+      [
+        "Sagen Sie, dass Sie nicht kommen können.",
+        "Nennen Sie den Grund.",
+        "Fragen Sie nach den Hausaufgaben.",
+      ],
+      "Liebe Frau Berger, leider kann ich am Samstag nicht zum Deutschkurs kommen. Ich muss arbeiten. Können Sie mir bitte die Hausaufgaben schicken? Viele Grüße, Anna Weber",
     ),
   ],
 };

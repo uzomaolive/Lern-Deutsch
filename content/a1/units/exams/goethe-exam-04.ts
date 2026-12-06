@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam04: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Wir suchen eine Verkäuferin in Vollzeit ab sofort. Erfahrung im Verkauf erforderlich. Arbeitsplatz: Berlin. Bewerbung per E-Mail an bewerbung@sonne.de.",
+      "Über uns: Die Firma Sonne hat 40 Mitarbeiter. Wir arbeiten im Büro und im Verkauf. Die Arbeitszeiten sind flexibel.",
+      [
+        "Mitarbeitereingang im Hof",
+        "Parken nur für Kunden",
+        "Pausenraum 1. Etage",
+        "Personalabteilung Mo-Fr 8-16 Uhr",
+        "Rauchen verboten",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -152,7 +165,7 @@ export const goetheExam04: Lesson = {
     readRF(2, "Die Stelle ist in Vollzeit.", true,
       "Die Anzeige sagt: Vollzeit ab sofort."),
     readRF(3, "Erfahrung ist nicht nötig.", false,
-      "Die Anzeige sagt: Erfahrung im Verkauf erwünscht."),
+      "Die Anzeige sagt: Erfahrung im Verkauf erforderlich."),
     readRF(4, "Die Bewerbung soll per E-Mail geschickt werden.", true,
       "Die Anzeige sagt: Bewerbung per E-Mail an bewerbung@sonne.de."),
     readRF(5, "Der Arbeitsplatz ist in München.", false,
@@ -269,6 +282,18 @@ export const goetheExam04: Lesson = {
       ["Ja, ich kann um 7 Uhr kommen.", "Nein, ich habe keine Zeit, und das bleibt so.", "Bitte schön."],
       0,
       "Auf eine Frage antwortet man mit Ja oder Nein und einer Information.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie bewerben sich um die Stelle als Verkäuferin. Schreiben Sie eine E-Mail an die Firma Sonne.",
+      [
+        "Sagen Sie, für welche Stelle Sie sich bewerben.",
+        "Nennen Sie Ihre Erfahrung im Verkauf.",
+        "Sagen Sie, ab wann Sie anfangen können.",
+      ],
+      "Guten Tag, ich möchte mich um die Stelle als Verkäuferin bewerben. Ich habe zwei Jahre im Supermarkt gearbeitet. Ich kann ab sofort anfangen. Viele Grüße, Anna Weber",
     ),
   ],
 };

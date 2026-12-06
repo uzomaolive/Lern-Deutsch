@@ -7,6 +7,7 @@ import { wortschatzSZ } from "./wortschatz-s-z";
 import { wortschatzWortgruppen } from "./wortschatz-wortgruppen";
 import { wortschatzWiederholung1 } from "./wortschatz-wiederholung-1";
 import { wortschatzWiederholung2 } from "./wortschatz-wiederholung-2";
+import { wortschatzErgaenzung } from "./wortschatz-ergaenzung";
 
 export const wortschatz: Unit = {
   id: "wortschatz",
@@ -21,5 +22,6 @@ export const wortschatz: Unit = {
     wortschatzWortgruppen,
     wortschatzWiederholung1,
     wortschatzWiederholung2,
+    wortschatzErgaenzung,
   ],
 };

@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam02: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Wochenmarkt am Marktplatz: Jeden Samstag von 8 bis 13 Uhr. Frisches Obst und Gemüse, Blumen und Brot. Heute: Äpfel 1,99 Euro das Kilo.",
+      "Restaurant zur Linde: Mittagsmenü Montag bis Freitag, 12 bis 14 Uhr. Lieferung frei Haus ab 15 Euro. Bäckerei Krone: täglich geöffnet, auch sonntags ab 7 Uhr.",
+      [
+        "Kaffee 2,50 Euro",
+        "Milch im Angebot, solange der Vorrat reicht",
+        "Eingang an der Ecke",
+        "Kartenzahlung ab 5 Euro",
+        "Öffnungszeiten: Mo-Fr 8-18 Uhr, Sa 8-14 Uhr",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam02: Lesson = {
       ["Danke, gleichfalls!", "Bitte sehr!", "Tut mir leid!"],
       0,
       "Auf 'Guten Appetit' antwortet man mit 'Danke, gleichfalls'.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie möchten einen Tisch im Restaurant zur Linde reservieren. Schreiben Sie eine E-Mail an das Restaurant.",
+      [
+        "Nennen Sie Datum und Uhrzeit.",
+        "Sagen Sie, wie viele Personen kommen.",
+        "Fragen Sie nach dem Mittagsmenü.",
+      ],
+      "Guten Tag, ich möchte einen Tisch für vier Personen am Samstag um 19 Uhr reservieren. Haben Sie noch einen Tisch frei? Gibt es am Samstag ein Mittagsmenü? Viele Grüße, Anna Weber",
     ),
   ],
 };

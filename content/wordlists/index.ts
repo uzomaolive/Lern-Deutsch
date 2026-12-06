@@ -755,6 +755,7 @@ const WORTLISTE_LESSONS = [
   "wortschatz-j-m",
   "wortschatz-n-r",
   "wortschatz-s-z",
+  "wortschatz-goethe-komplett",
 ];
 
 const goetheVocab = WORTLISTE_LESSONS.flatMap(lessonVocab);
@@ -769,30 +770,49 @@ function isVerb(item: { de: string; part?: string }): boolean {
 }
 
 function isAdjective(item: { de: string; part?: string }): boolean {
-  return /^adj/i.test(item.part ?? "");
+  return /^(adj|adv)/i.test(item.part ?? "");
+}
+
+function dedupeByGerman(entries: WordListEntry[]): WordListEntry[] {
+  const seen = new Set<string>();
+  const sortKey = (entry: WordListEntry) =>
+    entry.de.replace(/^(der|die|das)\s+/i, "").toLowerCase();
+  return entries
+    .filter((entry) => {
+      if (seen.has(entry.de)) return false;
+      seen.add(entry.de);
+      return true;
+    })
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), "de"));
 }
 
 for (const list of wordLists) {
   if (list.id === "goethe-a1-nouns") {
-    list.words = goetheVocab
-      .filter(isNoun)
-      .filter((item) => item.en.length > 0)
-      .map((item) => ({
-        de: item.de,
-        en: item.en,
-        part: item.part,
-        plural: item.plural,
-      }));
+    list.words = dedupeByGerman(
+      goetheVocab
+        .filter(isNoun)
+        .filter((item) => item.en.length > 0)
+        .map((item) => ({
+          de: item.de,
+          en: item.en,
+          part: item.part,
+          plural: item.plural,
+        })),
+    );
   }
   if (list.id === "goethe-a1-verbs") {
-    list.words = goetheVocab
-      .filter(isVerb)
-      .map((item) => ({ de: item.de, en: item.en, part: item.part }));
+    list.words = dedupeByGerman(
+      goetheVocab
+        .filter(isVerb)
+        .map((item) => ({ de: item.de, en: item.en, part: item.part })),
+    );
   }
   if (list.id === "goethe-a1-adjectives") {
-    list.words = goetheVocab
-      .filter(isAdjective)
-      .map((item) => ({ de: item.de, en: item.en, part: item.part }));
+    list.words = dedupeByGerman(
+      goetheVocab
+        .filter(isAdjective)
+        .map((item) => ({ de: item.de, en: item.en, part: item.part })),
+    );
   }
 }
 
@@ -1095,7 +1115,7 @@ for (const list of wordLists) {
     fillByKeywords(list, ["to "], 200);
   }
   if (list.id === "goethe-a1-adjectives") {
-    fillByKeywords(list, ["the "], 200);
+    list.title = "Goethe A1 Adjectives & Adverbs";
   }
   if (list.category === "topic") {
     const keywords = TOPIC_KEYWORDS[list.id] ?? [];

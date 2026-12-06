@@ -13,12 +13,14 @@ import { goetheExam10 } from "./exams/goethe-exam-10";
 import { goetheSchreiben30 } from "./exams/goethe-schreiben-30";
 import { goetheFreiesSchreiben } from "./exams/goethe-freies-schreiben";
 import { goetheSprechen30 } from "./exams/goethe-sprechen-30";
+import { goetheGuide } from "./exams/goethe-guide";
 
 export const examPrep: Unit = {
   id: "exam-prep",
   title: "Exam Prep",
   theme: "Prüfungsvorbereitung: Prüfungen im Originalformat",
   lessons: [
+    goetheGuide,
     goetheExam01,
     goetheExam02,
     goetheExam03,
