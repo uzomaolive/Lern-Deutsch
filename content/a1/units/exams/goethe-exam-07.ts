@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam07: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Zug nach München: ab 8:15 Uhr, Gleis 7, an 12:15 Uhr, umsteigen in Nürnberg, kein Speisewagen.",
+      "Am Schalter erhalten Sie Fahrkarten. Sonntags ist der Schalter geschlossen, der Automat ist immer offen.",
+      [
+        "Rauchen auf dem Bahnsteig verboten",
+        "Aufzug außer Betrieb",
+        "Fahrkarten auch am Automaten",
+        "Parkplatz für Hotelgäste",
+        "Taxistand vor dem Terminal",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam07: Lesson = {
       ["Ja, gern. Am Fenster ist es schön.", "Nein, ich habe kein Fenster.", "Ich heiße Anna."],
       0,
       "Auf eine Frage mit Präferenz antworten.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie planen eine Reise nach Berlin. Schreiben Sie eine E-Mail an das Hotel.",
+      [
+        "Sagen Sie, welches Zimmer Sie möchten.",
+        "Nennen Sie Anreise und Abreise.",
+        "Fragen Sie nach dem Frühstück.",
+      ],
+      "Guten Tag, ich möchte ein Einzelzimmer für drei Nächte buchen. Ich komme am Freitag und fahre am Montag. Ist das Frühstück im Preis enthalten? Viele Grüße, Anna Weber",
     ),
   ],
 };

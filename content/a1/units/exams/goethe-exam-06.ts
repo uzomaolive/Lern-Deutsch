@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam06: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Praxis Dr. Berger: Öffnungszeiten Montag bis Freitag 8 bis 18 Uhr, Mittwoch nur bis 12 Uhr. Samstag und Sonntag geschlossen. Behandlung nur nach Terminvereinbarung. Notfall: 112.",
+      "Im Notfall rufen Sie 112 an. Die nächste Apotheke ist die Apotheke am Markt.",
+      [
+        "Bitte leise sein",
+        "Rezepte bitte hier abgeben",
+        "Sprechstunde ohne Termin am Morgen",
+        "Etikett: 2x täglich",
+        "Aufzug zur 2. Etage",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -183,7 +196,7 @@ export const goetheExam06: Lesson = {
     // ---------- Lesen, Teil 3: Aufgaben 11-15 (Richtig/Falsch) ----------
     readRF(11, "Im Wartezimmer muss man ruhig sein.", true,
       "Das Schild sagt: Bitte leise sein."),
-    readRF(12, "Das Rezept muss in der Apotheke vorgelegt werden.", true,
+    readRF(12, "Das Rezept muss an der Rezeption abgegeben werden.", true,
       "Das Schild sagt: Rezepte bitte hier abgeben."),
     readRF(13, "Die Sprechstunde ist nur nach Termin.", false,
       "Das Schild sagt: Sprechstunde ohne Termin am Morgen."),
@@ -269,6 +282,18 @@ export const goetheExam06: Lesson = {
       ["Ja, gern. Um wie viel Uhr?", "Nein, ich habe keinen Hunger.", "Bitte schön."],
       0,
       "Eine Frage beantworten: Ja, gern. Um wie viel Uhr?",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie sind krank und können nicht zur Arbeit kommen. Schreiben Sie eine E-Mail an Ihren Chef Herrn Krause.",
+      [
+        "Sagen Sie, dass Sie krank sind.",
+        "Nennen Sie den Grund.",
+        "Sagen Sie, wann Sie wieder kommen.",
+      ],
+      "Guten Tag Herr Krause, ich bin krank und kann heute nicht zur Arbeit kommen. Ich habe Fieber. Morgen habe ich einen Termin beim Arzt. Viele Grüße, Anna Weber",
     ),
   ],
 };

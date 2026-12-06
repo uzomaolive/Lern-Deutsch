@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { randomTopic, topicsForLevel } from "@/content/practice";
 import type { SpeakingTopic } from "@/content/practice/schema";
@@ -10,6 +11,7 @@ import { PrepTimer } from "./PrepTimer";
 import { FeedbackReport } from "./FeedbackReport";
 import { useSpeechRecognition } from "./useSpeechRecognition";
 import { useMediaRecorder } from "./useMediaRecorder";
+import { useMounted } from "@/hooks/useMounted";
 
 type Phase = "setup" | "prep" | "speak" | "feedback";
 
@@ -34,6 +36,7 @@ export function SpeakingPractice() {
 
   const recognition = useSpeechRecognition();
   const recorder = useMediaRecorder();
+  const mounted = useMounted();
 
   const bank = topicsForLevel(level);
 
@@ -91,8 +94,13 @@ export function SpeakingPractice() {
         Minute. Die Auswertung zeigt Ihnen, welche Vorgaben Sie verwendet
         haben. Alles bleibt auf Ihrem Gerät.
       </p>
+      <p className="mt-2 text-sm">
+        <Link href="/exam/sprechen" className="text-amber-700 hover:underline">
+          Oder die komplette Goethe-A1-Sprechprüfung in drei Teilen üben.
+        </Link>
+      </p>
 
-      {!recognition.supported ? (
+      {mounted && !recognition.supported ? (
         <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           Hinweis: Ihr Browser unterstützt keine Spracherkennung. Sie können
           üben und Ihre Aufnahme anhören, die automatische Auswertung ist

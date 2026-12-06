@@ -69,7 +69,7 @@ export const wortschatzSZ: Lesson = {
     { id: "w055", de: "sicher", en: "safe, certain", part: "adjective", audio: true },
     { id: "w056", de: "die Sicherheit", en: "the safety, the security", part: "noun f.", audio: true },
     { id: "w057", de: "sie", en: "she, they", part: "pronoun", audio: true },
-    { id: "w058", de: "Sie", en: "you (formal)", part: "noun m.", audio: true },
+    { id: "w058", de: "Sie", en: "you (formal)", part: "pronoun", audio: true },
     { id: "w059", de: "sofort", en: "immediately", part: "adverb", audio: true },
     { id: "w060", de: "sogar", en: "even", part: "adverb", audio: true },
     { id: "w061", de: "der Sohn", en: "the son", part: "noun m.", audio: true },

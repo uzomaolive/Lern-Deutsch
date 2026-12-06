@@ -53,30 +53,26 @@ interface WordleGameProps {
   seed: string;
 }
 
+function wordAt(round: WordleRound, seed: string, playIndex: number): string {
+  return shuffleWithSeed(round.words, `${seed}:${playIndex}`).items[0].toLowerCase();
+}
+
 export function WordleGame({ round, seed }: WordleGameProps) {
-  const [mounted, setMounted] = useState(false);
-  const [target, setTarget] = useState("");
+  const initialPlays = round.plays ?? 1;
+  const [target, setTarget] = useState(() => wordAt(round, seed, initialPlays));
   const [guesses, setGuesses] = useState<string[]>([]);
   const [current, setCurrent] = useState("");
-  const [playsLeft, setPlaysLeft] = useState(round.plays ?? 1);
+  const [playsLeft, setPlaysLeft] = useState(initialPlays);
   const [finished, setFinished] = useState(false);
   const [won, setWon] = useState(false);
 
-  useEffect(() => setMounted(true), []);
-
-  function pickWord() {
-    const items = shuffleWithSeed(round.words, `${seed}:${playsLeft}`).items;
-    setTarget(items[0].toLowerCase());
+  function pickWord(nextPlays: number) {
+    setTarget(wordAt(round, seed, nextPlays));
     setGuesses([]);
     setCurrent("");
     setFinished(false);
     setWon(false);
   }
-
-  useEffect(() => {
-    if (mounted && target === "") pickWord();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -96,7 +92,7 @@ export function WordleGame({ round, seed }: WordleGameProps) {
 
   function submit() {
     if (current.length !== target.length || finished) return;
-    const { states, won: isWon } = gradeGuess(current, target);
+    const { won: isWon } = gradeGuess(current, target);
     const next = [...guesses, current];
     setGuesses(next);
     setCurrent("");
@@ -106,16 +102,12 @@ export function WordleGame({ round, seed }: WordleGameProps) {
     } else if (next.length >= 6) {
       setFinished(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }
 
   function playAgain() {
-    if (playsLeft > 1) setPlaysLeft((p) => p - 1);
-    pickWord();
-  }
-
-  if (!mounted || target === "") {
-    return <div className="text-sm text-stone-500">Loading word…</div>;
+    const nextPlays = Math.max(1, playsLeft - 1);
+    setPlaysLeft(nextPlays);
+    pickWord(nextPlays);
   }
 
   const keyboardState: Record<string, LetterState> = {};

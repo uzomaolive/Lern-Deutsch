@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam08: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Informationen für Besucher: Der Marktplatz ist mit der U-Bahn erreichbar. Das Museum ist montags geschlossen. Die Touristinformation ist am Rathaus. Flughafenbus alle 20 Minuten. Parken im Zentrum kostenpflichtig.",
+      "Stadtplan: Der Marktplatz ist im Zentrum. Das Museum ist am Fluss. Die Touristinformation liegt neben dem Rathaus.",
+      [
+        "Fahrradstraße",
+        "Parken verboten",
+        "Stufenloser Zugang",
+        "Bahnhof mit Pfeil",
+        "Baustelle, Durchfahrt gesperrt",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam08: Lesson = {
       ["Nein, nur fünf Minuten zu Fuß.", "Ja, ich heiße Anna.", "Bitte schön."],
       0,
       "Eine Frage zum Weg beantworten.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie sind neu in der Stadt. Schreiben Sie eine E-Mail an Ihre Freundin.",
+      [
+        "Sagen Sie, wo Sie jetzt wohnen.",
+        "Nennen Sie Ihren Lieblingsort in der Stadt.",
+        "Fragen Sie, wann sie zu Besuch kommt.",
+      ],
+      "Liebe Lena, ich wohne jetzt in Berlin. Meine Wohnung ist im Zentrum. Ich mag den Park am Fluss. Besuchst du mich bald? Viele Grüße, Anna",
     ),
   ],
 };

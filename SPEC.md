@@ -23,6 +23,7 @@ User stories:
 - Progress (completed lessons, per-exercise best scores, vocab mastery, streak) survives a full page reload, stored in localStorage behind an interface that could later be swapped for a cloud API.
 - TTS playback works for every vocab item and example sentence that declares `audio: true`, with graceful degradation when speechSynthesis is unavailable.
 - Course map shows per-unit progress bars and a computed "continue here" next step.
+- `/exam` is a Goethe A1 trainer: readiness across all four skills, ten timed reading tests, ten timed listening tests, a writing lab with a local rubric, and a three-part speaking simulation with timer, recording, transcript, and rubric feedback.
 - `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.
 
 ## 3. Tech Stack
@@ -53,6 +54,8 @@ german-app/
 ├── app/                     → Next.js App Router routes
 │   ├── layout.tsx           → Root layout, header/footer, progress provider
 │   ├── page.tsx             → Course map (syllabus home)
+│   ├── exam/                → Goethe A1 trainer: hub, timed Lesen/Hören,
+│   │                          writing lab, three-part speaking simulation
 │   └── l/[level]/[unit]/[lesson]/page.tsx  → Lesson pages; [level] = a1|a2
 ├── components/
 │   ├── ui/                  → Button, Card, ProgressBar, Badge, SpeakButton
@@ -321,7 +324,25 @@ Boundary notes: passive voice, relative clauses, genitive, obwohl/als-clauses, K
 
 ### Ankommo-aligned additions (A1)
 
-Extra lessons added 2026-09-09 mirroring the chapter set of app.ankommo.de (Goethe/telc-oriented, Germany-life vocabulary), without touching the existing lessons: Nomen und Verben, Bestimmte und unbestimmte Artikel, Ja-Nein-Fragen, Starke Verben, Perfekt mit haben, Perfekt mit sein, Adjektivendungen, Der Dativ (consolidated), Konjunktionen, Wiederholung A1, Goethe-Style A1 Mock Exam, telc-Style A1 Mock Exam. Total A1 lessons: 66.
+Extra lessons added 2026-09-09 mirroring the chapter set of app.ankommo.de (Goethe/telc-oriented, Germany-life vocabulary), without touching the existing lessons: Nomen und Verben, Bestimmte und unbestimmte Artikel, Ja-Nein-Fragen, Starke Verben, Perfekt mit haben, Perfekt mit sein, Adjektivendungen, Der Dativ (consolidated), Konjunktionen, Wiederholung A1, Goethe-Style A1 Mock Exam, telc-Style A1 Mock Exam.
+
+A1 completeness pass added 2026-12-03:
+- Grammatik Kompakt 3 with five lessons for the A1 items that were only mentioned in passing: reflexive verbs, `was für ein`, verbs with fixed prepositions (`warten auf`, `sich interessieren für`), `dieser/diese/dieses`, and nouns made from verbs.
+- A Goethe A1 exam guide with format, timing, points, and strategy.
+- Reading texts (`Lesen`, Teil 1), sign tables (`Lesen`, Teil 3), and a free writing task (`Schreiben`, Teil 2) in each of the ten mock papers.
+- A word list completion lesson with the official Goethe A1 entries that were missing from the A-D to S-Z lessons.
+
+Total A1: 17 units, 127 lessons, 2,210 exercises.
+
+A1 Quiz Arena added 2026-12-06:
+- Seven quiz lessons in one unit: greetings and leave-takings, clock times in formal, informal, and regional forms, sentence structures, and one quiz each for Lesen, Hören, Schreiben, and Sprechen.
+- Short sections keep the rules visible, and every task gives instant feedback.
+
+Goethe A1 trainer added 2026-12-04:
+- `/exam` hub with readiness score, per-skill progress, mock-paper progress, and next-step guidance.
+- `/exam/lesen` and `/exam/hoeren`: ten timed skill tests each, reusing the reading texts, signs, and questions from the ten mock papers.
+- `/exam/schreiben`: all 26 A1 writing tasks in one lab, with local feedback for content, length, structure, and common grammar traps.
+- `/exam/sprechen`: the three official speaking parts with preparation timer, speaking timer, local recording, transcript, and a rubric for task, fluency, vocabulary, and grammar.
 
 ## 15. Open Questions
 
@@ -333,9 +354,11 @@ Extra lessons added 2026-09-09 mirroring the chapter set of app.ankommo.de (Goet
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships as planned shells (105 lessons, 20 units)
-  - [x] A1 Unit 1 authored in full (5 lessons, all six exercise types, TTS)
+  - [x] Full A1-A2 syllabus index ships (A1: 17 units, 127 lessons; A2: 10 units)
+  - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
+  - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
-  - [x] Final gate: lint, typecheck, 92 tests, production build all pass
+  - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
+  - [x] Final gate: lint, typecheck, 224 tests, production build all pass

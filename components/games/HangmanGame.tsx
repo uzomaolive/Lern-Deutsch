@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { shuffleWithSeed } from "@/lib/exercises/shuffle";
 import type { HangmanRound } from "@/content/games/schema";
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyzäöüß".split("");
+
+function wordAt(round: HangmanRound, seed: string, index: number): string {
+  return shuffleWithSeed(round.words, `${seed}:${index}`).items[0].word.toLowerCase();
+}
 
 interface HangmanGameProps {
   round: HangmanRound;
@@ -12,9 +16,8 @@ interface HangmanGameProps {
 }
 
 export function HangmanGame({ round, seed }: HangmanGameProps) {
-  const [mounted, setMounted] = useState(false);
   const [index, setIndex] = useState(0);
-  const [word, setWord] = useState("");
+  const [word, setWord] = useState(() => wordAt(round, seed, 0));
   const [used, setUsed] = useState<Set<string>>(new Set());
   const [wrongCount, setWrongCount] = useState(0);
   const [score, setScore] = useState(0);
@@ -22,20 +25,12 @@ export function HangmanGame({ round, seed }: HangmanGameProps) {
   const [done, setDone] = useState(false);
   const lives = round.lives ?? 6;
 
-  useEffect(() => setMounted(true), []);
-
-  function pickWord() {
-    const items = shuffleWithSeed(round.words, `${seed}:${index}`).items;
-    setWord(items[0].word.toLowerCase());
+  function pickWord(nextIndex: number) {
+    setWord(wordAt(round, seed, nextIndex));
     setUsed(new Set());
     setWrongCount(0);
     setLost(false);
   }
-
-  useEffect(() => {
-    if (mounted && word === "") pickWord();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted]);
 
   function guess(letter: string) {
     if (lost || done) return;
@@ -51,35 +46,21 @@ export function HangmanGame({ round, seed }: HangmanGameProps) {
   }
 
   function continueRound() {
-    if (lost) {
-      // next word regardless; accumulate nothing for lost words
-      if (index + 1 >= round.words.length) {
-        setDone(true);
-      } else {
-        setIndex((i) => i + 1);
-        pickWord();
-      }
+    if (!lost) setScore((s) => s + 1);
+    const nextIndex = index + 1;
+    if (nextIndex >= round.words.length) {
+      setDone(true);
       return;
     }
-    setScore((s) => s + 1);
-    if (index + 1 >= round.words.length) {
-      setDone(true);
-    } else {
-      setIndex((i) => i + 1);
-      pickWord();
-    }
+    setIndex(nextIndex);
+    pickWord(nextIndex);
   }
 
   function retry() {
     setIndex(0);
     setScore(0);
-    setWord("");
     setDone(false);
-    pickWord();
-  }
-
-  if (!mounted || word === "") {
-    return <div className="text-sm text-stone-500">Loading…</div>;
+    pickWord(0);
   }
 
   const allLetters = new Set(word.split(""));

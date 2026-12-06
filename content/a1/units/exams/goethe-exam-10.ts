@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam10: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Liebe Freunde, ich werde 30 und feiere am Samstag ab 19 Uhr im Restaurant Sonne. Bitte bringt einen Salat mit. Ich freue mich auf euch. Bitte antwortet bis Freitag. Anna",
+      "Parkplätze gibt es hinter dem Restaurant. Der Eingang ist an der Straße.",
+      [
+        "Weihnachtsmarkt 1. bis 23. Dezember",
+        "Feuerwerk um 22 Uhr am Fluss",
+        "Bei Regen im Gemeindehaus",
+        "Am 1. Januar geschlossen",
+        "Anmeldung erforderlich",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam10: Lesson = {
       ["Gern geschehen! Ich freue mich, dass es dir gefällt.", "Ich habe kein Geschenk.", "Bitte schön, aber es war teuer."],
       0,
       "Auf Dank für ein Geschenk antwortet man freundlich.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie planen eine Feier. Schreiben Sie eine E-Mail an Ihre Freundin.",
+      [
+        "Nennen Sie den Anlass.",
+        "Nennen Sie Datum und Uhrzeit.",
+        "Sagen Sie, was sie mitbringen soll.",
+      ],
+      "Liebe Lena, ich feiere am Samstag meinen Geburtstag. Die Party beginnt um 19 Uhr im Restaurant Sonne. Bitte bring einen Salat mit. Viele Grüße, Anna",
     ),
   ],
 };

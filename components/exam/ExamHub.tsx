@@ -1,0 +1,256 @@
+"use client";
+
+import Link from "next/link";
+import { useProgress } from "@/components/progress/ProgressProvider";
+import { useMounted } from "@/hooks/useMounted";
+import { EXERCISE_COMPLETED_THRESHOLD } from "@/lib/progress/scoring";
+import {
+  EXAM_SKILLS,
+  readinessScore,
+  skillLabel,
+  type ExamSkill,
+} from "@/lib/exam/skills";
+
+export interface ExamPaperSummary {
+  id: string;
+  title: string;
+  summary: string;
+  keys: string[];
+}
+
+interface ExamHubProps {
+  skillKeys: Record<ExamSkill, string[]>;
+  papers: ExamPaperSummary[];
+}
+
+const SKILL_COPY: Record<
+  ExamSkill,
+  { blurb: string; href: string; action: string }
+> = {
+  lesen: {
+    blurb: "Zwei Texte und fünf Schilder pro Test, im Originalformat.",
+    href: "/exam/lesen",
+    action: "Lesen üben",
+  },
+  hoeren: {
+    blurb: "Fünfzehn Hörtexte pro Test, mit sofortiger Auswertung.",
+    href: "/exam/hoeren",
+    action: "Hören üben",
+  },
+  schreiben: {
+    blurb: "Formular und kurze Mitteilung, mit Musterlösung und Rubrik.",
+    href: "/exam/schreiben",
+    action: "Schreiben üben",
+  },
+  sprechen: {
+    blurb: "Drei Teile, Timer, Aufnahme und Rückmeldung zu vier Kriterien.",
+    href: "/exam/sprechen",
+    action: "Sprechen üben",
+  },
+};
+
+function percent(done: number, total: number): number {
+  return total === 0 ? 0 : Math.round((done / total) * 100);
+}
+
+export function ExamHub({ skillKeys, papers }: ExamHubProps) {
+  const { state } = useProgress();
+  const mounted = useMounted();
+
+  const done = (keys: string[]) =>
+    mounted
+      ? keys.filter(
+          (key) =>
+            (state.exercises[key]?.best ?? 0) >= EXERCISE_COMPLETED_THRESHOLD,
+        ).length
+      : 0;
+
+  const progress = Object.fromEntries(
+    EXAM_SKILLS.map((skill) => {
+      const keys = skillKeys[skill];
+      const completed = done(keys);
+      return [
+        skill,
+        { done: completed, total: keys.length, percent: percent(completed, keys.length) },
+      ];
+    }),
+  ) as Record<ExamSkill, { done: number; total: number; percent: number }>;
+
+  const readiness = mounted ? readinessScore(progress) : 0;
+  const ready = EXAM_SKILLS.every((skill) => progress[skill].percent >= 60);
+  const weakest = EXAM_SKILLS.reduce((current, skill) =>
+    progress[skill].percent < progress[current].percent ? skill : current,
+  );
+  const strongest = EXAM_SKILLS.reduce((current, skill) =>
+    progress[skill].percent > progress[current].percent ? skill : current,
+  );
+
+  return (
+    <div className="space-y-8">
+      <section className="rounded-xl border border-amber-200 bg-amber-50 p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+          Goethe-Zertifikat A1
+        </p>
+        <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-amber-950">
+              Prüfungstraining
+            </h1>
+            <p className="mt-2 max-w-2xl text-amber-900">
+              Üben Sie alle vier Prüfungsteile einzeln, mit Timer und
+              Auswertung. Jede Aufgabe gibt sofort Feedback und zählt für Ihren
+              Fortschritt.
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-4xl font-bold text-amber-950">{readiness}%</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-amber-700">
+              Prüfungsreife
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-amber-200">
+          <div
+            className="h-full rounded-full bg-amber-600 transition-all"
+            style={{ width: `${readiness}%` }}
+          />
+        </div>
+        <p className="mt-2 text-sm text-amber-900">
+          {ready
+            ? "Alle vier Teile sind über 60 Prozent. Sie sind auf einem guten Weg."
+            : "Ziel: 60 Prozent in jedem Teil. Der Wert ist der Durchschnitt der vier Teile."}
+        </p>
+        {mounted ? (
+          <p className="mt-2 text-sm text-amber-900">
+            {progress[strongest].done === 0
+              ? "Fangen Sie mit einem Teil an. Jede Aufgabe zählt für die Prüfungsreife."
+              : `Am stärksten: ${skillLabel(strongest)} (${progress[strongest].percent}%). Die meiste Übung braucht noch ${skillLabel(weakest)} (${progress[weakest].percent}%).`}
+          </p>
+        ) : null}
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="text-2xl font-bold text-stone-900">
+          Die vier Prüfungsteile
+        </h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {EXAM_SKILLS.map((skill) => {
+            const copy = SKILL_COPY[skill];
+            const value = progress[skill];
+            return (
+              <div
+                key={skill}
+                className="rounded-xl border border-stone-200 bg-white p-5"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-stone-900">
+                    {skillLabel(skill)}
+                  </h3>
+                  <span className="text-sm font-medium text-stone-500">
+                    {mounted ? `${value.done}/${value.total}` : "…"}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-stone-600">{copy.blurb}</p>
+                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-200">
+                  <div
+                    className="h-full rounded-full bg-amber-500"
+                    style={{ width: `${mounted ? value.percent : 0}%` }}
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <span className="text-xs text-stone-500">
+                    {mounted ? `${value.percent}% geschafft` : ""}
+                  </span>
+                  <Link
+                    href={copy.href}
+                    className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                  >
+                    {copy.action}
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-labelledby="papers-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="papers-heading" className="text-2xl font-bold text-stone-900">
+            Komplette Modellprüfungen
+          </h2>
+          <p className="text-sm text-stone-500">
+            Alle vier Teile in einer Prüfung
+          </p>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {papers.map((paper) => {
+            const completed = done(paper.keys);
+            const value = percent(completed, paper.keys.length);
+            return (
+              <Link
+                key={paper.id}
+                href={`/l/a1/exam-prep/${paper.id}`}
+                className="rounded-xl border border-stone-200 bg-white p-4 transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-sm font-semibold text-stone-900">
+                    {paper.title}
+                  </h3>
+                  <span className="text-xs text-stone-500">
+                    {mounted ? `${value}%` : ""}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-stone-600">{paper.summary}</p>
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+                  <div
+                    className="h-full rounded-full bg-amber-500"
+                    style={{ width: `${mounted ? value : 0}%` }}
+                  />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-stone-200 bg-white p-5">
+        <h2 className="text-lg font-semibold text-stone-900">
+          Noch mehr Training
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link
+            href="/practice"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Freies Sprechen mit Thema ziehen
+          </Link>
+          <Link
+            href="/l/a1/exam-prep/goethe-a1-schreiben-30-uebungen"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Schreibaufgaben mit Musterlösungen
+          </Link>
+          <Link
+            href="/l/a1/exam-prep/goethe-a1-sprechen-30-uebungen"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Sprechübungen mit Sätzen
+          </Link>
+          <Link
+            href="/l/a1/exam-prep/goethe-a1-hoeren"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Komplette Hörprüfung
+          </Link>
+          <Link
+            href="/l/a1/grammatik-kompakt-3/reflexive-verben-a1"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Grammatik: reflexive Verben
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

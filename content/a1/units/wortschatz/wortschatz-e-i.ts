@@ -211,7 +211,7 @@ export const wortschatzEI: Lesson = {
     { id: "w197", de: "der Husten", en: "the cough", part: "noun m.", audio: true },
     { id: "w198", de: "die Idee", en: "the idea", part: "noun f.", audio: true },
     { id: "w199", de: "ihr", en: "her, their, you (plural)", part: "pronoun", audio: true },
-    { id: "w200", de: "Ihr", en: "your (formal)", part: "noun m.", audio: true },
+    { id: "w200", de: "Ihr", en: "your (formal)", part: "pronoun", audio: true },
     { id: "w201", de: "immer", en: "always", part: "adverb", audio: true },
     { id: "w202", de: "in", en: "in, into", part: "particle / preposition", audio: true },
     { id: "w203", de: "die Information", en: "the information", part: "noun f.", audio: true },

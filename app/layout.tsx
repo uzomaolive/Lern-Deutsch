@@ -33,15 +33,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-stone-50 text-stone-900">
         <header className="border-b border-stone-200 bg-white">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+          <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/"
-              className="text-lg font-semibold tracking-tight text-stone-900"
+              className="whitespace-nowrap text-lg font-semibold tracking-tight text-stone-900"
             >
               Lern Deutsch <span className="text-amber-700">A1-A2</span>
             </Link>
-            <nav aria-label="Main" className="flex items-center gap-3 sm:gap-4">
+            <nav
+              aria-label="Main"
+              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:w-auto sm:justify-end sm:gap-x-4"
+            >
               <VoicePicker />
+              <Link
+                href="/exam"
+                className="text-sm font-medium text-amber-700 hover:text-amber-900"
+              >
+                Prüfung
+              </Link>
               <Link
                 href="/practice"
                 className="text-sm text-stone-600 hover:text-stone-900"

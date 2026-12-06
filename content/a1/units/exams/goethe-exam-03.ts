@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam03: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Neubau, 2-Zimmer-Wohnung, 56 qm, erste Etage, Aufzug vorhanden. Keine Haustiere. Kaltmiete 650 Euro, Nebenkosten extra. Frei ab sofort.",
+      "Hausordnung: Bitte den Hausflur freihalten. Rauchen im Treppenhaus verboten. Waschkeller im Untergeschoss.",
+      [
+        "Neubau, Aufzug vorhanden",
+        "Einzug ab sofort möglich",
+        "Rauchen verboten",
+        "Hausflur bitte freihalten",
+        "Waschkeller im Untergeschoss",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -184,7 +197,7 @@ export const goetheExam03: Lesson = {
     readRF(11, "Das Haus ist ein Neubau mit Aufzug.", true,
       "Das Schild sagt: Neubau, Aufzug vorhanden."),
     readRF(12, "Der Einzug in das Haus ist verboten.", false,
-      "Das Schild sagt: Einzug ab 1. Oktober möglich."),
+      "Das Schild sagt: Einzug ab sofort möglich."),
     readRF(13, "Das Rauchen im Treppenhaus ist verboten.", true,
       "Das Schild sagt: Rauchen verboten."),
     readRF(14, "Der Hausflur ist jeden Freitag gesperrt.", false,
@@ -236,8 +249,8 @@ export const goetheExam03: Lesson = {
       "Verbinden Sie die Frage mit der passenden Antwort.",
       [
         ["Wie viele Zimmer hat die Wohnung?", "Sie hat zwei Zimmer und ein Bad."],
-        ["Wie hoch ist die Miete?", "Die Miete ist 620 Euro kalt."],
-        ["Ab wann ist die Wohnung frei?", "Sie ist ab dem 1. Oktober frei."],
+        ["Wie hoch ist die Miete?", "Die Miete ist 650 Euro kalt."],
+        ["Ab wann ist die Wohnung frei?", "Sie ist ab sofort frei."],
         ["Gibt es einen Balkon?", "Ja, einen kleinen Balkon nach Süden."],
       ],
     ),
@@ -269,6 +282,18 @@ export const goetheExam03: Lesson = {
       ["Gern geschehen!", "Ich habe keine Zeit.", "Auf Wiedersehen."],
       0,
       "Auf Dank antwortet man: Gern geschehen.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie suchen eine Wohnung. Schreiben Sie eine E-Mail an den Vermieter.",
+      [
+        "Sagen Sie, dass Sie sich für die Wohnung interessieren.",
+        "Fragen Sie nach der Miete und den Nebenkosten.",
+        "Fragen Sie nach einem Besichtigungstermin.",
+      ],
+      "Guten Tag, ich interessiere mich für die 2-Zimmer-Wohnung. Wie hoch sind die Miete und die Nebenkosten? Ist die Wohnung noch frei? Wann kann ich sie besichtigen? Viele Grüße, Anna Weber",
     ),
   ],
 };

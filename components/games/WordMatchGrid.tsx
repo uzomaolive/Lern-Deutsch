@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { shuffleWithSeed } from "@/lib/exercises/shuffle";
 import type { GridMatchRound } from "@/content/games/schema";
 
@@ -17,34 +17,24 @@ interface WordMatchGridProps {
 }
 
 export function WordMatchGrid({ round, seed }: WordMatchGridProps) {
-  const [mounted, setMounted] = useState(false);
-  const [tiles, setTiles] = useState<Tile[]>([]);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [matched, setMatched] = useState<Set<number>>(new Set());
-  const [flash, setFlash] = useState<{ key: string; ok: boolean } | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(round.timeLimit ?? 45);
-  const [status, setStatus] = useState<"playing" | "won" | "lost">("playing");
-
-  useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    if (!mounted) return;
+  const tiles = useMemo(() => {
     const shuffled = shuffleWithSeed(round.pairs, `${seed}:${round.title}`).items;
     const flat: Tile[] = [];
     shuffled.forEach(([de, en], i) => {
       flat.push({ key: `de-${i}`, text: de, kind: "de", pairIndex: i });
       flat.push({ key: `en-${i}`, text: en, kind: "en", pairIndex: i });
     });
-    const ordered = shuffleWithSeed(flat, `${seed}:${round.title}:grid`).items;
-    setTiles(ordered);
-    setMatched(new Set());
-    setSelected(null);
-    setSecondsLeft(round.timeLimit ?? 45);
-    setStatus("playing");
-  }, [mounted, round, seed]);
+    return shuffleWithSeed(flat, `${seed}:${round.title}:grid`).items;
+  }, [round, seed]);
+  const [started, setStarted] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [matched, setMatched] = useState<Set<number>>(new Set());
+  const [flash, setFlash] = useState<{ key: string; ok: boolean } | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(round.timeLimit ?? 45);
+  const [status, setStatus] = useState<"playing" | "won" | "lost">("playing");
 
   useEffect(() => {
-    if (status !== "playing") return;
+    if (!started || status !== "playing") return;
     const timer = setInterval(() => {
       setSecondsLeft((s) => {
         if (s <= 1) {
@@ -56,7 +46,7 @@ export function WordMatchGrid({ round, seed }: WordMatchGridProps) {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [status]);
+  }, [started, status]);
 
   function tap(tile: Tile) {
     if (status !== "playing" || matched.has(tile.pairIndex)) return;
@@ -87,7 +77,33 @@ export function WordMatchGrid({ round, seed }: WordMatchGridProps) {
     }
   }
 
-  if (!mounted) return <div className="text-sm text-stone-500">Loading…</div>;
+  function retry() {
+    setStarted(true);
+    setMatched(new Set());
+    setSelected(null);
+    setFlash(null);
+    setSecondsLeft(round.timeLimit ?? 45);
+    setStatus("playing");
+  }
+
+  if (!started) {
+    return (
+      <div>
+        <h3 className="text-base font-semibold text-stone-900">{round.title}</h3>
+        <p className="mt-1 text-sm text-stone-600">{round.instruction}</p>
+        <p className="mt-2 text-sm text-stone-500">
+          {round.pairs.length} Paare, {round.timeLimit ?? 45} Sekunden.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          className="mt-4 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        >
+          Runde starten
+        </button>
+      </div>
+    );
+  }
 
   const won = status === "won";
 
@@ -109,7 +125,9 @@ export function WordMatchGrid({ round, seed }: WordMatchGridProps) {
           {won ? (
             <>
               <p className="text-lg font-medium text-emerald-700">All matched! 🎉</p>
-              <p className="mt-1 text-sm text-stone-500">Tap each tile again to replay.</p>
+              <p className="mt-1 text-sm text-stone-500">
+                You cleared the grid with {secondsLeft}s to spare.
+              </p>
             </>
           ) : (
             <div className="space-y-1.5">
@@ -121,6 +139,13 @@ export function WordMatchGrid({ round, seed }: WordMatchGridProps) {
               ))}
             </div>
           )}
+          <button
+            type="button"
+            onClick={retry}
+            className="mt-3 rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Play again
+          </button>
         </div>
       ) : (
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

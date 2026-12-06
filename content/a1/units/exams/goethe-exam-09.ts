@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam09: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Deutschkurs A1: Beginn 3. Oktober, montags und mittwochs, Dauer drei Monate, Gebühr 250 Euro inklusive Bücher, Anmeldung online oder im Büro.",
+      "Sprachschule am Park: Abendkurse von 18 bis 20 Uhr. Prüfungszentrum: A1-Prüfung am 15. Juni, Anmeldung bis 1. Juni.",
+      [
+        "Kursraum 2. Etage",
+        "Essen und Trinken im Kursraum verboten",
+        "Bibliothek Mo-Fr 9-18 Uhr",
+        "Anmeldung kostenlos",
+        "Ausweis zur Anmeldung mitbringen",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam09: Lesson = {
       ["Vielen Dank!", "Tut mir leid.", "Guten Morgen."],
       0,
       "Auf Glückwünsche antwortet man mit Vielen Dank.",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie möchten einen Deutschkurs besuchen. Schreiben Sie eine E-Mail an die Sprachschule.",
+      [
+        "Sagen Sie, welchen Kurs Sie möchten.",
+        "Nennen Sie Ihre Wunschzeit.",
+        "Fragen Sie, wie die Anmeldung funktioniert.",
+      ],
+      "Guten Tag, ich möchte einen Deutschkurs A1 besuchen. Ich habe Zeit am Abend. Beginnt der Kurs im Oktober? Wie kann ich mich anmelden? Viele Grüße, Anna Weber",
     ),
   ],
 };

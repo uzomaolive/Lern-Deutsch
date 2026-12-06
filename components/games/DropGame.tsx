@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { shuffleWithSeed } from "@/lib/exercises/shuffle";
 import type { DropRound } from "@/content/games/schema";
 
 interface DropGameProps {
@@ -13,51 +14,38 @@ interface DropGameProps {
  * before it lands. Each item falls faster than the last.
  */
 export function DropGame({ round, seed }: DropGameProps) {
-  const [mounted, setMounted] = useState(false);
+  const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [falling, setFalling] = useState(false);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "landed">("playing");
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
-  const [order, setOrder] = useState<typeof round.items>([]);
+  const order = useMemo(
+    () => shuffleWithSeed(round.items, `${seed}:${round.title}`).items,
+    [round, seed],
+  );
   const baseFall = round.fallMs ?? 4000;
   const fallMs = Math.max(800, baseFall - index * 250);
   const item = order[index];
-  const containerRef = useRef<HTMLDivElement>(null);
   const fallTimer = useRef<number | null>(null);
 
-  useEffect(() => setMounted(true), []);
-
   useEffect(() => {
-    if (!mounted) return;
-    // Deterministic shuffle so SSR and client render match.
-    const shuffled = [...round.items];
-    let h = 2166136261;
-    for (const ch of `${seed}:${round.title}`) {
-      h ^= ch.charCodeAt(0);
-      h = Math.imul(h, 16777619);
-    }
-    shuffled.sort(() => ((h = (h ^ (h >>> 13)) * 2654435761) & 0xffffffff) > 0x80000000 ? -1 : 1);
-    setOrder(shuffled);
-  }, [mounted, round, seed]);
-
-  useEffect(() => {
-    if (!item || done) return;
-    setStatus("playing");
-    setFalling(true);
+    if (!started || !item || done) return;
+    const startTimer = window.setTimeout(() => setFalling(true), 0);
     fallTimer.current = window.setTimeout(() => {
       setFalling(false);
       setStatus("landed");
     }, fallMs);
     return () => {
+      window.clearTimeout(startTimer);
       if (fallTimer.current) window.clearTimeout(fallTimer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [item, done, index]);
+  }, [started, item, done, fallMs]);
 
   function sendToGate(gateId: string) {
     if (status !== "playing" || !item) return;
     if (fallTimer.current) window.clearTimeout(fallTimer.current);
+    setFalling(false);
     const correct = gateId === item.gateId;
     if (correct) {
       setScore((s) => s + 1);
@@ -73,15 +61,41 @@ export function DropGame({ round, seed }: DropGameProps) {
       return;
     }
     setIndex((i) => i + 1);
+    setStatus("playing");
+    setFalling(false);
   }
 
   function retry() {
+    setStarted(true);
     setIndex(0);
     setScore(0);
     setDone(false);
+    setStatus("playing");
+    setFalling(false);
   }
 
-  if (!mounted) return <div className="text-sm text-stone-500">Loading…</div>;
+  if (!started) {
+    return (
+      <div>
+        <h3 className="text-base font-semibold text-stone-900">{round.title}</h3>
+        <p className="mt-1 text-sm text-stone-600">{round.instruction}</p>
+        <p className="mt-2 text-sm text-stone-500">
+          {round.items.length} Wörter, {round.gates.length} Tore.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setStarted(true);
+            setStatus("playing");
+            setFalling(false);
+          }}
+          className="mt-4 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        >
+          Runde starten
+        </button>
+      </div>
+    );
+  }
 
   if (done) {
     return (
@@ -114,10 +128,7 @@ export function DropGame({ round, seed }: DropGameProps) {
       </div>
 
       <div className="mt-4 rounded-lg bg-white p-5">
-        <div
-          ref={containerRef}
-          className="relative h-40 overflow-hidden rounded-lg border border-stone-200 bg-stone-50"
-        >
+        <div className="relative h-40 overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
           {item ? (
             <div
               className={`absolute left-1/2 top-0 -translate-x-1/2 rounded-lg border px-4 py-2 text-lg font-semibold shadow-sm transition-transform duration-0 ${
@@ -129,7 +140,7 @@ export function DropGame({ round, seed }: DropGameProps) {
               }`}
               style={{
                 transform: falling
-                  ? `translate(-50%, ${containerRef.current ? containerRef.current.clientHeight - 48 : 120}px)`
+                  ? "translate(-50%, 7rem)"
                   : "translate(-50%, 0px)",
                 transition: falling ? `transform ${fallMs}ms linear` : "none",
               }}

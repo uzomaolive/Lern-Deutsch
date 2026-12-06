@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { WritingExercise } from "@/content/schema";
+import { evaluateWriting } from "@/lib/writing/evaluate";
 
 interface WritingProps {
   exercise: WritingExercise;
@@ -35,6 +36,10 @@ export function Writing({ exercise, savedAnswer, onResult }: WritingProps) {
   const [finished, setFinished] = useState(() => saved?.finished ?? false);
 
   const words = countWords(text);
+  const evaluation = useMemo(
+    () => evaluateWriting(text, exercise),
+    [text, exercise],
+  );
 
   function finish() {
     setFinished(true);
@@ -93,6 +98,58 @@ export function Writing({ exercise, savedAnswer, onResult }: WritingProps) {
           <p className="mt-1 text-emerald-800">
             Vergleichen Sie jetzt mit der Musterlösung und prüfen Sie die Punkte:
           </p>
+
+          <div className="mt-3 rounded-lg border border-emerald-200 bg-white p-3 text-stone-800">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                Auswertung
+              </p>
+              <p className="text-sm font-semibold text-emerald-900">
+                {evaluation.overall}%
+              </p>
+            </div>
+            <div className="mt-2 space-y-2">
+              {evaluation.criteria.map((criterion) => (
+                <div key={criterion.id}>
+                  <div className="flex items-baseline justify-between gap-3 text-xs">
+                    <span className="font-medium text-stone-800">{criterion.label}</span>
+                    <span className="text-stone-500">{criterion.score}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-label={`${criterion.label}: ${criterion.score}%`}
+                    aria-valuenow={criterion.score}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-stone-200"
+                  >
+                    <div
+                      className="h-full rounded-full bg-emerald-600"
+                      style={{ width: `${criterion.score}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-xs text-stone-600">{criterion.feedback}</p>
+                </div>
+              ))}
+            </div>
+            {evaluation.missingPoints.length > 0 ? (
+              <p className="mt-3 rounded-lg bg-amber-50 p-2 text-xs text-amber-900">
+                Prüfen Sie noch diese Punkte:{" "}
+                {evaluation.missingPoints
+                  .map((index) => exercise.points[index])
+                  .filter(Boolean)
+                  .join(" ")}
+              </p>
+            ) : null}
+            {evaluation.issues.length > 0 ? (
+              <ul className="mt-3 space-y-1 rounded-lg bg-rose-50 p-2 text-xs text-rose-900">
+                {evaluation.issues.map((issue) => (
+                  <li key={issue}>{issue}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
           <div className="mt-3 rounded-lg border border-emerald-200 bg-white p-3 text-stone-800">
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
               Musterlösung

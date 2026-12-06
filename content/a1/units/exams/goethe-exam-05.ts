@@ -6,6 +6,8 @@ import {
   readAB,
   schreibForm,
   schreibSatz,
+  schreibFrei,
+  lesenTexte,
   sprechenSatz,
   sprechenMatch,
   sprechenChoose,
@@ -65,6 +67,17 @@ export const goetheExam05: Lesson = {
         },
       ],
     },
+    ...lesenTexte(
+      "Liebe Freunde, ich feiere meinen Geburtstag am Samstag ab 19 Uhr. Bei gutem Wetter im Garten, bei Regen im Haus. Getränke sind da, Essen ist nicht nötig. Bitte ruft bis Freitag an oder schreibt eine Nachricht. Eure Frau Weber",
+      "Bitte kommt zu Fuß oder mit dem Bus. Der Parkplatz am Haus ist am Samstag gesperrt.",
+      [
+        "Bei Regen findet das Fest in der Halle statt",
+        "Familienbad, alle Altersgruppen",
+        "Eintritt frei",
+        "Täglich ab 15 Uhr Filme",
+        "Spielplatz geöffnet bis 20 Uhr",
+      ],
+    ),
     {
       heading: "Schreiben: Anleitung",
       blocks: [
@@ -269,6 +282,18 @@ export const goetheExam05: Lesson = {
       ["Ja, gern. Danke!", "Ich heiße Anna.", "Es regnet."],
       0,
       "Ein Angebot annehmen: Ja, gern. Danke!",
+    ),
+
+    // ---------- Schreiben, Teil 2: freie Mitteilung ----------
+    schreibFrei(
+      1,
+      "Sie laden einen Freund zu einer Party ein. Schreiben Sie eine E-Mail.",
+      [
+        "Nennen Sie den Anlass.",
+        "Nennen Sie Datum und Uhrzeit.",
+        "Nennen Sie den Ort.",
+      ],
+      "Lieber Paul, ich feiere am Samstag meinen Geburtstag. Die Party beginnt um 19 Uhr bei mir zu Hause. Kommst du auch? Bitte antworte bis Freitag. Viele Grüße, Anna",
     ),
   ],
 };
