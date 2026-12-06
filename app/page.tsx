@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CourseMap } from "@/components/syllabus/CourseMap";
 import { levels } from "@/content";
 
@@ -33,6 +34,22 @@ export default function Home() {
           lessons appear here as they are written.
         </p>
       </header>
+      <Link
+        href="/exam"
+        className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+      >
+        <span>
+          <span className="block text-xs font-semibold uppercase tracking-wide text-amber-700">
+            Goethe A1
+          </span>
+          <span className="mt-0.5 block text-lg font-semibold text-amber-950">
+            Prüfungstraining mit Timer und Auswertung
+          </span>
+        </span>
+        <span className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-stone-950">
+          Zum Prüfungsportal
+        </span>
+      </Link>
       <CourseMap levels={toSummary()} />
     </div>
   );

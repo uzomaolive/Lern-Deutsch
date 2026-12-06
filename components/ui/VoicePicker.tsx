@@ -46,7 +46,7 @@ export function VoicePicker() {
   if (generated.length === 0 && voices.length < 2) return null;
 
   return (
-    <label className="flex items-center gap-2 text-sm text-stone-600">
+    <label className="flex max-w-[10rem] min-w-0 items-center gap-2 text-sm text-stone-600 sm:max-w-none">
       <span className="sr-only">Voice</span>
       <select
         aria-label="Voice"
@@ -58,7 +58,7 @@ export function VoicePicker() {
           setPreferredVoiceUri(uri);
           speak(TEST_PHRASE);
         }}
-        className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        className="w-full rounded-lg border border-stone-300 bg-white px-2 py-1 text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
       >
         <option value="">Auto (best voice)</option>
         {generated.length > 0 ? (
