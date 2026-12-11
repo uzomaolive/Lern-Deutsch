@@ -332,7 +332,12 @@ A1 completeness pass added 2026-12-03:
 - Reading texts (`Lesen`, Teil 1), sign tables (`Lesen`, Teil 3), and a free writing task (`Schreiben`, Teil 2) in each of the ten mock papers.
 - A word list completion lesson with the official Goethe A1 entries that were missing from the A-D to S-Z lessons.
 
-Total A1: 17 units, 127 lessons, 2,210 exercises.
+Total A1: 17 units, 130 lessons, 2,249 exercises.
+
+Sentence workshop added 2026-12-11:
+- `Pronomen und konjugierte Verben`: pronouns, regular and strong conjugation, sein and haben.
+- `Satzbau: Position 2 und die vier Muster`: Standard, Inverted, Transposed, Subordinated, the sentence bracket, and time before place.
+- `Ja/Nein-Fragen: das Verb beginnt`: how yes/no questions start with the conjugated verb, modal questions, and ja/nein/doch answers.
 
 A1 Quiz Arena added 2026-12-06:
 - Seven quiz lessons in one unit: greetings and leave-takings, clock times in formal, informal, and regional forms, sentence structures, and one quiz each for Lesen, Hören, Schreiben, and Sprechen.
@@ -354,7 +359,7 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships (A1: 17 units, 127 lessons; A2: 10 units)
+  - [x] Full A1-A2 syllabus index ships (A1: 17 units, 130 lessons; A2: 10 units)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
