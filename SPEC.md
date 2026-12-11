@@ -24,6 +24,7 @@ User stories:
 - TTS playback works for every vocab item and example sentence that declares `audio: true`, with graceful degradation when speechSynthesis is unavailable.
 - Course map shows per-unit progress bars and a computed "continue here" next step.
 - `/exam` is a Goethe A1 trainer: readiness across all four skills, ten timed reading tests, ten timed listening tests, a writing lab with a local rubric, and a three-part speaking simulation with timer, recording, transcript, and rubric feedback.
+- German unit titles, lesson titles, and section headings show an English gloss in brackets, while German grammar terms and example forms stay intact.
 - `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.
 
 ## 3. Tech Stack
@@ -376,4 +377,4 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 227 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 231 tests, production build all pass

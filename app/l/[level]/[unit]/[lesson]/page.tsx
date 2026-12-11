@@ -7,6 +7,7 @@ import { LessonExercises } from "@/components/lessons/LessonExercises";
 import { Sidebar } from "@/components/syllabus/Sidebar";
 import { repository } from "@/content";
 import type { LevelId } from "@/content/schema";
+import { englishFor } from "@/lib/i18n/headings";
 
 interface LessonPageProps {
   params: Promise<{ level: string; unit: string; lesson: string }>;
@@ -41,6 +42,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
   if (!unit) notFound();
   const lesson = repository.getLesson(level.id, unit.id, lessonId);
   if (!lesson || lesson.status !== "ready") notFound();
+
+  const unitTitleEn = englishFor(unit.title);
+  const lessonTitleEn = englishFor(lesson.title);
 
   const unitIndex = level.units.findIndex((candidate) => candidate.id === unit.id);
 
@@ -106,12 +110,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
         <span aria-hidden="true"> / </span>
         <span>
           {level.title} · Unit {unitIndex + 1}: {unit.title}
+          {unitTitleEn ? (
+            <span className="text-stone-400"> ({unitTitleEn})</span>
+          ) : null}
         </span>
       </nav>
 
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-900">
         {lesson.title}
       </h1>
+      {lessonTitleEn ? (
+        <p className="mt-1 text-base text-stone-500">({lessonTitleEn})</p>
+      ) : null}
       <p className="mt-2 text-stone-600">{lesson.summary}</p>
 
       {lesson.sections.length > 0 ? (
@@ -123,6 +133,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
               <section key={section.heading} id={currentTarget.id}>
                 <h2 className="mb-3 text-xl font-semibold text-stone-900">
                   {section.heading}
+                  {englishFor(section.heading) ? (
+                    <>
+                      {" "}
+                      <span className="text-sm font-normal text-stone-500">
+                        ({englishFor(section.heading)})
+                      </span>
+                    </>
+                  ) : null}
                 </h2>
                 <ContentBlocks blocks={section.blocks} />
                 {nextTarget ? (

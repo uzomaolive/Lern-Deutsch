@@ -74,9 +74,10 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 - Goethe A1 trainer added: `/exam` hub with readiness and skill progress, ten timed reading tests, ten timed listening tests, a 26-task writing lab with local rubric feedback, and a three-part speaking simulation with recording and rubric feedback.
 - A1 Quiz Arena added: seven quiz lessons for greetings, clock times, sentence structures, and one quiz each for reading, listening, writing, and speaking.
 - Sentence workshop added inside Grammatik Kompakt 3: pronouns and conjugated verbs, the four sentence patterns, and yes/no questions that begin with the conjugated verb.
+- English glosses added to German unit titles, lesson titles, and section headings. Grammar terms and example forms stay in German.
 - A1 Feinschliff unit added: sentence analysis, adjectives for people and things, war/hatte recognition, wissen/kennen/werden, comparisons and quantities, pronunciation and intonation, writing conventions, and sondern plus von + dative possession.
 - Lint errors in the games components are fixed. Only unused-variable warnings remain in the content generation scripts.
-- Verification: lint passes, typecheck clean, 227 tests pass, production build succeeds, 166 A1 routes return 200.
+- Verification: lint passes, typecheck clean, 231 tests pass, production build succeeds, 166 A1 routes return 200.
 
 ## Open Questions
 

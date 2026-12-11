@@ -7,6 +7,7 @@ import { useMounted } from "@/hooks/useMounted";
 import { isLessonCompleted } from "@/lib/progress/reducer";
 import { repository } from "@/content";
 import type { LevelId } from "@/content/schema";
+import { englishFor } from "@/lib/i18n/headings";
 
 export interface SidebarLesson {
   id: string;
@@ -74,6 +75,11 @@ export function Sidebar({ levels, currentKey }: SidebarProps) {
                     <span className="ml-1.5 text-xs font-normal text-stone-400">
                       {mounted ? `${doneCount}/${readyLessons.length}` : ""}
                     </span>
+                    {englishFor(unit.title) ? (
+                      <span className="block text-xs font-normal text-stone-400">
+                        {englishFor(unit.title)}
+                      </span>
+                    ) : null}
                   </p>
                   <ul className="mt-1 space-y-0.5 border-l border-stone-200 pl-2">
                     {unit.lessons.map((lesson) => {
