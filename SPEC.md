@@ -332,12 +332,19 @@ A1 completeness pass added 2026-12-03:
 - Reading texts (`Lesen`, Teil 1), sign tables (`Lesen`, Teil 3), and a free writing task (`Schreiben`, Teil 2) in each of the ten mock papers.
 - A word list completion lesson with the official Goethe A1 entries that were missing from the A-D to S-Z lessons.
 
-Total A1: 17 units, 130 lessons, 2,249 exercises.
+Total A1: 18 units, 135 lessons, 2,308 exercises.
 
 Sentence workshop added 2026-12-11:
 - `Pronomen und konjugierte Verben`: pronouns, regular and strong conjugation, sein and haben.
 - `Satzbau: Position 2 und die vier Muster`: Standard, Inverted, Transposed, Subordinated, the sentence bracket, and time before place.
 - `Ja/Nein-Fragen: das Verb beginnt`: how yes/no questions start with the conjugated verb, modal questions, and ja/nein/doch answers.
+
+A1 Feinschliff added 2026-12-11:
+- `Wissen, kennen, werden`: the three high-frequency verbs that were only incidental before.
+- `Vergleichen und Mengen`: comparatives, superlatives, viel/viele, mehr, alle, beide, and jeder.
+- `Aussprache und Intonation`: word stress, final sounds, the two ch sounds, and statement/question melody.
+- `Schreiben: Großschreibung, Kommas, Briefe`: capitalization, punctuation, formal and informal letters, dates.
+- `Sondern, Gegensätze und Besitz`: aber vs sondern, denn vs weil, and possession with von + dative.
 
 A1 Quiz Arena added 2026-12-06:
 - Seven quiz lessons in one unit: greetings and leave-takings, clock times in formal, informal, and regional forms, sentence structures, and one quiz each for Lesen, Hören, Schreiben, and Sprechen.
@@ -359,11 +366,11 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships (A1: 17 units, 130 lessons; A2: 10 units)
+  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 135 lessons; A2: 10 units)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 224 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 227 tests, production build all pass

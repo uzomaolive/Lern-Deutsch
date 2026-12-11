@@ -1,0 +1,256 @@
+import type { Lesson } from "../../../schema";
+import { schreibFrei } from "../exams/factories";
+
+export const schreibenUndGrossschreibung: Lesson = {
+  id: "schreiben-und-grossschreibung",
+  title: "Schreiben: Großschreibung, Kommas, Briefe",
+  summary:
+    "The writing rules A1 exams notice: capital nouns, clear punctuation, formal and informal letter structure, and dates.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Großschreibung",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "German capitalizes the first word of every sentence and every noun. That includes nouns in the middle of a sentence: Ich habe einen Termin. It also includes nominalized verbs and adjectives: das Essen, das Beste. The formal Sie is capitalized in letters: Wie geht es Ihnen, Frau Berger?",
+        },
+        {
+          type: "table",
+          caption: "Was wird großgeschrieben?",
+          head: ["Regel", "Beispiel"],
+          rows: [
+            ["Satzanfang", "Heute lerne ich Deutsch."],
+            ["alle Nomen", "Ich habe einen Termin."],
+            ["Nomen aus Verben", "Das Essen ist fertig."],
+            ["Namen und Länder", "Anna wohnt in Berlin."],
+            ["formelles Sie / Ihr", "Wie geht es Ihnen?"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Satzzeichen",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "End every statement with a period, every question with a question mark, and every exclamation with an exclamation mark. Use a comma between main clauses with aber, denn, oder, und, and before a subordinate clause with weil or dass.",
+        },
+        {
+          type: "table",
+          caption: "Die wichtigsten Zeichen",
+          head: ["Zeichen", "Wann", "Beispiel"],
+          rows: [
+            [".", "Aussage", "Ich komme morgen."],
+            ["?", "Frage", "Kommst du morgen?"],
+            ["!", "Ausruf, Bitte", "Kommen Sie bitte!"],
+            [",", "Nebensatz", "Ich komme nicht, weil ich krank bin."],
+            [",", "Aufzählung", "Ich kaufe Brot, Milch und Käse."],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Der formelle Brief",
+      blocks: [
+        {
+          type: "table",
+          caption: "Formell",
+          head: ["Teil", "Beispiel"],
+          rows: [
+            ["Anrede", "Sehr geehrte Frau Berger,"],
+            ["Einleitung", "ich schreibe Ihnen wegen ..."],
+            ["Inhalt", "Leider kann ich am Montag nicht kommen."],
+            ["Gruß", "Mit freundlichen Grüßen"],
+            ["Name", "Anna Weber"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Der informelle Brief",
+      blocks: [
+        {
+          type: "table",
+          caption: "Informell",
+          head: ["Teil", "Beispiel"],
+          rows: [
+            ["Anrede", "Liebe Nina, / Lieber Paul,"],
+            ["Einleitung", "wie geht es dir?"],
+            ["Inhalt", "Ich feiere am Samstag Geburtstag."],
+            ["Gruß", "Viele Grüße"],
+            ["Name", "Anna"],
+          ],
+        },
+        {
+          type: "tip",
+          text: "In a formal letter, use Sie and the last name. In an informal letter, use du and the first name. Do not mix the two.",
+        },
+      ],
+    },
+    {
+      heading: "Datum und Zahlen",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The date is day, month, year: 05.05.1995. With am, the ordinal takes -en: am fünften Mai. Prices use a comma: 4,50 Euro. Thousands use a dot: 1.000 Euro.",
+        },
+        {
+          type: "example",
+          de: "Ich bin am fünften Mai 1995 geboren.",
+          en: "I was born on 5 May 1995.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "table",
+          caption: "Fehler und die Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Ich habe einen termin.", "Ich habe einen Termin.", "Nouns are capitalized."],
+            ["Liebe Frau Berger, (informal)", "Sehr geehrte Frau Berger,", "Formal letters use Sehr geehrte."],
+            ["Mit freundlichen grüßen", "Mit freundlichen Grüßen", "Grüßen is a noun here."],
+            ["Ich komme nicht weil ich krank bin.", "Ich komme nicht, weil ich krank bin.", "Comma before the subordinate clause."],
+          ],
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "die-grossschreibung", de: "die Großschreibung", en: "capitalization", part: "noun f.", audio: true },
+    { id: "das-satzzeichen", de: "das Satzzeichen", en: "the punctuation mark", part: "noun n.", plural: "die Satzzeichen", audio: true },
+    { id: "das-komma", de: "das Komma", en: "the comma", part: "noun n.", plural: "die Kommas", audio: true },
+    { id: "der-brief", de: "der Brief", en: "the letter", part: "noun m.", plural: "die Briefe", audio: true },
+    { id: "die-anrede", de: "die Anrede", en: "the salutation", part: "noun f.", plural: "die Anreden", audio: true },
+    { id: "der-gruss", de: "der Gruß", en: "the closing", part: "noun m.", plural: "die Grüße", audio: true },
+    { id: "die-zeile", de: "die Zeile", en: "the line", part: "noun f.", plural: "die Zeilen", audio: true },
+    { id: "das-datum", de: "das Datum", en: "the date", part: "noun n.", plural: "die Daten", audio: true },
+    { id: "der-satz", de: "der Satz", en: "the sentence", part: "noun m.", plural: "die Sätze", audio: true },
+    { id: "der-absatz", de: "der Absatz", en: "the paragraph", part: "noun m.", plural: "die Absätze", audio: true },
+  ],
+  exercises: [
+    {
+      id: "gs01",
+      type: "multiple-choice",
+      title: "Übung 1: Das Nomen",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: ["Ich habe einen termin.", "Ich habe einen Termin.", "Ich habe einen TERMIN."],
+      correctIndex: 1,
+      explain: "Nouns are capitalized, but not written in all caps.",
+    },
+    {
+      id: "gs02",
+      type: "multiple-choice",
+      title: "Übung 2: Der Satzanfang",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: ["heute lerne ich Deutsch.", "Heute lerne ich Deutsch.", "Heute Lerne ich Deutsch."],
+      correctIndex: 1,
+      explain: "Capitalize the first word, not the verb.",
+    },
+    {
+      id: "gs03",
+      type: "multiple-choice",
+      title: "Übung 3: Das Nomen aus einem Verb",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: ["Das essen ist fertig.", "Das Essen ist fertig.", "Das ESSEN ist fertig."],
+      correctIndex: 1,
+      explain: "Das Essen comes from essen and is a noun, so it is capitalized.",
+    },
+    {
+      id: "gs04",
+      type: "multiple-choice",
+      title: "Übung 4: Die formelle Anrede",
+      instruction: "Welche Anrede passt in eine formelle E-Mail?",
+      prompt: "___ Frau Berger,",
+      options: ["Liebe", "Sehr geehrte", "Hallo"],
+      correctIndex: 1,
+      explain: "Formal: Sehr geehrte Frau Berger,",
+    },
+    {
+      id: "gs05",
+      type: "multiple-choice",
+      title: "Übung 5: Der Gruß",
+      instruction: "Welcher Gruß passt in eine formelle E-Mail?",
+      prompt: "Wählen Sie den Gruß.",
+      options: ["Viele Grüße", "Mit freundlichen Grüßen", "Tschüss"],
+      correctIndex: 1,
+      explain: "Formal: Mit freundlichen Grüßen.",
+    },
+    {
+      id: "gs06",
+      type: "multiple-choice",
+      title: "Übung 6: Das Komma",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: ["Ich komme nicht weil ich krank bin.", "Ich komme nicht, weil ich krank bin.", "Ich komme nicht weil, ich krank bin."],
+      correctIndex: 1,
+      explain: "Comma before the subordinate clause with weil.",
+    },
+    {
+      id: "gs07",
+      type: "multiple-choice",
+      title: "Übung 7: Die Aufzählung",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: ["Ich kaufe Brot Milch und Käse.", "Ich kaufe Brot, Milch und Käse.", "Ich kaufe Brot, Milch, und, Käse."],
+      correctIndex: 1,
+      explain: "Comma between items, no comma before und.",
+    },
+    {
+      id: "gs08",
+      type: "word-order",
+      title: "Übung 8: Der Satz",
+      instruction: "Bauen Sie den Satz mit korrekter Großschreibung.",
+      chunks: ["Ich", "habe", "einen", "Termin", "am", "Montag."],
+      translation: "I have an appointment on Monday.",
+      explain: "Termin and Montag are nouns and stay capitalized.",
+    },
+    {
+      id: "gs09",
+      type: "word-order",
+      title: "Übung 9: Die formelle Zeile",
+      instruction: "Bauen Sie die formelle Zeile.",
+      chunks: ["Sehr", "geehrte", "Frau", "Berger,"],
+      translation: "Dear Mrs Berger,",
+      explain: "Sehr geehrte is the formal salutation.",
+    },
+    {
+      id: "gs10",
+      type: "fill-blank",
+      title: "Übung 10: Der Gruß",
+      instruction: "Ergänzen Sie den formellen Gruß.",
+      sentence: "Mit freundlichen ___",
+      translation: "Kind regards",
+      blanks: [{ answers: ["Grüßen"], hint: "formell" }],
+      explain: "Mit freundlichen Grüßen.",
+    },
+    {
+      id: "gs11",
+      type: "matching",
+      title: "Übung 11: Briefteile",
+      instruction: "Verbinden Sie den Teil mit dem Beispiel.",
+      pairs: [
+        ["formelle Anrede", "Sehr geehrte Frau Berger,"],
+        ["informelle Anrede", "Liebe Nina,"],
+        ["formeller Gruß", "Mit freundlichen Grüßen"],
+        ["informeller Gruß", "Viele Grüße"],
+      ],
+    },
+    schreibFrei(
+      12,
+      "Schreiben Sie eine kurze E-Mail an Ihre Lehrerin Frau Berger. Sie können am Montag nicht zum Kurs kommen.",
+      [
+        "Schreiben Sie eine passende Anrede.",
+        "Nennen Sie den Grund.",
+        "Schreiben Sie einen passenden Gruß.",
+      ],
+      "Sehr geehrte Frau Berger, leider kann ich am Montag nicht zum Kurs kommen. Ich bin krank. Mit freundlichen Grüßen, Anna Weber",
+    ),
+  ],
+};
