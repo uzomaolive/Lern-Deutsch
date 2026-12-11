@@ -4,8 +4,11 @@ import { repository } from "../../../index";
 const unit = repository.getUnit("a1", "feinschliff")!;
 
 describe("A1 Feinschliff", () => {
-  it("adds the last five structure lessons", () => {
+  it("adds the last eight structure lessons", () => {
     expect(unit.lessons.map((lesson) => lesson.id)).toEqual([
+      "satzanalyse",
+      "adjektive-und-menschen",
+      "war-und-hatte",
       "wissen-kennen-werden",
       "vergleichen-und-mengen",
       "aussprache-und-intonation",
@@ -30,5 +33,9 @@ describe("A1 Feinschliff", () => {
     expect(content).toContain("Intonation");
     expect(content).toContain("Großschreibung");
     expect(content).toContain("sondern");
+    expect(content).toContain("Satzanalyse");
+    expect(content).toContain("Akkusativobjekt");
+    expect(content).toContain("war");
+    expect(content).toContain("hatte");
   });
 });

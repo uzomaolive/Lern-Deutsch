@@ -66,7 +66,7 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 
 ## Result
 
-- A1 now has 18 units, 135 lessons, 2,308 exercises, and 7,396 vocabulary items.
+- A1 now has 18 units, 138 lessons, 2,342 exercises, and 7,438 vocabulary items.
 - All ten mock papers have two reading texts, five signs, and a free writing task.
 - The exam guide sits at the top of Exam Prep.
 - `grammatik-kompakt-3` covers reflexive verbs, `was für ein`, fixed prepositions, `dieser`, and nouns from verbs.
@@ -74,9 +74,9 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 - Goethe A1 trainer added: `/exam` hub with readiness and skill progress, ten timed reading tests, ten timed listening tests, a 26-task writing lab with local rubric feedback, and a three-part speaking simulation with recording and rubric feedback.
 - A1 Quiz Arena added: seven quiz lessons for greetings, clock times, sentence structures, and one quiz each for reading, listening, writing, and speaking.
 - Sentence workshop added inside Grammatik Kompakt 3: pronouns and conjugated verbs, the four sentence patterns, and yes/no questions that begin with the conjugated verb.
-- A1 Feinschliff unit added: wissen/kennen/werden, comparisons and quantities, pronunciation and intonation, writing conventions, and sondern plus von + dative possession.
+- A1 Feinschliff unit added: sentence analysis, adjectives for people and things, war/hatte recognition, wissen/kennen/werden, comparisons and quantities, pronunciation and intonation, writing conventions, and sondern plus von + dative possession.
 - Lint errors in the games components are fixed. Only unused-variable warnings remain in the content generation scripts.
-- Verification: lint passes, typecheck clean, 227 tests pass, production build succeeds, 163 A1 routes return 200.
+- Verification: lint passes, typecheck clean, 227 tests pass, production build succeeds, 166 A1 routes return 200.
 
 ## Open Questions
 
