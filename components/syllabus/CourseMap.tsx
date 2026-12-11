@@ -6,6 +6,7 @@ import { useMounted } from "@/hooks/useMounted";
 import { isLessonCompleted } from "@/lib/progress/reducer";
 import { repository } from "@/content";
 import type { LevelId } from "@/content/schema";
+import { englishFor } from "@/lib/i18n/headings";
 
 export interface LessonSummary {
   id: string;
@@ -116,6 +117,11 @@ export function CourseMap({ levels }: CourseMapProps) {
                         {level.title} · Unit {unitIndex + 1}
                       </span>
                       {unit.title}
+                      {englishFor(unit.title) ? (
+                        <span className="block text-sm font-normal text-stone-500">
+                          ({englishFor(unit.title)})
+                        </span>
+                      ) : null}
                     </h3>
                     <span className="text-sm text-stone-500">{unit.theme}</span>
                   </div>
@@ -171,7 +177,14 @@ export function CourseMap({ levels }: CourseMapProps) {
                             <span aria-hidden="true" className={done ? "text-emerald-600" : started ? "text-amber-500" : "text-stone-300"}>
                               {done ? "✓" : started ? "●" : "○"}
                             </span>
-                            {lesson.title}
+                            <span className="min-w-0">
+                              <span className="block">{lesson.title}</span>
+                              {englishFor(lesson.title) ? (
+                                <span className="block text-xs text-stone-400">
+                                  {englishFor(lesson.title)}
+                                </span>
+                              ) : null}
+                            </span>
                           </Link>
                         </li>
                       );
