@@ -14,6 +14,25 @@ import { goetheSchreiben30 } from "./exams/goethe-schreiben-30";
 import { goetheFreiesSchreiben } from "./exams/goethe-freies-schreiben";
 import { goetheSprechen30 } from "./exams/goethe-sprechen-30";
 import { goetheGuide } from "./exams/goethe-guide";
+import { zusatzByPaper, zusatzExercises } from "./exams/zusatz";
+
+const papers = [
+  goetheExam01,
+  goetheExam02,
+  goetheExam03,
+  goetheExam04,
+  goetheExam05,
+  goetheExam06,
+  goetheExam07,
+  goetheExam08,
+  goetheExam09,
+  goetheExam10,
+].map((paper) => {
+  const extra = zusatzByPaper[paper.id];
+  return extra
+    ? { ...paper, exercises: [...paper.exercises, ...zusatzExercises(extra)] }
+    : paper;
+});
 
 export const examPrep: Unit = {
   id: "exam-prep",
@@ -21,16 +40,7 @@ export const examPrep: Unit = {
   theme: "Prüfungsvorbereitung: Prüfungen im Originalformat",
   lessons: [
     goetheGuide,
-    goetheExam01,
-    goetheExam02,
-    goetheExam03,
-    goetheExam04,
-    goetheExam05,
-    goetheExam06,
-    goetheExam07,
-    goetheExam08,
-    goetheExam09,
-    goetheExam10,
+    ...papers,
     goetheSchreiben30,
     goetheFreiesSchreiben,
     goetheSprechen30,

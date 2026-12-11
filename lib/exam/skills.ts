@@ -42,6 +42,11 @@ export function skillOfExercise(
   if (lessonId.includes("schreiben")) return "schreiben";
   if (lessonId.includes("hoeren")) return "hoeren";
 
+  if (exercise.title.startsWith("Zusatz: Lesen")) return "lesen";
+  if (exercise.title.startsWith("Zusatz: Hören")) return "hoeren";
+  if (exercise.title.startsWith("Zusatz: Schreiben")) return "schreiben";
+  if (exercise.title.startsWith("Zusatz: Sprechen")) return "sprechen";
+
   if (exercise.title.startsWith("Lesen")) return "lesen";
   if (exercise.title.startsWith("Sprechen")) return "sprechen";
   if (exercise.title.startsWith("Schreiben")) return "schreiben";

@@ -333,7 +333,7 @@ A1 completeness pass added 2026-12-03:
 - Reading texts (`Lesen`, Teil 1), sign tables (`Lesen`, Teil 3), and a free writing task (`Schreiben`, Teil 2) in each of the ten mock papers.
 - A word list completion lesson with the official Goethe A1 entries that were missing from the A-D to S-Z lessons.
 
-Total A1: 18 units, 138 lessons, 2,342 exercises.
+Total A1: 18 units, 138 lessons, 2,402 exercises.
 
 Sentence workshop added 2026-12-11:
 - `Pronomen und konjugierte Verben`: pronouns, regular and strong conjugation, sein and haben.
@@ -355,6 +355,7 @@ A1 Quiz Arena added 2026-12-06:
 - Short sections keep the rules visible, and every task gives instant feedback.
 
 Goethe A1 trainer added 2026-12-04:
+- Each of the ten mock papers now has 45 exercises: the official 15 Hören, 15 Lesen, 2 Schreiben, and 3 Sprechen tasks, plus six labelled `Zusatz` exercises for extra listening, reading, writing, and speaking practice.
 - `/exam` hub with readiness score, per-skill progress, mock-paper progress, and next-step guidance.
 - `/exam/lesen` and `/exam/hoeren`: ten timed skill tests each, reusing the reading texts, signs, and questions from the ten mock papers.
 - `/exam/schreiben`: all 26 A1 writing tasks in one lab, with local feedback for content, length, structure, and common grammar traps.
@@ -377,4 +378,4 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 231 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 233 tests, production build all pass
