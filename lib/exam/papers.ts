@@ -41,7 +41,8 @@ export function getExamPaper(paperId: string): ExamPaper | null {
     readingSections,
     readingExercises: lesson.exercises.filter(
       (exercise) =>
-        exercise.type === "multiple-choice" && exercise.title.startsWith("Lesen"),
+        exercise.type === "multiple-choice" &&
+        (exercise.title.startsWith("Lesen") || exercise.title === "Zusatz: Lesen"),
     ),
     listeningSections,
     listeningExercises: lesson.exercises.filter(

@@ -10,8 +10,8 @@ describe("exam paper slices", () => {
   it("splits reading and listening exercises", () => {
     const paper = getExamPaper("goethe-a1-pruefung-01-alltag");
     expect(paper).not.toBeNull();
-    expect(paper?.readingExercises).toHaveLength(15);
-    expect(paper?.listeningExercises).toHaveLength(15);
+    expect(paper?.readingExercises).toHaveLength(16);
+    expect(paper?.listeningExercises).toHaveLength(16);
     expect(paper?.readingSections.map((section) => section.heading)).toContain(
       "Lesen, Teil 1: Text A und Text B",
     );

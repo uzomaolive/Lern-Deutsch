@@ -38,9 +38,12 @@ describe("Goethe A1 mock papers", () => {
     }
   });
 
-  it("keeps the 15 listening and 15 reading items per paper", () => {
+  it("keeps the official 15 listening and 15 reading items per paper", () => {
     for (const paper of papers) {
-      const listening = paper.exercises.filter((exercise) => exercise.type === "listening");
+      const listening = paper.exercises.filter(
+        (exercise) =>
+          exercise.type === "listening" && !exercise.title.startsWith("Zusatz"),
+      );
       const reading = paper.exercises.filter(
         (exercise) => exercise.type === "multiple-choice" && exercise.title.startsWith("Lesen"),
       );
@@ -51,12 +54,38 @@ describe("Goethe A1 mock papers", () => {
 
   it("offers a free writing task with three content points", () => {
     for (const paper of papers) {
-      const writing = paper.exercises.filter((exercise) => exercise.type === "writing");
+      const writing = paper.exercises.filter(
+        (exercise) => exercise.type === "writing" && !exercise.title.startsWith("Zusatz"),
+      );
       expect(writing, paper.id).toHaveLength(1);
       if (writing[0]?.type === "writing") {
         expect(writing[0].points.length, paper.id).toBeGreaterThanOrEqual(3);
-        expect(writing[0].modelAnswer.split(/\s+/).length, paper.id).toBeGreaterThanOrEqual(20);
+        expect(
+          writing[0].modelAnswer.split(/\s+/).length,
+          paper.id,
+        ).toBeGreaterThanOrEqual(20);
       }
+    }
+  });
+
+  it("adds at least 40 exercises and covers all four skills in every paper", () => {
+    for (const paper of papers) {
+      expect(paper.exercises.length, paper.id).toBeGreaterThanOrEqual(40);
+      const types = new Set(paper.exercises.map((exercise) => exercise.type));
+      expect(types.has("listening"), paper.id).toBe(true);
+      expect(types.has("multiple-choice"), paper.id).toBe(true);
+      expect(types.has("writing"), paper.id).toBe(true);
+      expect(types.has("word-order"), paper.id).toBe(true);
+    }
+  });
+
+  it("adds six labelled extra exercises per paper", () => {
+    for (const paper of papers) {
+      const extra = paper.exercises.filter((exercise) =>
+        exercise.title.startsWith("Zusatz"),
+      );
+      expect(extra, paper.id).toHaveLength(6);
+      expect(new Set(extra.map((exercise) => exercise.type)).size, paper.id).toBeGreaterThanOrEqual(4);
     }
   });
 });

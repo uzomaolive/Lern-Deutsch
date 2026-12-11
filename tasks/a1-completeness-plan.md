@@ -66,7 +66,7 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 
 ## Result
 
-- A1 now has 18 units, 138 lessons, 2,342 exercises, and 7,438 vocabulary items.
+- A1 now has 18 units, 138 lessons, 2,402 exercises, and 7,438 vocabulary items.
 - All ten mock papers have two reading texts, five signs, and a free writing task.
 - The exam guide sits at the top of Exam Prep.
 - `grammatik-kompakt-3` covers reflexive verbs, `was für ein`, fixed prepositions, `dieser`, and nouns from verbs.
@@ -76,8 +76,9 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 - Sentence workshop added inside Grammatik Kompakt 3: pronouns and conjugated verbs, the four sentence patterns, and yes/no questions that begin with the conjugated verb.
 - English glosses added to German unit titles, lesson titles, and section headings. Grammar terms and example forms stay in German.
 - A1 Feinschliff unit added: sentence analysis, adjectives for people and things, war/hatte recognition, wissen/kennen/werden, comparisons and quantities, pronunciation and intonation, writing conventions, and sondern plus von + dative possession.
+- Every mock paper expanded from 39 to 45 exercises with six labelled Zusatz tasks across listening, reading, writing, and speaking.
 - Lint errors in the games components are fixed. Only unused-variable warnings remain in the content generation scripts.
-- Verification: lint passes, typecheck clean, 231 tests pass, production build succeeds, 166 A1 routes return 200.
+- Verification: lint passes, typecheck clean, 233 tests pass, production build succeeds, 166 A1 routes return 200.
 
 ## Open Questions
 
