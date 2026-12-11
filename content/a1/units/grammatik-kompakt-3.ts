@@ -1,10 +1,16 @@
 import type { Lesson, Unit } from "../../schema";
+import {
+  jaNeinFragenVertieft,
+  pronomenUndKonjugation,
+  satzbauVerbposition,
+} from "./satzbau-werkstatt";
 
 /**
- * The five A1 grammar items that the main units introduce only in passing:
+ * The A1 grammar items that the main units introduce only in passing:
  * reflexive verbs, was für ein, verbs with fixed prepositions, the
- * demonstrative dieser, and nouns made from verbs. Each lesson owns one
- * syllabus item and drills it with the full exercise set.
+ * demonstrative dieser, nouns made from verbs, and a detailed sentence
+ * workshop for pronouns, conjugation, sentence patterns, and yes/no
+ * questions.
  */
 
 const reflexiveVerben: Lesson = {
@@ -1075,6 +1081,16 @@ const nomenAusVerben: Lesson = {
 export const grammatikKompakt3: Unit = {
   id: "grammatik-kompakt-3",
   title: "Grammatik Kompakt 3",
-  theme: "Die letzten A1-Bausteine: reflexive Verben, Fragewörter und feste Präpositionen",
-  lessons: [reflexiveVerben, wasFuerEin, festePraepositionen, dieser, nomenAusVerben],
+  theme:
+    "Die letzten A1-Bausteine: Pronomen, konjugierte Verben, Satzbau, Ja/Nein-Fragen und feste Präpositionen",
+  lessons: [
+    pronomenUndKonjugation,
+    satzbauVerbposition,
+    jaNeinFragenVertieft,
+    reflexiveVerben,
+    wasFuerEin,
+    festePraepositionen,
+    dieser,
+    nomenAusVerben,
+  ],
 };

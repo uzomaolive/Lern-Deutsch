@@ -6,8 +6,11 @@ const unit = repository.getUnit("a1", "grammatik-kompakt-3")!;
 const lessons: Lesson[] = unit.lessons;
 
 describe("Grammatik Kompakt 3", () => {
-  it("covers the five A1 items that were missing from the syllabus", () => {
+  it("covers the A1 grammar gaps and the sentence workshop", () => {
     expect(lessons.map((lesson) => lesson.id)).toEqual([
+      "pronomen-und-konjugation",
+      "satzbau-verbposition",
+      "ja-nein-fragen-vertieft",
       "reflexive-verben-a1",
       "was-fuer-ein",
       "verben-mit-praepositionen",

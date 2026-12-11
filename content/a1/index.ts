@@ -15,6 +15,7 @@ import { grammatikKompakt3 } from "./units/grammatik-kompakt-3";
 import { examPrep } from "./units/exam-prep";
 import { kurzgeschichten } from "./units/kurzgeschichten";
 import { quizArena } from "./units/quiz-arena";
+import { feinschliff } from "./units/feinschliff";
 import { wortschatz } from "./units/wortschatz";
 
 export const a1: Level = {
@@ -39,6 +40,7 @@ export const a1: Level = {
     grammatikKompakt3,
     examPrep,
     quizArena,
+    feinschliff,
     kurzgeschichten,
     wortschatz,
   ],
