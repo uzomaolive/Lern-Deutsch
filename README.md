@@ -47,7 +47,7 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 
 ## Structure
 
-- `app/` Next.js App Router routes. `/` is the course map; `/l/[level]/[unit]/[lesson]` are lesson pages; `/exam` is the Goethe A1 trainer with timed Lesen and Hören tests, a writing lab, and a three-part speaking simulation; `/vocabulary` is the A1 vocabulary test in batches of 30.
+- `app/` Next.js App Router routes. `/` is the course map; `/l/[level]/[unit]/[lesson]` are lesson pages; `/exam` is the Goethe A1 trainer with timed Lesen and Hören tests, a writing lab, and a three-part speaking simulation; `/vocabulary` is the A1 vocabulary test in batches of 30; `/culture` is the Germany and German language reference with a 20-question quiz.
 - `content/` typed curriculum data: levels, units, lessons, vocab, exercises. A1 is complete: 18 units, 138 lessons, ten Goethe mock papers with 45 exercises each, a seven-lesson quiz arena, a detailed pronoun and sentence-structure workshop, the A1 Feinschliff unit, and the full Goethe A1 word list. German unit titles, lesson titles, and section headings show an English gloss in brackets. A2 is in progress: 10 of 87 lessons are ready, including Unit 1 Beziehungen und Feste and the first four lessons of the A2 Grammatik Kurs. Remaining A2 lessons render as coming-soon shells.
 - `components/` UI, syllabus, lesson, and exercise components.
 - `lib/` pure domain logic: progress store, scoring, streak, TTS.

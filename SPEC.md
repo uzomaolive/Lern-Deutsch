@@ -25,6 +25,7 @@ User stories:
 - Course map shows per-unit progress bars and a computed "continue here" next step.
 - `/exam` is a Goethe A1 trainer: readiness across all four skills, ten timed reading tests, ten timed listening tests, a writing lab with a local rubric, and a three-part speaking simulation with timer, recording, transcript, and rubric feedback.
 - `/vocabulary` turns the A1 word list into 37 test batches of 30 words, with English to German and German to English multiple choice, example sentences after answering, and keyboard shortcuts.
+- `/culture` is a Landeskunde reference: Germany at a glance, all 16 federal states, the nine neighbours, German-speaking countries, language facts, everyday culture, and a 20-question interactive quiz.
 - German unit titles, lesson titles, and section headings show an English gloss in brackets, while German grammar terms and example forms stay intact.
 - `/vocabulary` is a batch vocabulary test over the A1 word list: 30 questions per batch, English to German and German to English modes, four options, example sentences, instant feedback, and keyboard 1–4.
 - `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.
@@ -60,6 +61,7 @@ german-app/
 │   ├── exam/                → Goethe A1 trainer: hub, timed Lesen/Hören,
 │   │                          writing lab, three-part speaking simulation
 │   ├── vocabulary/          → A1 vocabulary test in batches of 30
+│   ├── culture/             → Landeskunde: Germany, neighbours, language, quiz
 │   └── l/[level]/[unit]/[lesson]/page.tsx  → Lesson pages; [level] = a1|a2
 ├── components/
 │   ├── ui/                  → Button, Card, ProgressBar, Badge, SpeakButton
@@ -383,4 +385,4 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 244 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 248 tests, production build all pass
