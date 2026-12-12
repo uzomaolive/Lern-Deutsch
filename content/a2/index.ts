@@ -1,4 +1,5 @@
 import type { Level, Lesson } from "../schema";
+import { beziehungenUndFeste } from "./units/beziehungen-und-feste";
 
 function planned(id: string, title: string, summary: string): Lesson {
   return { id, title, summary, status: "planned", sections: [], vocab: [], exercises: [] };
@@ -11,43 +12,7 @@ export const a2: Level = {
   description:
     "The past tense, subordinate clauses, dative verbs, and the prepositions and connectors that make German flow.",
   units: [
-    {
-      id: "beziehungen-und-feste",
-      title: "Beziehungen und Feste",
-      theme: "Relationships and celebrations",
-      lessons: [
-        planned(
-          "feste-und-feiern",
-          "Feste und Feiern",
-          "Celebrations and occasions: Geburtstag, Weihnachten, Hochzeit.",
-        ),
-        planned(
-          "einladungen-planen",
-          "Einladungen planen",
-          "Making and accepting invitations; fixing dates and times.",
-        ),
-        planned(
-          "geschenke",
-          "Geschenke",
-          "Giving gifts and polite thanks; gefallen and schenken.",
-        ),
-        planned(
-          "reflexivverben-einfuehrung",
-          "Reflexivverben: sich freuen, sich treffen",
-          "First reflexive verbs and their pronouns.",
-        ),
-        planned(
-          "nebensaetze-weil",
-          "Sätze mit weil",
-          "Reason clauses with verb-final word order.",
-        ),
-        planned(
-          "dativverben",
-          "Dativverben",
-          "helfen, gefallen, gehören, antworten, danken: verbs with the dative.",
-        ),
-      ],
-    },
+    beziehungenUndFeste,
     {
       id: "alltagsgeschichten",
       title: "Alltagsgeschichten",

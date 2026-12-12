@@ -3,14 +3,18 @@ import { repository } from "@/content";
 import { englishFor, hasTranslation } from "./headings";
 
 describe("heading translations", () => {
-  it("covers every A1 lesson title and section heading", () => {
-    const a1 = repository.getLevel("a1")!;
-    for (const unit of a1.units) {
-      expect(hasTranslation(unit.title), unit.title).toBe(true);
-      for (const lesson of unit.lessons) {
-        expect(hasTranslation(lesson.title), lesson.title).toBe(true);
-        for (const section of lesson.sections) {
-          expect(hasTranslation(section.heading), section.heading).toBe(true);
+  it("covers every ready lesson title and section heading", () => {
+    for (const level of ["a1", "a2"] as const) {
+      const data = repository.getLevel(level)!;
+      for (const unit of data.units) {
+        if (!unit.lessons.some((lesson) => lesson.status === "ready")) continue;
+        expect(hasTranslation(unit.title), unit.title).toBe(true);
+        for (const lesson of unit.lessons) {
+          if (lesson.status !== "ready") continue;
+          expect(hasTranslation(lesson.title), lesson.title).toBe(true);
+          for (const section of lesson.sections) {
+            expect(hasTranslation(section.heading), section.heading).toBe(true);
+          }
         }
       }
     }
@@ -32,5 +36,10 @@ describe("heading translations", () => {
 
   it("does not duplicate already English text", () => {
     expect(englishFor("A1 Quiz Arena")).toBeNull();
+  });
+
+  it("glosses A2 headings too", () => {
+    expect(englishFor("weil oder denn?")).toBe("weil or denn?");
+    expect(englishFor("Feste im Jahreslauf")).toBe("Celebrations through the year");
   });
 });

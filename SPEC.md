@@ -376,9 +376,10 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Success criteria section 2 testable end-to-end at milestone ends
   - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 10 units)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
+  - [x] A2 Unit 1 authored: Beziehungen und Feste, six ready lessons covering celebrations, invitations, gifts, reflexive verbs, weil clauses, and dative verbs (72 exercises)
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 236 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 241 tests, production build all pass
