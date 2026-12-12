@@ -101,7 +101,11 @@ export default async function WordListPage({ params }: WordListPageProps) {
 
       <p className="mt-8 text-sm text-stone-500">
         Practise these words in the games section — every list pairs with the
-        flashcard, matching and scramble games.
+        flashcard, matching and scramble games. Or take the{" "}
+        <Link href="/vocabulary" className="font-medium text-amber-700 hover:underline">
+          A1 vocabulary test
+        </Link>{" "}
+        in batches of 30.
       </p>
     </div>
   );
