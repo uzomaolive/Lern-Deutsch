@@ -75,6 +75,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Course
               </Link>
+              <Link
+                href="/culture"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Culture
+              </Link>
             </nav>
           </div>
         </header>
