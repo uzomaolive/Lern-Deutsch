@@ -77,8 +77,9 @@ The audit also confirmed what is already complete: all ten themes, the full gram
 - English glosses added to German unit titles, lesson titles, and section headings. Grammar terms and example forms stay in German.
 - A1 Feinschliff unit added: sentence analysis, adjectives for people and things, war/hatte recognition, wissen/kennen/werden, comparisons and quantities, pronunciation and intonation, writing conventions, and sondern plus von + dative possession.
 - Every mock paper expanded from 39 to 45 exercises with six labelled Zusatz tasks across listening, reading, writing, and speaking.
+- Vocabulary test added at `/vocabulary`: 37 batches of 30 words, English to German and German to English, four options, examples, feedback, and keyboard shortcuts.
 - Lint errors in the games components are fixed. Only unused-variable warnings remain in the content generation scripts.
-- Verification: lint passes, typecheck clean, 233 tests pass, production build succeeds, 166 A1 routes return 200.
+- Verification: lint passes, typecheck clean, 236 tests pass, production build succeeds, 204 routes return 200.
 
 ## Open Questions
 

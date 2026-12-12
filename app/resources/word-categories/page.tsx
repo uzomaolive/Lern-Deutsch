@@ -25,6 +25,13 @@ export default function WordCategoriesPage() {
           {wordLists.reduce((sum, list) => sum + list.words.length, 0)} words ·
           no signup required
         </p>
+        <Link
+          href="/vocabulary"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950 transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        >
+          Test your vocabulary in batches of 30
+          <span aria-hidden="true">→</span>
+        </Link>
       </header>
 
       <div className="space-y-12">
