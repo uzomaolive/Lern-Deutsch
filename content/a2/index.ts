@@ -1,5 +1,6 @@
 import type { Level, Lesson } from "../schema";
 import { beziehungenUndFeste } from "./units/beziehungen-und-feste";
+import { a2Grammatik } from "./units/a2-grammatik";
 
 function planned(id: string, title: string, summary: string): Lesson {
   return { id, title, summary, status: "planned", sections: [], vocab: [], exercises: [] };
@@ -13,6 +14,7 @@ export const a2: Level = {
     "The past tense, subordinate clauses, dative verbs, and the prepositions and connectors that make German flow.",
   units: [
     beziehungenUndFeste,
+    a2Grammatik,
     {
       id: "alltagsgeschichten",
       title: "Alltagsgeschichten",

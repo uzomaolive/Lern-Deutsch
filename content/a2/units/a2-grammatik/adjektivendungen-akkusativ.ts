@@ -1,0 +1,221 @@
+import type { Lesson } from "../../../schema";
+
+export const adjektivendungenAkkusativ: Lesson = {
+  id: "adjektivendungen-akkusativ",
+  title: "Adjektivendungen: Akkusativ",
+  summary:
+    "Adjective endings in the accusative after der-words, ein-words, and no article, with the masculine change as the main event.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Was ändert sich?",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "In the accusative only the masculine changes. That is true for articles and for adjectives. Der gute Mann becomes den guten Mann. Ein guter Mann becomes einen guten Mann. Feminine, neuter, and plural look the same as in the nominative.",
+        },
+        {
+          type: "table",
+          caption: "Nominativ und Akkusativ",
+          head: ["Genus", "Nominativ", "Akkusativ"],
+          rows: [
+            ["maskulin", "der gute Mann", "den guten Mann"],
+            ["feminin", "die gute Frau", "die gute Frau"],
+            ["neutrum", "das gute Kind", "das gute Kind"],
+            ["Plural", "die guten Kinder", "die guten Kinder"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Nach der-Wörtern",
+      blocks: [
+        {
+          type: "table",
+          caption: "Schwache Endungen im Akkusativ",
+          head: ["Genus", "Beispiel", "Endung"],
+          rows: [
+            ["maskulin", "den guten Mann", "-en"],
+            ["feminin", "die gute Frau", "-e"],
+            ["neutrum", "das gute Kind", "-e"],
+            ["Plural", "die guten Kinder", "-en"],
+          ],
+        },
+        {
+          type: "tip",
+          text: "After a der-word, the masculine accusative is always -en. You already know den, so the adjective follows with -en.",
+        },
+      ],
+    },
+    {
+      heading: "Nach ein-Wörtern",
+      blocks: [
+        {
+          type: "table",
+          caption: "Gemischte Endungen im Akkusativ",
+          head: ["Genus", "Beispiel", "Endung"],
+          rows: [
+            ["maskulin", "einen guten Mann", "-en"],
+            ["feminin", "eine gute Frau", "-e"],
+            ["neutrum", "ein gutes Kind", "-es"],
+            ["Plural", "keine guten Kinder", "-en"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The masculine accusative is the key change: ein guter Mann → einen guten Mann. The article shows -en, and the adjective also takes -en. Neuter stays -es, feminine stays -e, plural stays -en.",
+        },
+      ],
+    },
+    {
+      heading: "Ohne Artikel",
+      blocks: [
+        {
+          type: "table",
+          caption: "Starke Endungen im Akkusativ",
+          head: ["Genus", "Beispiel", "Endung"],
+          rows: [
+            ["maskulin", "guten Wein", "-en"],
+            ["feminin", "gute Milch", "-e"],
+            ["neutrum", "gutes Brot", "-es"],
+            ["Plural", "gute Äpfel", "-e"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "table",
+          caption: "Fehler und die Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Ich kaufe den gute Mann.", "Ich kaufe den guten Mann.", "Masculine accusative after den takes -en."],
+            ["Ich kaufe einen guter Mann.", "Ich kaufe einen guten Mann.", "After einen, the adjective also takes -en."],
+            ["Ich sehe die gute Frau. (correct)", "Ich sehe die gute Frau.", "Feminine does not change."],
+            ["Ich lese das gutes Buch.", "Ich lese das gute Buch.", "After das, the adjective is -e."],
+          ],
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "kaufen", de: "kaufen", en: "to buy", part: "verb", audio: true },
+    { id: "sehen", de: "sehen", en: "to see", part: "verb", audio: true },
+    { id: "lesen", de: "lesen", en: "to read", part: "verb", audio: true },
+    { id: "gut", de: "gut", en: "good", part: "adjective", audio: true },
+    { id: "neu", de: "neu", en: "new", part: "adjective", audio: true },
+    { id: "klein", de: "klein", en: "small", part: "adjective", audio: true },
+    { id: "freundlich", de: "freundlich", en: "friendly", part: "adjective", audio: true },
+    { id: "der-apfel", de: "der Apfel", en: "the apple", part: "noun m.", plural: "die Äpfel", audio: true },
+    { id: "der-kaffee", de: "der Kaffee", en: "the coffee", part: "noun m.", plural: "die Kaffees", audio: true },
+    { id: "die-tasche", de: "die Tasche", en: "the bag", part: "noun f.", plural: "die Taschen", audio: true },
+    { id: "das-buch", de: "das Buch", en: "the book", part: "noun n.", plural: "die Bücher", audio: true },
+    { id: "die-schuhe", de: "die Schuhe", en: "the shoes", part: "noun pl.", audio: true },
+  ],
+  exercises: [
+    {
+      id: "aa01",
+      type: "multiple-choice",
+      title: "Übung 1: Der Mann",
+      instruction: "Wählen Sie die richtige Endung.",
+      prompt: "Ich sehe den gut___ Mann.",
+      options: ["-e", "-en", "-er"],
+      correctIndex: 1,
+      explain: "Masculine accusative after den: den guten Mann.",
+    },
+    {
+      id: "aa02",
+      type: "multiple-choice",
+      title: "Übung 2: Ein Mann",
+      instruction: "Wählen Sie die richtige Form.",
+      prompt: "Ich kaufe einen ___ Apfel.",
+      options: ["guter", "guten", "gute"],
+      correctIndex: 1,
+      explain: "After einen, the adjective takes -en: einen guten Apfel.",
+    },
+    {
+      id: "aa03",
+      type: "fill-blank",
+      title: "Übung 3: Die Tasche",
+      instruction: "Ergänzen Sie die Endung.",
+      sentence: "Ich kaufe die klein___ Tasche.",
+      translation: "I am buying the small bag.",
+      blanks: [{ answers: ["kleine"], hint: "die + adjective" }],
+      explain: "Feminine accusative does not change: die kleine Tasche.",
+    },
+    {
+      id: "aa04",
+      type: "fill-blank",
+      title: "Übung 4: Das Buch",
+      instruction: "Ergänzen Sie die Endung.",
+      sentence: "Ich lese das neu___ Buch.",
+      translation: "I am reading the new book.",
+      blanks: [{ answers: ["neue"], hint: "das + adjective" }],
+      explain: "Neuter accusative after das: das neue Buch.",
+    },
+    {
+      id: "aa05",
+      type: "matching",
+      title: "Übung 5: Endungen",
+      instruction: "Verbinden Sie den Ausdruck mit der richtigen Endung.",
+      pairs: [
+        ["den guten Mann", "-en"],
+        ["einen guten Mann", "-en"],
+        ["die gute Frau", "-e"],
+        ["das gute Kind", "-e"],
+      ],
+    },
+    {
+      id: "aa06",
+      type: "word-order",
+      title: "Übung 6: Der Satz",
+      instruction: "Bauen Sie den Satz.",
+      chunks: ["Ich", "trinke", "den", "heißen", "Kaffee."],
+      translation: "I am drinking the hot coffee.",
+      explain: "Masculine accusative after den: den heißen Kaffee.",
+    },
+    {
+      id: "aa07",
+      type: "word-order",
+      title: "Übung 7: Der Satz",
+      instruction: "Bauen Sie den Satz.",
+      chunks: ["Sie", "kauft", "eine", "neue", "Tasche."],
+      translation: "She is buying a new bag.",
+      explain: "Feminine accusative after eine: eine neue Tasche.",
+    },
+    {
+      id: "aa08",
+      type: "listening",
+      title: "Übung 8: Hören",
+      instruction: "Hören Sie den Satz und wählen Sie die richtige Form.",
+      prompt: "Ich nehme den kleinen Apfel.",
+      options: ["den kleinen Apfel", "der kleine Apfel", "dem kleinen Apfel"],
+      correctIndex: 0,
+      explain: "Accusative masculine: den kleinen Apfel.",
+    },
+    {
+      id: "aa09",
+      type: "multiple-choice",
+      title: "Übung 9: Ohne Artikel",
+      instruction: "Wählen Sie die richtige Endung.",
+      prompt: "Ich trinke ___ Wein.",
+      options: ["guter", "guten", "gute"],
+      correctIndex: 1,
+      explain: "No article, masculine accusative: guten Wein.",
+    },
+    {
+      id: "aa10",
+      type: "flashcard",
+      title: "Übung 10: Akkusativ lernen",
+      instruction: "Sagen Sie den Ausdruck laut, dann drehen Sie die Karte um.",
+      items: [
+        { front: "den guten Mann", back: "the good man (accusative)", frontAudio: true },
+        { front: "einen guten Mann", back: "a good man (accusative)", frontAudio: true },
+        { front: "die gute Frau", back: "the good woman (accusative)", frontAudio: true },
+        { front: "das gute Kind", back: "the good child (accusative)", frontAudio: true },
+      ],
+    },
+  ],
+};

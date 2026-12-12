@@ -1,0 +1,248 @@
+import type { Lesson } from "../../../schema";
+
+export const charaktereigenschaften: Lesson = {
+  id: "charaktereigenschaften",
+  title: "Charaktereigenschaften",
+  summary:
+    "Describe people in detail: positive and negative character traits, opposites, and how to explain why someone is like that.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Positive Eigenschaften",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Character adjectives describe how someone behaves, not how they look. Learn them in pairs with an example. Use sein + adjective for a direct description: Sie ist freundlich. Use wirken + adjective for an impression: Er wirkt ruhig.",
+        },
+        {
+          type: "table",
+          caption: "Positive Charakterzüge",
+          head: ["Adjektiv", "Bedeutung", "Beispiel"],
+          rows: [
+            ["freundlich", "friendly", "Sie ist immer freundlich."],
+            ["hilfsbereit", "helpful", "Er ist sehr hilfsbereit."],
+            ["lustig", "funny", "Meine Schwester ist lustig."],
+            ["ruhig", "calm", "Der Lehrer ist ruhig."],
+            ["fleißig", "hardworking", "Sie ist eine fleißige Studentin."],
+            ["zuverlässig", "reliable", "Mein Kollege ist zuverlässig."],
+            ["geduldig", "patient", "Eine gute Lehrerin ist geduldig."],
+            ["selbstbewusst", "confident", "Er wirkt selbstbewusst."],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Negative Eigenschaften",
+      blocks: [
+        {
+          type: "table",
+          caption: "Schwierige Charakterzüge",
+          head: ["Adjektiv", "Bedeutung", "Beispiel"],
+          rows: [
+            ["unfreundlich", "unfriendly", "Der Verkäufer war unfreundlich."],
+            ["faul", "lazy", "Er ist manchmal faul."],
+            ["ungeduldig", "impatient", "Sie ist oft ungeduldig."],
+            ["schüchtern", "shy", "Er ist ein bisschen schüchtern."],
+            ["egoistisch", "selfish", "Das war egoistisch."],
+            ["unzuverlässig", "unreliable", "Der Kollege ist unzuverlässig."],
+            ["launisch", "moody", "Sie ist heute launisch."],
+          ],
+        },
+        {
+          type: "tip",
+          text: "Soften a negative description with ein bisschen, manchmal, or oft: Er ist manchmal ein bisschen faul. That sounds more natural than a hard judgment.",
+        },
+      ],
+    },
+    {
+      heading: "Gegenteile",
+      blocks: [
+        {
+          type: "table",
+          caption: "Paare lernen",
+          head: ["Positiv", "Negativ"],
+          rows: [
+            ["freundlich", "unfreundlich"],
+            ["geduldig", "ungeduldig"],
+            ["fleißig", "faul"],
+            ["zuverlässig", "unzuverlässig"],
+            ["selbstbewusst", "schüchtern"],
+            ["hilfsbereit", "egoistisch"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Warum ist jemand so?",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "A2 descriptions become stronger when you give a reason. Use weil or denn. Sie ist geduldig, weil sie mit Kindern arbeitet. Er ist hilfsbereit, denn er hilft immer seinen Nachbarn.",
+        },
+        {
+          type: "example",
+          de: "Meine Schwester ist sehr hilfsbereit. Sie hilft allen in der Familie.",
+          en: "My sister is very helpful. She helps everyone in the family.",
+        },
+        {
+          type: "example",
+          de: "Mein Nachbar wirkt unfreundlich, aber er ist nur schüchtern.",
+          en: "My neighbour seems unfriendly, but he is only shy.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "table",
+          caption: "Fehler und die Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Er ist ein freundlich Mann.", "Er ist ein freundlicher Mann.", "The adjective before a noun needs an ending."],
+            ["Sie ist freundlich Frau.", "Sie ist eine freundliche Frau.", "Feminine needs eine and -e."],
+            ["Er wirkt freundlich aus.", "Er wirkt freundlich.", "wirken does not take aus here."],
+            ["Sie ist sehr sympathisch.", "Sie ist sehr sympathisch.", "Correct: sympathisch is a full adjective."],
+          ],
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "freundlich", de: "freundlich", en: "friendly", part: "adjective", audio: true },
+    { id: "hilfsbereit", de: "hilfsbereit", en: "helpful", part: "adjective", audio: true },
+    { id: "lustig", de: "lustig", en: "funny", part: "adjective", audio: true },
+    { id: "ruhig", de: "ruhig", en: "calm", part: "adjective", audio: true },
+    { id: "fleissig", de: "fleißig", en: "hardworking", part: "adjective", audio: true },
+    { id: "zuverlaessig", de: "zuverlässig", en: "reliable", part: "adjective", audio: true },
+    { id: "geduldig", de: "geduldig", en: "patient", part: "adjective", audio: true },
+    { id: "selbstbewusst", de: "selbstbewusst", en: "confident", part: "adjective", audio: true },
+    { id: "schuechtern", de: "schüchtern", en: "shy", part: "adjective", audio: true },
+    { id: "faul", de: "faul", en: "lazy", part: "adjective", audio: true },
+    { id: "egoistisch", de: "egoistisch", en: "selfish", part: "adjective", audio: true },
+    { id: "die-eigenschaft", de: "die Eigenschaft", en: "the characteristic", part: "noun f.", plural: "die Eigenschaften", audio: true },
+  ],
+  exercises: [
+    {
+      id: "ch01",
+      type: "matching",
+      title: "Übung 1: Eigenschaften",
+      instruction: "Verbinden Sie das Adjektiv mit der Bedeutung.",
+      pairs: [
+        ["freundlich", "friendly"],
+        ["hilfsbereit", "helpful"],
+        ["zuverlässig", "reliable"],
+        ["geduldig", "patient"],
+        ["schüchtern", "shy"],
+      ],
+    },
+    {
+      id: "ch02",
+      type: "multiple-choice",
+      title: "Übung 2: Das Gegenteil",
+      instruction: "Was ist das Gegenteil von freundlich?",
+      prompt: "freundlich",
+      options: ["unfreundlich", "ruhig", "lustig"],
+      correctIndex: 0,
+      explain: "unfreundlich is the opposite.",
+    },
+    {
+      id: "ch03",
+      type: "multiple-choice",
+      title: "Übung 3: Das Gegenteil",
+      instruction: "Was ist das Gegenteil von fleißig?",
+      prompt: "fleißig",
+      options: ["faul", "geduldig", "hilfsbereit"],
+      correctIndex: 0,
+      explain: "fleißig ↔ faul.",
+    },
+    {
+      id: "ch04",
+      type: "fill-blank",
+      title: "Übung 4: Die Person",
+      instruction: "Ergänzen Sie das Adjektiv.",
+      sentence: "Meine Schwester hilft immer allen. Sie ist sehr ___.",
+      translation: "My sister always helps everyone. She is very helpful.",
+      blanks: [{ answers: ["hilfsbereit"], hint: "helpful" }],
+      explain: "hilfsbereit = helpful.",
+    },
+    {
+      id: "ch05",
+      type: "fill-blank",
+      title: "Übung 5: Der Charakter",
+      instruction: "Ergänzen Sie das Adjektiv.",
+      sentence: "Er spricht nicht gern vor vielen Leuten. Er ist ___.",
+      translation: "He does not like speaking in front of many people. He is shy.",
+      blanks: [{ answers: ["schüchtern"], hint: "shy" }],
+      explain: "schüchtern = shy.",
+    },
+    {
+      id: "ch06",
+      type: "word-order",
+      title: "Übung 6: Der Satz",
+      instruction: "Bauen Sie den Satz.",
+      chunks: ["Meine", "Schwester", "ist", "sehr", "hilfsbereit."],
+      translation: "My sister is very helpful.",
+      explain: "After sein, the adjective has no ending.",
+    },
+    {
+      id: "ch07",
+      type: "word-order",
+      title: "Übung 7: Der Grund",
+      instruction: "Bauen Sie den Satz.",
+      chunks: ["Er", "ist", "geduldig,", "weil", "er", "mit", "Kindern", "arbeitet."],
+      translation: "He is patient because he works with children.",
+      explain: "weil sends arbeitet to the end.",
+    },
+    {
+      id: "ch08",
+      type: "listening",
+      title: "Übung 8: Hören",
+      instruction: "Hören Sie den Satz und wählen Sie die Eigenschaft.",
+      prompt: "Meine Nachbarin ist sehr zuverlässig.",
+      options: ["zuverlässig", "faul", "launisch"],
+      correctIndex: 0,
+      explain: "The sentence says she is reliable.",
+    },
+    {
+      id: "ch09",
+      type: "multiple-choice",
+      title: "Übung 9: Der Artikel",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Er ist ___ Mann.",
+      options: ["ein freundlicher", "ein freundlich", "eine freundliche"],
+      correctIndex: 0,
+      explain: "Masculine nominative after ein: ein freundlicher Mann.",
+    },
+    {
+      id: "ch10",
+      type: "writing",
+      title: "Übung 10: Eine Person beschreiben",
+      instruction:
+        "Beschreiben Sie eine Person. Prüfen Sie danach die Punkte und vergleichen Sie mit der Musterlösung.",
+      prompt:
+        "Beschreiben Sie Ihre beste Freundin oder Ihren besten Freund in vier bis fünf Sätzen.",
+      points: [
+        "Nennen Sie zwei positive Eigenschaften.",
+        "Nennen Sie eine kleine Schwäche.",
+        "Geben Sie einen Grund mit weil.",
+      ],
+      modelAnswer:
+        "Meine beste Freundin ist sehr freundlich und hilfsbereit. Sie ist manchmal ein bisschen ungeduldig. Ich mag sie, weil sie immer für mich da ist.",
+      wordCount: "circa 30 Wörter",
+    },
+    {
+      id: "ch11",
+      type: "flashcard",
+      title: "Übung 11: Charakter lernen",
+      instruction: "Sagen Sie das Adjektiv laut, dann drehen Sie die Karte um.",
+      items: [
+        { front: "freundlich", back: "friendly", frontAudio: true },
+        { front: "hilfsbereit", back: "helpful", frontAudio: true },
+        { front: "zuverlässig", back: "reliable", frontAudio: true },
+        { front: "schüchtern", back: "shy", frontAudio: true },
+        { front: "geduldig", back: "patient", frontAudio: true },
+      ],
+    },
+  ],
+};
