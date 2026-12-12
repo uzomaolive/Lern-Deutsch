@@ -55,6 +55,46 @@ Gaps to add during the build:
 - [x] Sätze mit weil
 - [x] Dativverben
 
+### Phase 1b: A2 Grammatik Kurs (Learn German Original)
+
+- [x] Sich vorstellen: A2
+- [x] Charaktereigenschaften
+- [x] Adjektivendungen: Nominativ
+- [x] Adjektivendungen: Akkusativ
+- [ ] Adjektivendungen: Dativ
+- [ ] Der Genitiv
+- [ ] Adjektivendungen: Genitiv
+- [ ] Nebensätze mit obwohl
+- [ ] Indirekte Fragen
+- [ ] Nebensätze mit während und bevor
+- [ ] Relativsätze: Nominativ
+- [ ] Relativsätze: Akkusativ
+- [ ] Relativsätze: Dativ
+- [ ] Relativsätze: Genitiv
+- [ ] Relativpronomen: wer und was
+- [ ] Indefinitpronomen
+- [ ] Präteritum: regelmäßige Verben
+- [ ] Präteritum: unregelmäßige Verben
+- [ ] Nebensätze mit als
+- [ ] Wie war Ihre Kindheit?
+- [ ] Stadt oder Land?
+- [ ] Infinitiv ohne zu
+- [ ] Plusquamperfekt
+- [ ] nachdem und seitdem
+- [ ] Vermutungen ausdrücken
+- [ ] Ein Bild beschreiben
+- [ ] Adjektive als Nomen
+- [ ] Passiv: Teil 1
+- [ ] Passiv: Teil 2
+- [ ] Ein Rezept schreiben
+- [ ] Vorschläge mit Konjunktiv II
+- [ ] Eine SMS schreiben
+- [ ] Gefühle ausdrücken
+- [ ] Halbformeller Brief
+- [ ] Urlaub erzählen
+- [ ] Gemeinsam planen
+- [ ] 10 authentische Dialoge
+
 ### Phase 2: Alltagsgeschichten
 
 - [ ] Perfekt: Vertiefung
