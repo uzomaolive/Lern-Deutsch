@@ -39,6 +39,13 @@ export default function A2VocabularyPage() {
         <p className="mt-2 text-sm text-stone-500">
           {a2VocabularyBatches.length} batches · {words} words · keyboard 1–4
         </p>
+        <p className="mt-2 text-sm text-stone-500">
+          Also available:{" "}
+          <Link href="/review" className="text-amber-700 hover:underline">
+            smart vocabulary review
+          </Link>
+          .
+        </p>
       </header>
 
       <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5">

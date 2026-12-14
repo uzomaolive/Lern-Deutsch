@@ -17,6 +17,7 @@ import { kurzgeschichten } from "./units/kurzgeschichten";
 import { quizArena } from "./units/quiz-arena";
 import { feinschliff } from "./units/feinschliff";
 import { wortschatz } from "./units/wortschatz";
+import { a1Mastery } from "./units/mastery";
 
 export const a1: Level = {
   id: "a1",
@@ -43,5 +44,6 @@ export const a1: Level = {
     feinschliff,
     kurzgeschichten,
     wortschatz,
+    a1Mastery,
   ],
 };

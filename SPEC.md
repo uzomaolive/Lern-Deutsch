@@ -27,8 +27,17 @@ User stories:
 - `/vocabulary` turns the A1 word list into 37 test batches of 30 words, with English to German and German to English multiple choice, example sentences after answering, and keyboard shortcuts.
 - `/vocabulary/a2` turns the A2 course vocabulary into batches of 30 words with the same two directions and keyboard flow.
 - `/culture` is a Landeskunde reference: Germany at a glance, all 16 federal states, the nine neighbours, German-speaking countries, language facts, everyday culture, and a 20-question interactive quiz.
+- `/facts` is a Did You Know reference with bilingual facts about the German language, Germany, everyday culture, and learning German.
 - German unit titles, lesson titles, and section headings show an English gloss in brackets, while German grammar terms and example forms stay intact.
 - `/exam/a2` is a Goethe A2 trainer: readiness across all four skills, ten complete mock papers of 40 to 50 exercises each, timed reading and listening tests, a writing lab, and a three-part speaking simulation.
+- `/placement` is a 24-question placement test across A1 and A2 with bilingual explanations and a saved recommendation.
+- `/search` finds lessons, vocabulary, and grammar topics across both levels.
+- `/review` provides spaced vocabulary review with audio, articles, plurals, example sentences, favourites, difficult words, and daily review sessions.
+- `/dashboard` shows A1 and A2 completion, lessons completed and remaining, vocabulary learned, grammar topics mastered, quiz performance, weakest topics, streak, daily goal, and personal notes.
+- `/survival` contains eight practical survival phrase categories with audio, translations, formal and informal notes, and realistic conversations.
+- `/sentence-construction` teaches words-to-sentences construction with an interactive builder and sentence analyser.
+- Dark mode is available across the whole site and persists in localStorage.
+- Personal notes can be saved on every lesson and appear on the dashboard.
 - `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.
 
 ## 3. Tech Stack
@@ -63,6 +72,13 @@ german-app/
 │   │                          writing labs, three-part speaking simulations
 │   ├── vocabulary/          → A1 and A2 vocabulary tests in batches of 30
 │   ├── culture/             → Landeskunde: Germany, neighbours, language, quiz
+│   ├── facts/               → Did You Know facts with bilingual explanations
+│   ├── placement/           → Level placement test with bilingual explanations
+│   ├── search/              → Site-wide lesson, vocabulary, and grammar search
+│   ├── review/              → Spaced vocabulary review and word bank
+│   ├── dashboard/           → Personal learning dashboard and notes
+│   ├── survival/            → Survival phrases, audio, and realistic dialogues
+│   ├── sentence-construction/ → Sentence builder and sentence analyser
 │   └── l/[level]/[unit]/[lesson]/page.tsx  → Lesson pages; [level] = a1|a2
 ├── components/
 │   ├── ui/                  → Button, Card, ProgressBar, Badge, SpeakButton
@@ -144,6 +160,7 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 - `/l/a1/[unit-slug]/[lesson-slug]` lesson page: header w/ unit trail, sections rendered, vocab table with SpeakButtons, exercises one after another, completion banner on finish, "next lesson" link.
 - `/exam/a2` and its `lesen`, `hoeren`, `schreiben`, `sprechen` subroutes mirror the A1 trainer for the A2 exam.
 - `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
+- `/placement`, `/search`, `/review`, `/dashboard`, `/survival`, and `/sentence-construction` provide the learning tools, review, survival phrases, and sentence construction sections.
 - Unknown level/lesson slugs → `notFound()`.
 
 Planned shells are not routable (no lesson page exists for them); the map links them to nothing until authored, showing a "Coming soon" state instead. The completed A1 and A2 courses no longer have planned lessons.
@@ -364,6 +381,18 @@ A1 Feinschliff added 2026-12-11:
 - `Schreiben: Großschreibung, Kommas, Briefe`: capitalization, punctuation, formal and informal letters, dates.
 - `Sondern, Gegensätze und Besitz`: aber vs sondern, denn vs weil, and possession with von + dative.
 
+Learning experience expansion added 2026-12-14:
+- Site-wide dark mode with persistent preference and a header toggle.
+- Placement test with 24 A1 and A2 questions, bilingual explanations, and a saved recommendation.
+- Site search across lessons, vocabulary, and grammar topics.
+- Vocabulary review system with daily spaced review sessions, favourites, difficult words, word bank, audio, articles, plurals, examples, and difficulty.
+- Personal learning dashboard with A1 and A2 completion, lessons completed and remaining, vocabulary learned, grammar topics mastered, quiz performance, weakest topics, streak, daily goal, and personal notes.
+- Personal lesson notes stored with progress.
+- Survival Phrases section with eight everyday categories, audio, translations, formal and informal notes, and realistic dialogues.
+- German Sentence Construction section with staged lessons, an interactive sentence builder, and a sentence analyser.
+- Additional practice units: A1 Meisterklasse and A2 Vertiefung, each with sixteen exercises per lesson.
+- Feedback banners display bilingual English and German explanations when an exercise provides both.
+
 A2 completeness pass added 2026-12-14:
 - All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
 - Three grammar extension lessons: fixed verb-preposition combinations, relative clause recognition, and pronunciation for fluent speaking.
@@ -392,18 +421,20 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 12 units, 102 lessons)
-  - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
-  - [x] A2 complete: 12 units, 102 lessons, 1,360 exercises, 1,200 vocabulary items, with no planned lessons left
+  - [x] Full A1-A2 syllabus index ships (A1: 19 units, 144 lessons; A2: 13 units, 112 lessons)
+  - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, the A1 Meisterklasse deep-practice unit, and the complete word list
+  - [x] A2 complete: 13 units, 112 lessons, 1,520 exercises, 1,320 vocabulary items, with no planned lessons left
   - [x] A2 thematic units complete: 50 ready lessons across 10 thematic units, including Alltagsgeschichten, Arbeit und Kommunikation, Wohnen und Nachbarn, Einkaufen und Service, Gesundheit und Termine, Mobilität und Reisen, Freizeit und Kultur, Lernen und Berufswahl, and Wetter und Natur
   - [x] A2 Grammatik Kurs complete: 41 ready lessons, including the verb werden, fixed verb-preposition combinations, relative clause recognition, and pronunciation
+  - [x] A2 Vertiefung complete: 10 deep-practice lessons with 16 exercises each covering two-way prepositions, adjective endings, Konjunktiv II, reflexive verbs, verb-preposition combos, indirect questions, subordinate clauses, tense choice, conversations, and writing
+  - [x] A1 Meisterklasse complete: 6 deep-practice lessons with 16 exercises each covering verb conjugation, cases and articles, adjective endings, prepositions, sentence building, pronunciation, and dates
   - [x] All 50 A2 course concepts map to ready lessons, verified by `content/a2/a2-concepts.test.ts`
   - [x] A2 exam prep complete: strategy guide, ten complete mock papers of 42 exercises each, and focused Hören, Lesen, Schreiben, and Sprechen trainers at `/exam/a2`
-  - [x] A2 vocabulary test live at `/vocabulary/a2` with 24 batches of 30 words
+  - [x] A2 vocabulary test live at `/vocabulary/a2` with 25 batches of 30 words
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 262 tests, production build (436 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 339 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz

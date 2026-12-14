@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProgressProvider } from "@/components/progress/ProgressProvider";
 import { VoicePicker } from "@/components/ui/VoicePicker";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,6 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("lern-deutsch:theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-stone-50 text-stone-900">
         <header className="border-b border-stone-200 bg-white">
           <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -45,6 +53,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:w-auto sm:justify-end sm:gap-x-4"
             >
               <VoicePicker />
+              <ThemeToggle />
+              <Link
+                href="/dashboard"
+                className="text-sm font-medium text-amber-700 hover:text-amber-900"
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/search"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Search
+              </Link>
+              <Link
+                href="/review"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Review
+              </Link>
+              <Link
+                href="/survival"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Survival
+              </Link>
+              <Link
+                href="/sentence-construction"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Sentences
+              </Link>
               <Link
                 href="/exam"
                 className="text-sm font-medium text-amber-700 hover:text-amber-900"
@@ -70,16 +109,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Games
               </Link>
               <Link
-                href="/"
-                className="text-sm text-stone-600 hover:text-stone-900"
-              >
-                Course
-              </Link>
-              <Link
                 href="/culture"
                 className="text-sm text-stone-600 hover:text-stone-900"
               >
                 Culture
+              </Link>
+              <Link
+                href="/facts"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Facts
+              </Link>
+              <Link
+                href="/"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Course
               </Link>
             </nav>
           </div>
@@ -89,8 +134,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className="border-t border-stone-200 bg-white">
           <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-stone-500">
-            Lern Deutsch A1-A2: the complete beginner syllabus, free and
-            interactive.
+            Lern Deutsch A1-A2: complete courses, exam training, vocabulary
+            review, survival phrases, and sentence tools.
           </div>
         </footer>
         <BackToTop />

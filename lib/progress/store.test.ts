@@ -4,6 +4,7 @@ import { LocalStorageProgress, ProgressState, emptyState } from "./store";
 const SAMPLE_EXERCISE_KEY = "a1/kennenlernen/hallo-und-guten-tag:mc-gruessen";
 
 const SAMPLE: ProgressState = {
+  ...emptyState(),
   exercises: {
     [SAMPLE_EXERCISE_KEY]: {
       best: 100,
@@ -20,6 +21,23 @@ const SAMPLE: ProgressState = {
   lastActiveDay: "2026-09-09",
   streak: 2,
   seenFlashcards: ["a1/kennenlernen/hallo-und-guten-tag:flashcard-gruesse:0"],
+  favorites: ["a1/kennenlernen/hallo-und-guten-tag:vocab:hallo"],
+  difficult: ["a1/kennenlernen/hallo-und-guten-tag:vocab:tschüss"],
+  review: {
+    "a1/kennenlernen/hallo-und-guten-tag:vocab:hallo": {
+      correct: 1,
+      wrong: 0,
+      lastReviewed: "2026-09-09",
+      due: "2026-09-10",
+      intervalDays: 1,
+    },
+  },
+  notes: { "a1/kennenlernen/hallo-und-guten-tag": "Remember Guten Tag." },
+  dailyGoal: 15,
+  dailyActivity: {
+    "2026-09-09": { exercises: 4, reviews: 2 },
+  },
+  placementLevel: "a1",
 };
 
 describe("LocalStorageProgress", () => {

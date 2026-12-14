@@ -3,6 +3,12 @@ import {
   isLessonCompleted,
   recordExercise,
   recordFlashcard,
+  scheduleReview,
+  setDailyGoal,
+  setNote,
+  setPlacementLevel,
+  toggleDifficult,
+  toggleFavorite,
 } from "./reducer";
 import { emptyState, type ProgressState } from "./store";
 import { EXERCISE_COMPLETED_THRESHOLD } from "./scoring";
@@ -83,5 +89,46 @@ describe("isLessonCompleted", () => {
     expect(isLessonCompleted(state, ["a1/k:mc1"])).toBe(true);
     state = recordExercise(state, "a1/k:mc2", 10);
     expect(isLessonCompleted(state, ["a1/k:mc1", "a1/k:mc2"])).toBe(false);
+  });
+});
+
+describe("learning tools state", () => {
+  it("toggles favorites and difficult words without duplicates", () => {
+    let state = toggleFavorite(emptyState(), "word:1");
+    expect(state.favorites).toEqual(["word:1"]);
+    state = toggleFavorite(state, "word:1");
+    expect(state.favorites).toEqual([]);
+    state = toggleDifficult(state, "word:2");
+    expect(state.difficult).toEqual(["word:2"]);
+  });
+
+  it("schedules vocabulary reviews and records daily review activity", () => {
+    const day = "2026-12-14";
+    let state = scheduleReview(emptyState(), "word:1", "good", day);
+    expect(state.review["word:1"]).toMatchObject({
+      correct: 1,
+      wrong: 0,
+      lastReviewed: day,
+      due: "2026-12-15",
+      intervalDays: 1,
+    });
+    state = scheduleReview(state, "word:1", "again", day);
+    expect(state.review["word:1"]).toMatchObject({
+      correct: 1,
+      wrong: 1,
+      lastReviewed: day,
+      due: day,
+      intervalDays: 0,
+    });
+    expect(state.dailyActivity[day]?.reviews).toBe(2);
+  });
+
+  it("stores notes, daily goals, and placement recommendations", () => {
+    let state = setNote(emptyState(), "a1/u/l", "My note");
+    expect(state.notes["a1/u/l"]).toBe("My note");
+    state = setNote(state, "a1/u/l", "   ");
+    expect(state.notes["a1/u/l"]).toBeUndefined();
+    expect(setDailyGoal(emptyState(), 25).dailyGoal).toBe(25);
+    expect(setPlacementLevel(emptyState(), "a2").placementLevel).toBe("a2");
   });
 });

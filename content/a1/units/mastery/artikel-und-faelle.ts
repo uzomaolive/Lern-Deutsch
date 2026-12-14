@@ -1,0 +1,407 @@
+import type { Lesson } from "../../../schema";
+import { cards, fill1, listen, match, mc, wo, write } from "../../../a2/units/lesson-helpers";
+
+export const artikelUndFaelle: Lesson = {
+  id: "artikel-und-faelle",
+  title: "Artikel und Fälle: Nominativ, Akkusativ, Dativ, Genitiv",
+  summary:
+    "Identify subjects and objects, master definite, indefinite, and negative articles in all four cases, learn the full possessive article tables, and recognise the genitive.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Die vier Fälle und ihre Fragen",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "German nouns change their article depending on their job in the sentence. That job is called a case (der Fall). There are four cases, and each one has a question word. The nominative answers wer or was (who or what?) and marks the subject, the person or thing doing the action. The accusative answers wen or was (whom or what?) and marks the direct object. The dative answers wem (to whom?) and marks the indirect object or receiver. The genitive answers wessen (whose?) and shows possession.",
+        },
+        {
+          type: "table",
+          caption: "Die vier Fälle mit Fragen und Beispielen",
+          head: ["Fall", "Frage", "Beispiel", "Rolle im Satz"],
+          rows: [
+            ["Nominativ", "Wer oder was?", "Der Mann liest.", "Subjekt"],
+            ["Akkusativ", "Wen oder was?", "Ich sehe den Mann.", "direktes Objekt"],
+            ["Dativ", "Wem?", "Ich helfe dem Mann.", "indirektes Objekt oder Empfänger"],
+            ["Genitiv", "Wessen?", "das Auto des Mannes", "Besitz"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The verb decides which case its objects need. lesen and sehen take an accusative object, geben takes a dative receiver and an accusative thing, and helfen, danken, gefallen, and gehören take a dative object. Ask the question from the verb: Wen sehe ich? Den Mann. Wem helfe ich? Dem Mann. Wessen Auto ist das? Das Auto des Mannes.",
+        },
+        {
+          type: "example",
+          de: "Der Lehrer gibt dem Schüler ein Buch.",
+          en: "The teacher gives the pupil a book.",
+        },
+        {
+          type: "tip",
+          text: "Find the subject first: it is always nominative and answers wer or was. Then ask the verb's question for the other nouns: wen or was for the accusative, wem for the dative, wessen for the genitive.",
+        },
+      ],
+    },
+    {
+      heading: "Bestimmte und unbestimmte Artikel",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The definite article means the and points to a specific thing: der Mann, die Frau, das Kind, die Kinder. The indefinite article means a or an and introduces something new: ein Mann, eine Frau, ein Kind. Learn the definite article as one table across all four cases, because the masculine forms change most and the feminine and neuter forms repeat.",
+        },
+        {
+          type: "table",
+          caption: "Bestimmter Artikel (der, die, das)",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "der Mann", "die Frau", "das Kind", "die Kinder"],
+            ["Akkusativ", "den Mann", "die Frau", "das Kind", "die Kinder"],
+            ["Dativ", "dem Mann", "der Frau", "dem Kind", "den Kindern"],
+            ["Genitiv", "des Mannes", "der Frau", "des Kindes", "der Kinder"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "In the dative plural, the noun itself also takes an -n: die Kinder becomes den Kindern, die Frauen becomes den Frauen. In the genitive, masculine and neuter nouns take -s or -es: des Mannes, des Kindes. Feminine and plural nouns do not change in the genitive.",
+        },
+        {
+          type: "table",
+          caption: "Unbestimmter Artikel (ein, eine, ein)",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "ein Mann", "eine Frau", "ein Kind", "keine Kinder"],
+            ["Akkusativ", "einen Mann", "eine Frau", "ein Kind", "keine Kinder"],
+            ["Dativ", "einem Mann", "einer Frau", "einem Kind", "keinen Kindern"],
+            ["Genitiv", "eines Mannes", "einer Frau", "eines Kindes", "keiner Kinder"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The indefinite article has no plural form. When you need a plural without an article, use the noun alone: Ich habe Kinder. For negation or possession in the plural, use keine or meine: Ich habe keine Kinder. Ich sehe meine Kinder.",
+        },
+        {
+          type: "paragraph",
+          text: "The negative article kein means no or not a and follows the same endings as ein in the singular and like the plural article with endings in the plural. It negates nouns that would take ein or no article. Note the feminine forms keine, keiner, keiner, keiner and the neuter forms kein, kein, keinem, keines.",
+        },
+        {
+          type: "table",
+          caption: "Negativartikel (kein, keine, kein)",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "kein Mann", "keine Frau", "kein Kind", "keine Kinder"],
+            ["Akkusativ", "keinen Mann", "keine Frau", "kein Kind", "keine Kinder"],
+            ["Dativ", "keinem Mann", "keiner Frau", "keinem Kind", "keinen Kindern"],
+            ["Genitiv", "keines Mannes", "keiner Frau", "keines Kindes", "keiner Kinder"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Ich habe einen Bruder, aber ich habe keine Schwester.",
+          en: "I have a brother, but I do not have a sister.",
+        },
+        {
+          type: "tip",
+          text: "Only the masculine accusative and all dative forms create new shapes. If you know der, den, dem, den and ein, einen, einem, keinen, the rest follows the same pattern.",
+        },
+      ],
+    },
+    {
+      heading: "Possessivartikel: mein, dein, sein, ihr",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Possessive articles say who owns something: my, your, his, her, our, your (plural), their, or your (formal). They take the same endings as ein and kein in every case. First choose the owner (the stem), then choose the case and gender of the thing owned (the ending).",
+        },
+        {
+          type: "table",
+          caption: "Die Stämme der Possessivartikel",
+          head: ["Person", "Stamm", "Bedeutung"],
+          rows: [
+            ["ich", "mein-", "my"],
+            ["du", "dein-", "your (informal singular)"],
+            ["er/es", "sein-", "his / its"],
+            ["sie", "ihr-", "her"],
+            ["wir", "unser-", "our"],
+            ["ihr", "euer-", "your (informal plural)"],
+            ["sie/Sie", "ihr-/Ihr-", "their / your (formal)"],
+          ],
+        },
+        {
+          type: "table",
+          caption: "Possessivartikel am Beispiel mein-",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "mein Bruder", "meine Schwester", "mein Kind", "meine Eltern"],
+            ["Akkusativ", "meinen Bruder", "meine Schwester", "mein Kind", "meine Eltern"],
+            ["Dativ", "meinem Bruder", "meiner Schwester", "meinem Kind", "meinen Eltern"],
+            ["Genitiv", "meines Bruders", "meiner Schwester", "meines Kindes", "meiner Eltern"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The demonstrative articles dieser, diese, dieses (this) follow the same endings as the definite article after der, die, das: dieser Mann, diesen Mann, diesem Mann, dieses Kind. The possessive euer- is special: it drops the second e when an ending is added. Say eure Eltern, euren Bruder, eurem Kind, not euere or eueren.",
+        },
+        {
+          type: "example",
+          de: "Das ist meine Schwester, und ich helfe meiner Schwester oft.",
+          en: "That is my sister, and I often help my sister.",
+        },
+        {
+          type: "example",
+          de: "Meine Eltern wohnen in Berlin, aber ihr Haus ist auf dem Land.",
+          en: "My parents live in Berlin, but their house is in the countryside.",
+        },
+        {
+          type: "tip",
+          text: "Notice the difference between sein (his) and ihr (her/their): Das ist Jens, und das ist sein Auto. Das ist Lena, und das ist ihr Auto. The way the owner is called decides the stem, not the gender of the car.",
+        },
+      ],
+    },
+    {
+      heading: "Genitiv erkennen",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "At A1 level you mainly need to recognise the genitive. It shows possession and answers wessen. Masculine and neuter nouns take -s or -es after the article: das Auto des Mannes, das Zimmer des Kindes, das Buch meines Bruders. Feminine and plural nouns keep their form and use the article der: die Tasche der Frau, das Haus der Eltern, die Farben der Blumen.",
+        },
+        {
+          type: "table",
+          caption: "Genitiv erkennen",
+          head: ["Genus", "Nominativ", "Genitiv", "Bedeutung"],
+          rows: [
+            ["maskulin", "der Mann", "das Auto des Mannes", "the man's car"],
+            ["feminin", "die Frau", "die Tasche der Frau", "the woman's bag"],
+            ["neutrum", "das Kind", "das Buch des Kindes", "the child's book"],
+            ["Plural", "die Eltern", "das Haus der Eltern", "the parents' house"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Names normally take -s without an article: Peters Auto, Annas Tasche, Berliner Straßen. In everyday speech, people often replace the genitive with von and the dative: das Auto von meinem Vater, die Tasche von der Frau. Both forms are useful, and you should recognise both.",
+        },
+        {
+          type: "example",
+          de: "Das ist das Fahrrad meines Bruders, und das ist das Fahrrad von meiner Schwester.",
+          en: "That is my brother's bicycle, and that is my sister's bicycle.",
+        },
+        {
+          type: "tip",
+          text: "If you see des or eines before a noun ending in -s or -es, that is the genitive. If you see der before a feminine or plural noun that shows possession, that is also genitive: die Tasche der Frau.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Article mistakes usually come from choosing the wrong case or forgetting that a verb like helfen needs the dative. Check the verb's question before you choose the article.",
+        },
+        {
+          type: "table",
+          caption: "Typische Fehler und ihre Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Ich helfe mein Bruder.", "Ich helfe meinem Bruder.", "helfen verlangt den Dativ, maskulin ist meinem Bruder."],
+            ["Ich sehe der Mann.", "Ich sehe den Mann.", "sehen verlangt den Akkusativ, maskulin ist den Mann."],
+            ["Das ist ein gute Idee.", "Das ist eine gute Idee.", "Idee ist feminin, deshalb braucht der Artikel die Form eine."],
+            ["Das ist das Auto meines Vater.", "Das ist das Auto meines Vaters.", "Maskuline und neutrale Nomen bekommen im Genitiv -s oder -es."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Ich gebe meiner Schwester das Buch und helfe meinem Bruder mit den Hausaufgaben.",
+          en: "I give my sister the book and help my brother with the homework.",
+        },
+        {
+          type: "tip",
+          text: "Use the question test every time: wer for nominative, wen for accusative, wem for dative, wessen for genitive. The question word itself tells you which article family you need.",
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "die-frage", de: "die Frage", en: "the question", part: "noun f.", plural: "die Fragen", audio: true },
+    { id: "der-fall", de: "der Fall", en: "the case (grammar)", part: "noun m.", plural: "die Fälle", audio: true },
+    { id: "der-nominativ", de: "der Nominativ", en: "the nominative", part: "noun m.", plural: "die Nominative", audio: true },
+    { id: "der-akkusativ", de: "der Akkusativ", en: "the accusative", part: "noun m.", plural: "die Akkusative", audio: true },
+    { id: "der-dativ", de: "der Dativ", en: "the dative", part: "noun m.", plural: "die Dative", audio: true },
+    { id: "der-genitiv", de: "der Genitiv", en: "the genitive", part: "noun m.", plural: "die Genitive", audio: true },
+    { id: "das-subjekt", de: "das Subjekt", en: "the subject", part: "noun n.", plural: "die Subjekte", audio: true },
+    { id: "das-objekt", de: "das Objekt", en: "the object", part: "noun n.", plural: "die Objekte", audio: true },
+    { id: "der-besitzer", de: "der Besitzer", en: "the owner, possessor", part: "noun m.", plural: "die Besitzer", audio: true },
+    { id: "der-possessivartikel", de: "der Possessivartikel", en: "the possessive article", part: "noun m.", plural: "die Possessivartikel", audio: true },
+    { id: "helfen", de: "helfen", en: "to help", part: "verb", audio: true },
+    { id: "gehoeren", de: "gehören", en: "to belong to", part: "verb", audio: true },
+  ],
+  exercises: [
+    mc(
+      "af01",
+      "Übung 1: Das Subjekt erkennen",
+      "Wählen Sie den richtigen Fall für das Subjekt.",
+      "Der Mann liest ein Buch. In welchem Fall steht Der Mann?",
+      ["Nominativ", "Akkusativ", "Dativ"],
+      0,
+      "EN: Correct: Der Mann answers the question wer liest? (who reads?), and the subject is always in the nominative. 'Akkusativ' would answer wen or was, and 'Dativ' would answer wem; they do not fit the subject. DE: Richtig: Der Mann antwortet auf die Frage wer liest? (wer?), und das Subjekt steht immer im Nominativ. 'Akkusativ' antwortet auf wen oder was, und 'Dativ' antwortet auf wem; beides passt nicht zum Subjekt.",
+    ),
+    mc(
+      "af02",
+      "Übung 2: Das Akkusativobjekt",
+      "Wählen Sie die richtige Frage für den Akkusativ.",
+      "Ich kaufe den Apfel. Warum steht den Apfel im Akkusativ?",
+      ["Weil kaufen wen oder was fragt.", "Weil kaufen wem fragt.", "Weil kaufen wer oder was fragt."],
+      0,
+      "EN: Correct: den Apfel is the direct object of kaufen. The accusative question is wen or was, and den is the masculine accusative article. 'Wem' is the dative question, and 'wer oder was' is the nominative question for the subject. DE: Richtig: den Apfel ist das direkte Objekt von kaufen. Die Akkusativfrage ist wen oder was, und den ist der maskuline Akkusativartikel. 'Wem' ist die Dativfrage, und 'wer oder was' ist die Nominativfrage für das Subjekt.",
+    ),
+    mc(
+      "af03",
+      "Übung 3: Der Dativ bei helfen",
+      "In welchem Fall steht meinem Bruder?",
+      "Ich helfe meinem Bruder.",
+      ["Dativ", "Akkusativ", "Nominativ"],
+      0,
+      "EN: Correct: helfen always takes a dative object, and the question is wem helfe ich? The form meinem is the masculine dative of mein, and Bruder is the dative noun. 'Akkusativ' would be meinen Bruder, which is wrong with helfen, and 'Nominativ' would be mein Bruder. DE: Richtig: helfen verlangt immer ein Dativobjekt, und die Frage ist wem helfe ich? meinem ist die maskuline Dativform von mein, und Bruder ist das Nomen im Dativ. 'Akkusativ' wäre meinen Bruder, das ist bei helfen falsch, und 'Nominativ' wäre mein Bruder.",
+    ),
+    mc(
+      "af04",
+      "Übung 4: Der Negativartikel",
+      "Wählen Sie den richtigen Artikel.",
+      "Ich habe ___ Zeit.",
+      ["keine", "kein", "keinen"],
+      0,
+      "EN: Correct: die Zeit is feminine, and in the accusative feminine the negative article is keine. 'kein' is masculine or neuter nominative/accusative, and 'keinen' is masculine accusative; neither fits a feminine noun. DE: Richtig: die Zeit ist feminin, und im Akkusativ feminin heißt der Negativartikel keine. 'kein' ist maskulin oder neutrum im Nominativ oder Akkusativ, und 'keinen' ist maskulin Akkusativ; beides passt nicht zu einem femininen Nomen.",
+    ),
+    mc(
+      "af05",
+      "Übung 5: Der Possessivartikel",
+      "Wählen Sie die richtige Form für dein.",
+      "Das ist ___ Tasche, Sarah!",
+      ["deine", "dein", "deinen"],
+      0,
+      "EN: Correct: die Tasche is feminine nominative, and mein- and dein- take -e in the feminine nominative: deine Tasche. 'dein' is masculine or neuter nominative/accusative, and 'deinen' is masculine accusative, so both are wrong with the feminine noun Tasche. DE: Richtig: die Tasche ist feminin im Nominativ, und mein- und dein- bekommen im femininen Nominativ die Endung -e: deine Tasche. 'dein' ist maskulin oder neutrum im Nominativ oder Akkusativ, und 'deinen' ist maskulin Akkusativ, deshalb passen beide nicht zu die Tasche.",
+    ),
+    fill1(
+      "af06",
+      "Übung 6: Dativ nach mit",
+      "Ergänzen Sie den bestimmten Artikel im Dativ.",
+      "Ich fahre mit ___ Bus zur Arbeit.",
+      "dem",
+      "EN: Correct: mit always takes the dative, and der Bus is masculine. The masculine dative of der is dem: mit dem Bus. 'den' would be accusative, which never follows mit, and 'der' is feminine dative or masculine nominative. DE: Richtig: mit verlangt immer den Dativ, und der Bus ist maskulin. Der maskuline Dativ von der ist dem: mit dem Bus. 'den' wäre Akkusativ, der nach mit nicht vorkommt, und 'der' ist femininer Dativ oder maskuliner Nominativ.",
+      "der Bus, Dativ",
+      "I go to work by bus.",
+    ),
+    fill1(
+      "af07",
+      "Übung 7: Unbestimmter Artikel im Akkusativ",
+      "Ergänzen Sie den unbestimmten Artikel.",
+      "Sie hat ___ Idee.",
+      "eine",
+      "EN: Correct: die Idee is feminine, and kein or ein stays in the form eine in the feminine accusative. The article matches the noun's gender. 'einen' is masculine accusative and 'ein' is masculine or neuter nominative/accusative, so neither can stand before die Idee. DE: Richtig: die Idee ist feminin, und im Akkusativ feminin bleibt der unbestimmte Artikel bei eine. Der Artikel passt zum Genus des Nomens. 'einen' ist maskulin Akkusativ und 'ein' ist maskulin oder neutrum im Nominativ oder Akkusativ, deshalb passt keiner vor die Idee.",
+      "die Idee, Akkusativ",
+      "She has an idea.",
+    ),
+    fill1(
+      "af08",
+      "Übung 8: Negation im Akkusativ",
+      "Ergänzen Sie den Negativartikel.",
+      "Wir haben ___ Geld.",
+      "kein",
+      "EN: Correct: das Geld is neuter, and in the accusative neuter the negative article is kein: Wir haben kein Geld. 'keine' is feminine or plural, and 'keinen' is masculine accusative, so neither fits das Geld. DE: Richtig: das Geld ist neutrum, und im Akkusativ neutrum heißt der Negativartikel kein: Wir haben kein Geld. 'keine' ist feminin oder Plural, und 'keinen' ist maskulin Akkusativ, deshalb passt keiner zu das Geld.",
+      "das Geld, Akkusativ",
+      "We have no money.",
+    ),
+    fill1(
+      "af09",
+      "Übung 9: Possessivartikel im Dativ",
+      "Ergänzen Sie die richtige Form von mein.",
+      "Ich helfe ___ Schwester.",
+      "meiner",
+      "EN: Correct: helfen takes the dative, and die Schwester is feminine. The feminine dative of mein is meiner: meiner Schwester. 'meine' is nominative or accusative feminine, and 'meinem' is masculine or neuter dative, so neither fits a feminine noun in the dative. DE: Richtig: helfen verlangt den Dativ, und die Schwester ist feminin. Der feminine Dativ von mein ist meiner: meiner Schwester. 'meine' ist feminin im Nominativ oder Akkusativ, und 'meinem' ist maskulin oder neutrum im Dativ, deshalb passt keine Form zu einem femininen Nomen im Dativ.",
+      "meine Schwester, Dativ",
+      "I help my sister.",
+    ),
+    fill1(
+      "af10",
+      "Übung 10: Genitiv erkennen",
+      "Ergänzen Sie den Artikel im Genitiv.",
+      "Das ist das Fahrrad ___ Kindes.",
+      "des",
+      "EN: Correct: das Kind is neuter, and the genitive article for neuter is des. The noun also takes the genitive ending -es: des Kindes. 'dem' is dative, not genitive, and 'der' is feminine genitive or feminine dative, so neither fits the neuter noun Kind. DE: Richtig: das Kind ist neutrum, und der Genitivartikel für Neutrum ist des. Das Nomen bekommt zusätzlich die Genitivendung -es: des Kindes. 'dem' ist Dativ und nicht Genitiv, und 'der' ist femininer Genitiv oder femininer Dativ, deshalb passt keiner zu dem neutralen Nomen Kind.",
+      "das Kind, Genitiv",
+      "That is the child's bicycle.",
+    ),
+    wo(
+      "af11",
+      "Übung 11: Dativ und Akkusativ im Satz",
+      "Bauen Sie den Satz richtig.",
+      ["Der", "Lehrer", "gibt", "dem", "Schüler", "ein", "Buch."],
+      "EN: Correct: geben has a dative receiver and an accusative thing. dem Schüler is the dative object (wem gibt der Lehrer? dem Schüler), and ein Buch is the accusative object (was gibt er? ein Buch). The subject Der Lehrer stands in position 1. DE: Richtig: geben hat einen Empfänger im Dativ und eine Sache im Akkusativ. dem Schüler ist das Dativobjekt (wem gibt der Lehrer? dem Schüler), und ein Buch ist das Akkusativobjekt (was gibt er? ein Buch). Das Subjekt Der Lehrer steht in Position 1.",
+      "The teacher gives the pupil a book.",
+    ),
+    wo(
+      "af12",
+      "Übung 12: Genitiv im Satz",
+      "Bauen Sie den Satz mit dem Genitiv.",
+      ["Das", "Auto", "meines", "Vaters", "ist", "neu."],
+      "EN: Correct: meines Vaters is a genitive phrase meaning my father's, and the masculine noun Vater takes -s. Das Auto is the subject in the nominative, and ist links it to the adjective neu. Putting meines Vaters before Auto or after neu would separate the genitive phrase from its noun. DE: Richtig: meines Vaters ist eine Genitivgruppe und bedeutet von meinem Vater; das maskuline Nomen Vater bekommt -s. Das Auto ist das Subjekt im Nominativ, und ist verbindet es mit dem Adjektiv neu. Würde meines Vaters vor Auto oder nach neu stehen, wäre die Genitivgruppe von ihrem Nomen getrennt.",
+      "My father's car is new.",
+    ),
+    match(
+      "af13",
+      "Übung 13: Fall und Frage",
+      "Verbinden Sie jeden Fall mit seiner Frage und seinem Beispiel.",
+      [
+        ["Nominativ", "Wer oder was? Der Mann liest."],
+        ["Akkusativ", "Wen oder was? Ich sehe den Mann."],
+        ["Dativ", "Wem? Ich helfe dem Mann."],
+        ["Genitiv", "Wessen? das Auto des Mannes"],
+        ["Possessivartikel", "mein, dein, sein, ihr mit Endungen"],
+      ],
+    ),
+    listen(
+      "af14",
+      "Übung 14: Hören: Dativ und Akkusativ",
+      "Hören Sie den Satz und wählen Sie die richtige Analyse.",
+      "Ich gebe meiner Mutter das Buch.",
+      [
+        "meiner Mutter = Dativ, das Buch = Akkusativ",
+        "meiner Mutter = Akkusativ, das Buch = Dativ",
+        "meiner Mutter = Nominativ, das Buch = Akkusativ",
+      ],
+      0,
+      "EN: Correct: geben gives something (das Buch, accusative) to someone (meiner Mutter, dative). meiner is the feminine dative form of mein, and das Buch is the accusative form. 'meiner Mutter = Akkusativ' and 'meiner Mutter = Nominativ' contradict the verb geben and the form meiner. DE: Richtig: geben gibt etwas (das Buch, Akkusativ) an jemanden (meiner Mutter, Dativ). meiner ist die feminine Dativform von mein, und das Buch ist die Akkusativform. 'meiner Mutter = Akkusativ' und 'meiner Mutter = Nominativ' widersprechen dem Verb geben und der Form meiner.",
+    ),
+    cards(
+      "af15",
+      "Übung 15: Artikelkarten",
+      "Sagen Sie die Form laut, bevor Sie die Karte umdrehen.",
+      [
+        { front: "der Mann", back: "the man (nominative masculine)" },
+        { front: "den Mann", back: "the man (accusative masculine)" },
+        { front: "dem Mann", back: "the man (dative masculine)" },
+        { front: "des Mannes", back: "the man's (genitive masculine)" },
+        { front: "meine Schwester", back: "my sister (nominative or accusative feminine)" },
+        { front: "meiner Schwester", back: "my sister (dative or genitive feminine)" },
+      ],
+    ),
+    Object.assign(
+      write(
+        "af16",
+        "Übung 16: Mein Zimmer und meine Familie",
+        "Schreiben Sie eine Nachricht an Ihre Freundin Mia über Ihr Zimmer und Ihre Familie.",
+        "Beschreiben Sie fünf Dinge in Ihrem Zimmer. Sagen Sie, was Ihnen gehört und wem andere Dinge gehören. Benutzen Sie Possessivartikel, den Akkusativ und den Dativ. Schreiben Sie in der du-Form an Mia.",
+        [
+          "Mindestens drei Possessivartikel",
+          "Einen Satz mit Akkusativobjekt",
+          "Einen Satz mit Dativobjekt",
+          "Eine Frage an Mia am Ende",
+        ],
+        "Hallo Mia, in meinem Zimmer ist ein großes Bett. Das ist mein Bett. Neben dem Bett steht ein Tisch, und ich habe meinen Laptop auf dem Tisch. Meine Schwester hat auch einen Laptop, aber ihr Laptop ist alt. Ich helfe meiner Schwester oft mit den Hausaufgaben. Wie sieht dein Zimmer aus? Liebe Grüße, Lea",
+        "circa 55 Wörter",
+      ),
+      {
+        explain:
+          "EN: Model check: in meinem Zimmer is dative after in (position), meinen Laptop is masculine accusative, meiner Schwester is feminine dative after helfen, and ihr Laptop is nominative possessive. The possessive endings match the gender and case of each noun, and the question to Mia uses the informal du-form. DE: Musterlösung: in meinem Zimmer steht im Dativ nach in (Ort), meinen Laptop ist maskulin Akkusativ, meiner Schwester ist feminin Dativ nach helfen, und ihr Laptop ist ein Possessivartikel im Nominativ. Die Endungen der Possessivartikel passen zu Genus und Fall der Nomen, und die Frage an Mia benutzt die informelle du-Form.",
+      },
+    ),
+  ],
+};

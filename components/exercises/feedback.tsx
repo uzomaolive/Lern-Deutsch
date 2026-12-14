@@ -57,6 +57,47 @@ export function findTranslations(text?: string): Array<[string, string]> {
   return found.map(({ de, en }) => [de, en]);
 }
 
+export function splitBilingual(text?: string): { en: string; de: string } | null {
+  if (!text) return null;
+  const enMatch = text.match(/EN:\s*([\s\S]*?)(?:\s+DE:\s*|$)/i);
+  const deMatch = text.match(/DE:\s*([\s\S]*)$/i);
+  if (!enMatch || !deMatch) return null;
+  const en = enMatch[1].trim();
+  const de = deMatch[1].trim();
+  if (!en || !de) return null;
+  return { en, de };
+}
+
+function Explanation({
+  reason,
+  kind,
+}: {
+  reason: string;
+  kind: "correct" | "wrong";
+}) {
+  const bilingual = splitBilingual(reason);
+  const color = kind === "correct" ? "text-emerald-700" : "text-rose-800/80";
+  if (bilingual) {
+    return (
+      <div className={`mt-1 space-y-1 font-normal ${color}`}>
+        <p>
+          <span className="font-semibold">Why it is {kind}:</span> {bilingual.en}
+        </p>
+        <p>
+          <span className="font-semibold">Auf Deutsch:</span> {bilingual.de}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className={`mt-1 font-normal ${color}`}>
+      <div>
+        Why it is {kind}: {reason}
+      </div>
+    </div>
+  );
+}
+
 export function FeedbackBanner({
   kind,
   correctText,
@@ -71,11 +112,7 @@ export function FeedbackBanner({
     return (
       <div role="status" className="mt-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
         <div>{pickMessage(CORRECT_MESSAGES)}</div>
-        {reason ? (
-          <div className="mt-1 font-normal text-emerald-700">
-            <div>Why it is correct: {reason}</div>
-          </div>
-        ) : null}
+        {reason ? <Explanation reason={reason} kind="correct" /> : null}
         {translation ? (
           <div className="mt-1 font-normal text-emerald-700">
             Translation: <span className="italic">{translation}</span>
@@ -87,7 +124,7 @@ export function FeedbackBanner({
             <ul className="mt-1 list-disc list-inside">
               {translations.map(([de, en]) => (
                 <li key={de} className="font-normal">
-                  {de} — {en}
+                  {de}: {en}
                 </li>
               ))}
             </ul>
@@ -107,7 +144,7 @@ export function FeedbackBanner({
           Die richtige Antwort: <span className="font-semibold">{correctText}</span>
         </p>
       ) : null}
-      {reason ? <p className="mt-1 text-rose-800/80">Why it is wrong: {reason}</p> : null}
+      {reason ? <Explanation reason={reason} kind="wrong" /> : null}
       {translation ? (
         <p className="mt-1 text-rose-800/80">
           Translation: <span className="italic">{translation}</span>
@@ -119,7 +156,7 @@ export function FeedbackBanner({
           <ul className="mt-1 list-disc list-inside">
             {translations.map(([de, en]) => (
               <li key={de} className="font-normal">
-                {de} — {en}
+                {de}: {en}
               </li>
             ))}
           </ul>

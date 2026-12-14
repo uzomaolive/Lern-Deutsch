@@ -67,6 +67,29 @@ export default function Home() {
           </span>
         </Link>
       </div>
+      <section className="mb-8">
+        <h2 className="text-lg font-semibold text-stone-900">Learning tools</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["/placement", "Placement test", "Find your starting level"],
+            ["/dashboard", "Dashboard", "Progress, goals, weak topics, notes"],
+            ["/review", "Vocabulary review", "Daily spaced review and word bank"],
+            ["/survival", "Survival phrases", "Everyday situations and dialogues"],
+            ["/sentence-construction", "Sentence construction", "Build and analyse German sentences"],
+            ["/search", "Search", "Find lessons, words, and grammar topics"],
+            ["/facts", "Did you know?", "Quick facts about German, Germany, and culture"],
+          ].map(([href, title, blurb]) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-xl border border-stone-200 bg-white p-4 transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+            >
+              <span className="block text-sm font-semibold text-stone-900">{title}</span>
+              <span className="mt-1 block text-xs text-stone-600">{blurb}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <CourseMap levels={toSummary()} />
     </div>
   );

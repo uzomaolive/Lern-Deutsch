@@ -2,7 +2,7 @@
 
 ## Overview
 
-A2 is complete: 12 units, 102 lessons, 1,360 exercises, and 1,200 vocabulary items. The 50-concept A2 course, all thematic lessons, three grammar extension lessons, ten mock papers, four skill trainers, and the A2 vocabulary test are authored and verified.
+A2 is complete: 13 units, 112 lessons, 1,520 exercises, and 1,320 vocabulary items. The 50-concept A2 course, all thematic lessons, three grammar extension lessons, ten deep-practice lessons in A2 Vertiefung, ten mock papers, four skill trainers, and the A2 vocabulary test are authored and verified.
 
 The A1 course is the quality bar: short explanations, worked examples, tables, vocabulary with audio, and varied exercises with instant feedback.
 

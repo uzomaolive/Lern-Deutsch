@@ -2,6 +2,7 @@ import type { Level, Unit } from "../schema";
 import { beziehungenUndFeste } from "./units/beziehungen-und-feste";
 import { a2Grammatik } from "./units/a2-grammatik";
 import { a2ExamPrep } from "./units/exam-prep";
+import { a2Vertiefung } from "./units/vertiefung";
 import { padLesson } from "./units/lesson-helpers";
 import { perfektVertiefung } from "./units/alltagsgeschichten/perfekt-vertiefung";
 import { perfektMitSein } from "./units/alltagsgeschichten/perfekt-mit-sein";
@@ -153,6 +154,7 @@ const units: Unit[] = [
     theme: "Weather and nature",
     lessons: [wettervorhersage, jahreszeiten, umweltBasics, alsUndWie],
   },
+  a2Vertiefung,
   a2ExamPrep,
 ];
 

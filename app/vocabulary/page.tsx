@@ -46,7 +46,12 @@ export default function VocabularyPage() {
           Also available:{" "}
           <Link href="/vocabulary/a2" className="text-amber-700 hover:underline">
             A2 Vocabulary Test
+          </Link>{" "}
+          and{" "}
+          <Link href="/review" className="text-amber-700 hover:underline">
+            smart vocabulary review
           </Link>
+          .
         </p>
       </header>
 
