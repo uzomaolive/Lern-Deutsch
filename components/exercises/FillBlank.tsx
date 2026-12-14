@@ -4,6 +4,7 @@ import { useState } from "react";
 import { checkFillBlank } from "@/lib/progress/answers";
 import { percentCorrect } from "@/lib/progress/scoring";
 import { FeedbackBanner } from "./feedback";
+import { resolveExerciseExplanation } from "@/lib/content/explanations";
 import type { FillBlankExercise } from "@/content/schema";
 
 interface FillBlankProps {
@@ -60,6 +61,9 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
 
   const allAnswered = values.every((value) => value.trim().length > 0);
   const anyWrong = feedback.some((kind) => kind === "wrong");
+  const explanation = submitted
+    ? resolveExerciseExplanation(exercise, anyWrong ? "wrong" : "correct")
+    : null;
 
   return (
     <div>
@@ -120,6 +124,8 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
           explainCorrect={exercise.explainCorrect}
           explainWrong={exercise.explainWrong}
           explain={exercise.explain}
+          explainEn={explanation?.en}
+          explainDe={explanation?.de}
           translation={exercise.translation}
         />
       ) : null}

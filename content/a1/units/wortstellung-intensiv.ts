@@ -122,7 +122,7 @@ export const wortstellungIntensiv: Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "Adverbials run in a fixed order: time (temporal), reason (kausal), manner (modal), place (lokal) — te-ka-mo-lo. At A2 you mostly need time, manner, place: Ich fahre morgen mit dem Zug nach Berlin. The negation nicht stands directly before the element it negates, and before the closing part of a frame when it negates the whole action: Ich habe das Buch nicht gelesen.",
+          text: "Adverbials run in a fixed order: time (temporal), reason (kausal), manner (modal), place (lokal), in short te-ka-mo-lo. At A2 you mostly need time, manner, place: Ich fahre morgen mit dem Zug nach Berlin. The negation nicht stands directly before the element it negates, and before the closing part of a frame when it negates the whole action: Ich habe das Buch nicht gelesen.",
         },
         {
           type: "example",

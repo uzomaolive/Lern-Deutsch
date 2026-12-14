@@ -40,7 +40,7 @@ export const quizUhrzeit: Lesson = {
           caption: "Fragen und Präpositionen",
           head: ["Frage", "Antwort", "Präposition"],
           rows: [
-            ["Wie spät ist es?", "Es ist halb acht.", "—"],
+            ["Wie spät ist es?", "Es ist halb acht.", "keine"],
             ["Um wie viel Uhr beginnt der Kurs?", "Um neun Uhr.", "um + Uhrzeit"],
             ["Wann kommst du?", "Am Montag um acht.", "am + Tag, um + Uhrzeit"],
             ["Bis wann arbeitest du?", "Bis 17 Uhr.", "bis + Uhrzeit"],

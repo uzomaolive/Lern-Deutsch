@@ -1,4 +1,5 @@
 import { wordLists } from "../../content/wordlists";
+import { splitBilingualExplanation } from "@/lib/content/explanations";
 
 interface FeedbackBannerProps {
   kind: "correct" | "wrong";
@@ -12,6 +13,10 @@ interface FeedbackBannerProps {
   explain?: string;
   /** Full English translation of the sentence, when the exercise carries one. */
   translation?: string;
+  /** Resolved English explanation, preferred over legacy fields. */
+  explainEn?: string;
+  /** Resolved German explanation, preferred over legacy fields. */
+  explainDe?: string;
 }
 
 const CORRECT_MESSAGES = ["Stark!", "Sehr gut!", "Richtig!", "Prima!"];
@@ -58,24 +63,22 @@ export function findTranslations(text?: string): Array<[string, string]> {
 }
 
 export function splitBilingual(text?: string): { en: string; de: string } | null {
-  if (!text) return null;
-  const enMatch = text.match(/EN:\s*([\s\S]*?)(?:\s+DE:\s*|$)/i);
-  const deMatch = text.match(/DE:\s*([\s\S]*)$/i);
-  if (!enMatch || !deMatch) return null;
-  const en = enMatch[1].trim();
-  const de = deMatch[1].trim();
-  if (!en || !de) return null;
-  return { en, de };
+  return splitBilingualExplanation(text);
 }
 
 function Explanation({
   reason,
   kind,
+  explainEn,
+  explainDe,
 }: {
   reason: string;
   kind: "correct" | "wrong";
+  explainEn?: string;
+  explainDe?: string;
 }) {
-  const bilingual = splitBilingual(reason);
+  const bilingual =
+    explainEn && explainDe ? { en: explainEn, de: explainDe } : splitBilingual(reason);
   const color = kind === "correct" ? "text-emerald-700" : "text-rose-800/80";
   if (bilingual) {
     return (
@@ -105,14 +108,16 @@ export function FeedbackBanner({
   explainWrong,
   explain,
   translation,
+  explainEn,
+  explainDe,
 }: FeedbackBannerProps) {
   if (kind === "correct") {
-    const reason = explainCorrect ?? explain;
-    const translations = findTranslations(reason ?? correctText);
+    const reason = explainCorrect ?? explain ?? explainEn ?? "";
+    const translations = findTranslations(reason || correctText);
     return (
       <div role="status" className="mt-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
         <div>{pickMessage(CORRECT_MESSAGES)}</div>
-        {reason ? <Explanation reason={reason} kind="correct" /> : null}
+        {reason || explainEn ? <Explanation reason={reason || explainEn || ""} kind="correct" explainEn={explainEn} explainDe={explainDe} /> : null}
         {translation ? (
           <div className="mt-1 font-normal text-emerald-700">
             Translation: <span className="italic">{translation}</span>
@@ -134,8 +139,8 @@ export function FeedbackBanner({
     );
   }
 
-  const reason = explainWrong ?? explain;
-  const translations = findTranslations(reason ?? correctText);
+  const reason = explainWrong ?? explain ?? explainEn ?? "";
+  const translations = findTranslations(reason || correctText);
   return (
     <div role="status" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-900">
       <p className="font-medium">Fast! Schau noch einmal hin.</p>
@@ -144,7 +149,7 @@ export function FeedbackBanner({
           Die richtige Antwort: <span className="font-semibold">{correctText}</span>
         </p>
       ) : null}
-      {reason ? <Explanation reason={reason} kind="wrong" /> : null}
+      {reason || explainEn ? <Explanation reason={reason || explainEn || ""} kind="wrong" explainEn={explainEn} explainDe={explainDe} /> : null}
       {translation ? (
         <p className="mt-1 text-rose-800/80">
           Translation: <span className="italic">{translation}</span>

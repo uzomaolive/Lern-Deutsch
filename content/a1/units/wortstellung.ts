@@ -342,7 +342,7 @@ export const wortstellungTief: Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "Inside the middle of the sentence, adverbials run in a fixed order: time (temporal), then manner (modal), then place (lokal) — te-ka-mo-lo. Ich fahre morgen mit dem Zug nach Berlin. English often says place before time; German always puts time first.",
+          text: "Inside the middle of the sentence, adverbials run in a fixed order: time (temporal), then manner (modal), then place (lokal), in short te-ka-mo-lo. Ich fahre morgen mit dem Zug nach Berlin. English often says place before time; German always puts time first.",
         },
         {
           type: "table",

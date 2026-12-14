@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FeedbackBanner } from "./feedback";
+import { resolveExerciseExplanation } from "@/lib/content/explanations";
 import { shuffleWithSeed } from "@/lib/exercises/shuffle";
 import type { WordOrderExercise } from "@/content/schema";
 
@@ -113,16 +114,21 @@ export function WordOrder({ exercise, savedAnswer, onResult }: WordOrderProps) {
         ))}
       </div>
 
-      {feedback !== "idle" ? (
-        <FeedbackBanner
-          kind={feedback}
-          correctText={exercise.chunks.join(" ")}
-          explainCorrect={exercise.explainCorrect}
-          explainWrong={exercise.explainWrong}
-          explain={exercise.explain}
-          translation={exercise.translation}
-        />
-      ) : null}
+      {feedback !== "idle" ? (() => {
+        const explanation = resolveExerciseExplanation(exercise, feedback);
+        return (
+          <FeedbackBanner
+            kind={feedback}
+            correctText={exercise.chunks.join(" ")}
+            explainCorrect={exercise.explainCorrect}
+            explainWrong={exercise.explainWrong}
+            explain={exercise.explain}
+            explainEn={explanation.en}
+            explainDe={explanation.de}
+            translation={exercise.translation}
+          />
+        );
+      })() : null}
 
       {feedback === "idle" ? (
         <button

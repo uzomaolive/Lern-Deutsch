@@ -133,7 +133,7 @@ describe("fill-blank", () => {
     await userEvent.type(second, "lerne");
     await userEvent.click(screen.getByRole("button", { name: "Check" }));
     expect(onResult).toHaveBeenCalledWith(50, { values: ["gehe", "lerne"] });
-    expect(screen.getByText(/komme/)).toBeInTheDocument();
+    expect(screen.getAllByText(/komme/).length).toBeGreaterThan(0);
   });
 
   it("accepts umlaut transliterations", async () => {

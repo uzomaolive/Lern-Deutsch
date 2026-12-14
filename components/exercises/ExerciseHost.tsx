@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import type { Exercise } from "@/content/schema";
 import { shuffleOptions } from "@/lib/exercises/shuffle";
+import { resolveExerciseExplanation } from "@/lib/content/explanations";
 import { PickAnswer } from "./PickAnswer";
 import { FillBlank } from "./FillBlank";
 import { Matching } from "./Matching";
@@ -37,6 +38,9 @@ export function ExerciseHost({
     return shuffleOptions(exercise.options, exercise.correctIndex, exerciseKey);
   }, [exercise, exerciseKey]);
 
+  const correctExplanation = resolveExerciseExplanation(exercise, "correct");
+  const wrongExplanation = resolveExerciseExplanation(exercise, "wrong");
+
   switch (exercise.type) {
     case "multiple-choice":
       return (
@@ -50,6 +54,10 @@ export function ExerciseHost({
           explainCorrect={exercise.explainCorrect}
           explainWrong={exercise.explainWrong}
           explain={exercise.explain}
+          explainCorrectEn={correctExplanation.en}
+          explainCorrectDe={correctExplanation.de}
+          explainWrongEn={wrongExplanation.en}
+          explainWrongDe={wrongExplanation.de}
           savedAnswer={savedAnswer}
           onResult={onResult}
         />
@@ -66,6 +74,10 @@ export function ExerciseHost({
           explainCorrect={exercise.explainCorrect}
           explainWrong={exercise.explainWrong}
           explain={exercise.explain}
+          explainCorrectEn={correctExplanation.en}
+          explainCorrectDe={correctExplanation.de}
+          explainWrongEn={wrongExplanation.en}
+          explainWrongDe={wrongExplanation.de}
           savedAnswer={savedAnswer}
           onResult={onResult}
         />

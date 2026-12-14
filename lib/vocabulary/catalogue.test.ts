@@ -11,7 +11,8 @@ describe("vocabulary catalogue", () => {
     expect(words.some((word) => word.level === "a1")).toBe(true);
     expect(words.some((word) => word.level === "a2")).toBe(true);
     expect(words.some((word) => word.article === "die" && word.plural)).toBe(true);
-    expect(words.filter((word) => word.example).length).toBeGreaterThan(200);
+    expect(words.filter((word) => word.example).length).toBeGreaterThan(1400);
+    expect(words.filter((word) => word.example && word.exampleEn).length).toBeGreaterThan(650);
   });
 
   it("keeps keys unique and difficulty labels valid", () => {
