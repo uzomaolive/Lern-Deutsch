@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ContentBlocks } from "@/components/lessons/blocks";
 import { VocabTable } from "@/components/lessons/VocabTable";
 import { LessonExercises } from "@/components/lessons/LessonExercises";
+import { LessonNotes } from "@/components/lessons/LessonNotes";
 import { Sidebar } from "@/components/syllabus/Sidebar";
 import { repository } from "@/content";
 import type { LevelId } from "@/content/schema";
@@ -169,9 +170,15 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
       {lesson.vocab.length > 0 ? (
         <section className="mt-10" id="vocabulary">
-          <h2 className="mb-3 text-xl font-semibold text-stone-900">
-            Vocabulary
-          </h2>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xl font-semibold text-stone-900">Vocabulary</h2>
+            <Link
+              href="/review"
+              className="text-sm font-medium text-amber-700 hover:underline"
+            >
+              Review vocabulary
+            </Link>
+          </div>
           <VocabTable items={lesson.vocab} />
         </section>
       ) : null}
@@ -189,6 +196,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
           />
         </section>
       ) : null}
+
+      <LessonNotes key={currentLessonKey} lessonKey={currentLessonKey} />
 
       {nextLesson ? (
         <nav aria-label="Next lesson" className="mt-10">

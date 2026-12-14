@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { WritingExercise } from "@/content/schema";
 import { evaluateWriting } from "@/lib/writing/evaluate";
+import { splitBilingual } from "./feedback";
 
 interface WritingProps {
   exercise: WritingExercise;
@@ -157,7 +158,20 @@ export function Writing({ exercise, savedAnswer, onResult }: WritingProps) {
             <p className="mt-1 whitespace-pre-wrap">{exercise.modelAnswer}</p>
           </div>
           {exercise.explain ? (
-            <p className="mt-2 text-emerald-800">Tipp: {exercise.explain}</p>
+            splitBilingual(exercise.explain) ? (
+              <div className="mt-2 space-y-1 text-sm text-emerald-800">
+                <p>
+                  <span className="font-semibold">Why this works:</span>{" "}
+                  {splitBilingual(exercise.explain)?.en}
+                </p>
+                <p>
+                  <span className="font-semibold">Auf Deutsch:</span>{" "}
+                  {splitBilingual(exercise.explain)?.de}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-2 text-emerald-800">Tipp: {exercise.explain}</p>
+            )
           ) : null}
         </div>
       ) : null}
