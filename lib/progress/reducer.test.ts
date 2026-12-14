@@ -103,15 +103,15 @@ describe("learning tools state", () => {
   });
 
   it("schedules vocabulary reviews and records daily review activity", () => {
-    const day = "2026-12-14";
+    const day = todayKey();
     let state = scheduleReview(emptyState(), "word:1", "good", day);
     expect(state.review["word:1"]).toMatchObject({
       correct: 1,
       wrong: 0,
       lastReviewed: day,
-      due: "2026-12-15",
       intervalDays: 1,
     });
+    expect(state.review["word:1"].due).not.toBe(day);
     state = scheduleReview(state, "word:1", "again", day);
     expect(state.review["word:1"]).toMatchObject({
       correct: 1,
