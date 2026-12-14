@@ -11,9 +11,14 @@ import type {
 interface VocabularyTestProps {
   batch: VocabularyBatch;
   totalBatches: number;
+  basePath?: string;
 }
 
-export function VocabularyTest({ batch, totalBatches }: VocabularyTestProps) {
+export function VocabularyTest({
+  batch,
+  totalBatches,
+  basePath = "/vocabulary",
+}: VocabularyTestProps) {
   const [direction, setDirection] = useState<VocabularyDirection>("en-de");
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -92,14 +97,14 @@ export function VocabularyTest({ batch, totalBatches }: VocabularyTestProps) {
             </button>
             {batch.id < totalBatches ? (
               <Link
-                href={`/vocabulary/${batch.id + 1}`}
+                href={`${basePath}/${batch.id + 1}`}
                 className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
               >
                 Nächster Batch
               </Link>
             ) : null}
             <Link
-              href="/vocabulary"
+              href={basePath}
               className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
             >
               Alle Batches

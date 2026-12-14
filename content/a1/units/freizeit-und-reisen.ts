@@ -1562,22 +1562,22 @@ const goetheMockExam: Lesson = {
   ],
 };
 
-const telcMockExam: Lesson = {
-  id: "telc-a1-mock-exam",
-  title: "telc-Style A1 Mock Exam",
+const wohnenMockExam: Lesson = {
+  id: "wohnen-a1-mock-exam",
+  title: "A1 Mock Exam: Wohnen und Stadt",
   summary: "Housing and city life: apartment notices, transport, shops, directions.",
   status: "ready",
   sections: [
     {
-      heading: "So funktioniert telc",
+      heading: "So ist dieser Test aufgebaut",
       blocks: [
         {
           type: "paragraph",
-          text: "The telc A1 exam is organized like Goethe A1: Hören, Lesen, Schreiben, and Sprechen. Its favourite topics are housing and city life: apartment notices, transport, shops, and directions. This mock exam practises exactly those.",
+          text: "This mock exam has four parts: Hören, Lesen, Schreiben, and Sprechen. Its topics are housing and city life: apartment notices, transport, shops, and directions. The tasks practise exactly those situations.",
         },
         {
           type: "table",
-          caption: "telc topics",
+          caption: "Topics",
           head: ["Topic", "Words you need"],
           rows: [
             ["Housing", "die Miete, der Vermieter, die Wohnung, der Stock"],
@@ -1588,7 +1588,7 @@ const telcMockExam: Lesson = {
         },
         {
           type: "tip",
-          text: "telc notices are short and use the imperative: Bitte links abbiegen. Öffnungszeiten: Mo-Fr 9-18 Uhr. Learn to read the imperative in notices: it is the same form you already know.",
+          text: "Notices are short and use the imperative: Bitte links abbiegen. Öffnungszeiten: Mo-Fr 9-18 Uhr. Learn to read the imperative in notices: it is the same form you already know.",
         },
       ],
     },
@@ -1597,7 +1597,7 @@ const telcMockExam: Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "Apartment notices are a telc classic. They are packed with abbreviations and numbers: 2-Zimmer-Wohnung, 58 qm, 3. Stock, 850 Euro kalt, zzgl. Nebenkosten.",
+          text: "Apartment notices are full of abbreviations and numbers: 2-Zimmer-Wohnung, 58 qm, 3. Stock, 850 Euro kalt, zzgl. Nebenkosten.",
         },
         {
           type: "example",
@@ -1616,7 +1616,7 @@ const telcMockExam: Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "The transport section of telc checks directions and timetables: when the bus leaves, where the platform is, how to change trains.",
+          text: "The transport section checks directions and timetables: when the bus leaves, where the platform is, how to change trains.",
         },
         {
           type: "example",
@@ -1651,7 +1651,7 @@ const telcMockExam: Lesson = {
   ],
   exercises: [
     {
-      id: "mc-telc-anzeige",
+      id: "mc-wohnen-anzeige",
       type: "multiple-choice",
       title: "Teil: Lesen",
       instruction: "Read the notice and answer.",
@@ -1661,7 +1661,7 @@ const telcMockExam: Lesson = {
       explain: "3. Stock means the third floor.",
     },
     {
-      id: "listening-telc-hoeren",
+      id: "listening-wohnen-hoeren",
       type: "listening",
       title: "Teil: Hören",
       instruction: "Play the audio and pick the sentence you heard.",
@@ -1674,7 +1674,7 @@ const telcMockExam: Lesson = {
       correctIndex: 0,
     },
     {
-      id: "fill-telc-schreiben",
+      id: "fill-wohnen-schreiben",
       type: "fill-blank",
       title: "Teil: Schreiben",
       instruction: "Complete the housing sentences.",
@@ -1686,7 +1686,7 @@ const telcMockExam: Lesson = {
       ],
     },
     {
-      id: "matching-telc-lesen",
+      id: "matching-wohnen-lesen",
       type: "matching",
       title: "Teil: Lesen",
       instruction: "Match each word to its meaning.",
@@ -1699,7 +1699,7 @@ const telcMockExam: Lesson = {
       ],
     },
     {
-      id: "word-order-telc",
+      id: "word-order-wohnen",
       type: "word-order",
       title: "Teil: Sprechen",
       instruction: "Build the directions: Go straight ahead, then left.",
@@ -1707,9 +1707,9 @@ const telcMockExam: Lesson = {
       explain: "The imperative leads, the direction follows.",
     },
     {
-      id: "flashcard-telc",
+      id: "flashcard-wohnen",
       type: "flashcard",
-      title: "telc-Wortschatz",
+      title: "Wortschatz",
       instruction: "Say the German word out loud before revealing.",
       items: [
         { front: "die Haltestelle", back: "the stop", frontAudio: true },
@@ -1734,7 +1734,7 @@ export const freizeitUndReisen: Unit = {
     einladungen,
     wiederholung,
     goetheMockExam,
-    telcMockExam,
+    wohnenMockExam,
     goethePracticeExam,
   ],
 };

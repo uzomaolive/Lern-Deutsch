@@ -24,7 +24,7 @@ describe("curriculum integrity", () => {
 
   it("has the thematic units per level from the spec inventory", () => {
     expect(levels.find((l) => l.id === "a1")?.units.length).toBe(18);
-    expect(levels.find((l) => l.id === "a2")?.units.length).toBe(11);
+    expect(levels.find((l) => l.id === "a2")?.units.length).toBe(12);
   });
 
   it("gives every unit at least one lesson", () => {

@@ -2,7 +2,7 @@ import type { Exercise } from "@/content/schema";
 import type { ProgressState } from "@/lib/progress/store";
 import { EXERCISE_COMPLETED_THRESHOLD } from "@/lib/progress/scoring";
 
-/** The four skills the Goethe A1 exam tests. */
+/** The four skills the Goethe A1 and A2 exams test. */
 export type ExamSkill = "lesen" | "hoeren" | "schreiben" | "sprechen";
 
 export const EXAM_SKILLS: ExamSkill[] = ["lesen", "hoeren", "schreiben", "sprechen"];

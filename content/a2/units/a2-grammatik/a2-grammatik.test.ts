@@ -4,8 +4,8 @@ import { repository } from "../../../index";
 const unit = repository.getUnit("a2", "a2-grammatik")!;
 
 describe("A2 Grammatik Kurs", () => {
-  it("ships the complete Learn German Original A2 grammar sequence", () => {
-    expect(unit.lessons).toHaveLength(38);
+  it("ships the complete A2 grammar sequence", () => {
+    expect(unit.lessons).toHaveLength(41);
     const ready = unit.lessons.filter((lesson) => lesson.status === "ready");
     expect(ready.map((lesson) => lesson.id)).toEqual([
       "sich-vorstellen-a2",
@@ -46,6 +46,9 @@ describe("A2 Grammatik Kurs", () => {
       "urlaub-erzaehlen",
       "gemeinsam-planen",
       "dialoge",
+      "verben-mit-festen-praepositionen",
+      "relativsaetze-erkennen",
+      "aussprache-und-connected-speech",
     ]);
     expect(unit.lessons.every((lesson) => lesson.status === "ready")).toBe(true);
   });

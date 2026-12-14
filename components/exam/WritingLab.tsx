@@ -18,9 +18,9 @@ interface WritingLabProps {
 }
 
 /**
- * All A1 writing prompts in one place. The Writing component already
- * evaluates length, content points, structure, and common A1 grammar traps,
- * so the lab is a focused place to practise Schreiben Teil 2.
+ * Writing prompts in one place. The Writing component already evaluates
+ * length, content points, structure, and common grammar traps, so the lab is
+ * a focused place to practise exam writing.
  */
 export function WritingLab({ items }: WritingLabProps) {
   const { state, recordExercise } = useProgress();

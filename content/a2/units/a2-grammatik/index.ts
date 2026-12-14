@@ -4,22 +4,24 @@ import { charaktereigenschaften } from "./charaktereigenschaften";
 import { adjektivendungenNominativ } from "./adjektivendungen-nominativ";
 import { adjektivendungenAkkusativ } from "./adjektivendungen-akkusativ";
 import { grammarBatch1 } from "./grammar-batch-1";
+import { werden } from "./werden";
 import { grammarBatch2 } from "./grammar-batch-2";
 import { grammarBatch3 } from "./grammar-batch-3";
 import { grammarBatch4 } from "./grammar-batch-4";
-import { werden } from "./werden";
+import { verbenMitFestenPraepositionen } from "./verben-mit-festen-praepositionen";
+import { relativsaetzeErkennen } from "./relativsaetze-erkennen";
+import { ausspracheUndConnectedSpeech } from "./aussprache-und-connected-speech";
 import { padLesson } from "../lesson-helpers";
 
 /**
- * The grammar sequence from Learn German Original's A2 course, added on top
- * of the thematic units. Every lesson is ready and follows the same
- * explanation, vocabulary, and practice pattern.
+ * The A2 grammar sequence, added on top of the thematic units. Every lesson
+ * is ready and follows the same explanation, vocabulary, and practice pattern.
  */
 export const a2Grammatik: Unit = {
   id: "a2-grammatik",
   title: "A2 Grammatik Kurs",
   theme:
-    "Learn German Original A2 sequence: adjectives, clauses, past tenses, passive, and exam writing",
+    "A2 grammar: adjectives, clauses, past tenses, passive, and exam writing",
   lessons: [
     sichVorstellenA2,
     charaktereigenschaften,
@@ -31,5 +33,8 @@ export const a2Grammatik: Unit = {
     ...grammarBatch2,
     ...grammarBatch3,
     ...grammarBatch4,
+    verbenMitFestenPraepositionen,
+    relativsaetzeErkennen,
+    ausspracheUndConnectedSpeech,
   ].map((lesson) => padLesson(lesson, 10)),
 };

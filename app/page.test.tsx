@@ -22,11 +22,15 @@ describe("Home (course map)", () => {
     expect(screen.getAllByText("Kennenlernen").length).toBeGreaterThan(0);
   });
 
-  it("links ready lessons and marks planned ones as coming soon", () => {
+  it("links ready lessons and has no coming-soon shells left", () => {
     renderHome();
     expect(
       screen.getByRole("link", { name: /Hallo und Guten Tag/ }),
     ).toHaveAttribute("href", "/l/a1/kennenlernen/hallo-und-guten-tag");
-    expect(screen.getAllByText("Coming soon").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /Wettervorhersage/ })).toHaveAttribute(
+      "href",
+      "/l/a2/wetter-und-natur/wettervorhersage",
+    );
+    expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
   });
 });

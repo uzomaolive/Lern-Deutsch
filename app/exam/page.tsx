@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExamHub, type ExamPaperSummary } from "@/components/exam/ExamHub";
 import { repository } from "@/content";
 import { a1SpeakingExam, speakingExamKey } from "@/content/practice/exam-a1";
@@ -55,6 +56,12 @@ export default function ExamPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <ExamHub skillKeys={skillKeys} papers={papers} />
+      <p className="mt-8 text-center text-sm text-stone-500">
+        Auch verfügbar:{" "}
+        <Link href="/exam/a2" className="text-amber-700 hover:underline">
+          Goethe A2 Prüfungstraining
+        </Link>
+      </p>
     </div>
   );
 }

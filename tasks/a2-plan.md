@@ -2,7 +2,7 @@
 
 ## Overview
 
-A2 currently has 11 units and 88 lessons: 55 ready and 33 planned. The full Learn German Original A2 concept list (50 concepts) now maps to ready lessons across the A2 Grammatik Kurs and the thematic units. The goal is to finish the remaining thematic lessons and add the Goethe-Zertifikat A2 exam preparation.
+A2 is complete: 12 units, 102 lessons, 1,360 exercises, and 1,200 vocabulary items. The 50-concept A2 course, all thematic lessons, three grammar extension lessons, ten mock papers, four skill trainers, and the A2 vocabulary test are authored and verified.
 
 The A1 course is the quality bar: short explanations, worked examples, tables, vocabulary with audio, and varied exercises with instant feedback.
 
@@ -55,7 +55,7 @@ Gaps to add during the build:
 - [x] Sätze mit weil und da
 - [x] Dativverben
 
-### Phase 1b: A2 Grammatik Kurs (Learn German Original)
+### Phase 1b: A2 Grammatik Kurs
 
 - [x] Sich vorstellen: A2
 - [x] Charaktereigenschaften
@@ -98,97 +98,97 @@ Gaps to add during the build:
 
 ### Phase 2: Alltagsgeschichten
 
-- [ ] Perfekt: Vertiefung
-- [ ] Perfekt mit sein
-- [ ] Präteritum: war und hatte
-- [ ] Gestern, letzte Woche, vor zwei Tagen
+- [x] Perfekt: Vertiefung
+- [x] Perfekt mit sein
+- [x] Präteritum: war und hatte
+- [x] Gestern, letzte Woche, vor zwei Tagen
 - [x] Sätze mit dass
 - [x] Sätze mit wenn
-- [ ] Geschichten erzählen
+- [x] Geschichten erzählen
 
 ### Phase 3: Arbeit und Kommunikation
 
-- [ ] Telefonieren
-- [ ] Termine verschieben
-- [ ] Zeitpräpositionen
+- [x] Telefonieren
+- [x] Termine verschieben
+- [x] Zeitpräpositionen
 - [x] Modalverben im Präteritum
 - [x] Deshalb und trotzdem
 
 ### Phase 4: Wohnen und Nachbarn
 
-- [ ] Umziehen
-- [ ] Wohnungsanzeigen verstehen
-- [ ] Reflexivverben im Alltag
+- [x] Umziehen
+- [x] Wohnungsanzeigen verstehen
+- [x] Reflexivverben im Alltag
 - [x] Wechselpräpositionen
-- [ ] Hausregeln
+- [x] Hausregeln
 
 ### Phase 5: Einkaufen und Service
 
-- [ ] Reklamationen
-- [ ] Post, Bank, Friseur
+- [x] Reklamationen
+- [x] Post, Bank, Friseur
 - [x] Komparativ und Superlativ
-- [ ] Adjektivdeklination
+- [x] Adjektivdeklination
 - [x] Infinitiv mit zu
 
 ### Phase 6: Gesundheit und Termine
 
-- [ ] Beim Arzt: Vertiefung
-- [ ] Gesunde Gewohnheiten
-- [ ] Unfälle
-- [ ] Modalverben wiederholen
+- [x] Beim Arzt: Vertiefung
+- [x] Gesunde Gewohnheiten
+- [x] Unfälle
+- [x] Modalverben wiederholen
 
 ### Phase 7: Mobilität und Reisen
 
-- [ ] Reisen planen
-- [ ] Am Bahnhof
-- [ ] Im Hotel
-- [ ] Höflich mit würde
-- [ ] Futur mit werden
+- [x] Reisen planen
+- [x] Am Bahnhof
+- [x] Im Hotel
+- [x] Höflich mit würde
+- [x] Futur mit werden
 
 ### Phase 8: Freizeit und Kultur
 
-- [ ] Medien
-- [ ] Veranstaltungen
-- [ ] Man und es
-- [ ] Dieser, diese, dieses
+- [x] Medien
+- [x] Veranstaltungen
+- [x] Man und es
+- [x] Dieser, diese, dieses
 - [x] Könnte, hätte, wäre
 
 ### Phase 9: Lernen und Berufswahl
 
-- [ ] Schulfächer
+- [x] Schulfächer
 - [x] Berufswahl
-- [ ] Bewerbung: Lebenslauf
-- [ ] Wortstellung vertieft
+- [x] Bewerbung: Lebenslauf
+- [x] Wortstellung vertieft
 
 ### Phase 10: Wetter und Natur
 
 - [x] Wettervorhersage
-- [ ] Jahreszeiten
-- [ ] Umwelt im Alltag
+- [x] Jahreszeiten
+- [x] Umwelt im Alltag
 - [x] als oder wie?
 
 ### Phase 11: Grammar additions
 
-- [ ] Verben mit festen Präpositionen
-- [ ] Relativsätze erkennen
-- [ ] Aussprache und connected speech
+- [x] Verben mit festen Präpositionen
+- [x] Relativsätze erkennen
+- [x] Aussprache und connected speech
 
 ### Phase 12: A2 exam preparation
 
-- [ ] Goethe A2 exam guide
-- [ ] A2 reading trainer
-- [ ] A2 listening trainer
-- [ ] A2 writing lab
-- [ ] A2 speaking simulation
-- [ ] At least ten A2 mock papers with 40 to 50 exercises each
+- [x] Goethe A2 exam guide
+- [x] A2 reading trainer
+- [x] A2 listening trainer
+- [x] A2 writing lab
+- [x] A2 speaking simulation
+- [x] At least ten A2 mock papers with 40 to 50 exercises each
 
 ### Phase 13: Verification and release
 
-- [ ] A2 integrity tests
-- [ ] Lint, typecheck, tests, build
-- [ ] A2 route crawl
-- [ ] Browser checks
-- [ ] Docs and PR
+- [x] A2 integrity tests
+- [x] Lint, typecheck, tests, build
+- [x] A2 route crawl
+- [ ] Browser checks (no connected desktop browser in this environment)
+- [x] Docs and PR
 
 ## Quality bar for every lesson
 
@@ -211,4 +211,4 @@ Gaps to add during the build:
 
 ## Definition of done
 
-A2 is complete when all 50 Learn German Original concepts and all remaining thematic lessons are ready, the four exam skills have dedicated trainers, at least ten A2 mock papers exist, and lint, typecheck, tests, build, and route checks pass.
+A2 is complete: all 50 A2 concepts and all thematic lessons are ready, the four exam skills have dedicated trainers, ten A2 mock papers exist, the A2 vocabulary test is live, and lint, typecheck, tests, build, and route checks pass.

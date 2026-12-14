@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { a1SpeakingExam, speakingExamKey } from "@/content/practice/exam-a1";
+import type { SpeakingExamPart } from "@/content/practice/exam-a1";
+import { speakingExamKey } from "@/content/practice/exam-a1";
+import { a2SpeakingExamKey } from "@/content/practice/exam-a2";
+import type { LevelId } from "@/content/schema";
 import { useProgress } from "@/components/progress/ProgressProvider";
 import { evaluateSpeaking, type SpeakingEvaluation as Evaluation } from "@/lib/practice/evaluate";
 import { formatCountdown } from "@/lib/practice/timing";
@@ -21,10 +24,22 @@ interface PartResult {
   evaluation: Evaluation;
 }
 
-export function SpeakingExam() {
+interface SpeakingExamProps {
+  parts: SpeakingExamPart[];
+  level?: LevelId;
+  examLabel?: string;
+  levelLabel?: string;
+}
+
+export function SpeakingExam({
+  parts,
+  level = "a1",
+  examLabel = "Goethe A1 Sprechen",
+  levelLabel = level === "a2" ? "A2" : "A1",
+}: SpeakingExamProps) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [partIndex, setPartIndex] = useState(0);
-  const part = a1SpeakingExam[partIndex];
+  const part = parts[partIndex];
 
   const [speakRemaining, setSpeakRemaining] = useState(
     part?.speakSeconds ?? 90,
@@ -78,13 +93,14 @@ export function SpeakingExam() {
         evaluation: result,
       },
     ]);
-    recordExercise(speakingExamKey(part.id), result.overall, {
+    const progressKey = level === "a2" ? a2SpeakingExamKey : speakingExamKey;
+    recordExercise(progressKey(part.id), result.overall, {
       partId: part.id,
       seconds,
       transcript: final,
     });
     setPhase("feedback");
-  }, [part, phase, recognition, recorder, recordExercise, speakRemaining]);
+  }, [level, part, phase, recognition, recorder, recordExercise, speakRemaining]);
 
   useEffect(() => {
     if (phase !== "speak") return;
@@ -98,27 +114,27 @@ export function SpeakingExam() {
 
   const nextPart = useCallback(() => {
     const next = partIndex + 1;
-    if (next >= a1SpeakingExam.length) {
+    if (next >= parts.length) {
       setPhase("summary");
       return;
     }
     setPartIndex(next);
     setPartTranscript("");
     setPartSeconds(0);
-    setSpeakRemaining(a1SpeakingExam[next]?.speakSeconds ?? 90);
+    setSpeakRemaining(parts[next]?.speakSeconds ?? 90);
     recorder.clear();
     setPhase("prep");
-  }, [partIndex, recorder]);
+  }, [partIndex, parts, recorder]);
 
   const restart = useCallback(() => {
     setPartIndex(0);
     setPartTranscript("");
     setPartSeconds(0);
-    setSpeakRemaining(a1SpeakingExam[0]?.speakSeconds ?? 90);
+    setSpeakRemaining(parts[0]?.speakSeconds ?? 90);
     setResults([]);
     recorder.clear();
     setPhase("intro");
-  }, [recorder]);
+  }, [parts, recorder]);
 
   const overall =
     results.length === 0
@@ -133,7 +149,7 @@ export function SpeakingExam() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-            Goethe A1 Sprechen
+            {examLabel}
           </p>
           <h2 className="text-xl font-semibold text-stone-900">
             Prüfungssimulation in drei Teilen
@@ -142,7 +158,7 @@ export function SpeakingExam() {
         <p className="text-sm text-stone-500">
           {phase === "intro" || phase === "summary"
             ? "3 Teile"
-            : `Teil ${partIndex + 1} von ${a1SpeakingExam.length}`}
+            : `Teil ${partIndex + 1} von ${parts.length}`}
         </p>
       </div>
 
@@ -158,13 +174,13 @@ export function SpeakingExam() {
         <div className="space-y-4">
           <div className="rounded-xl border border-stone-200 bg-white p-5">
             <p className="text-stone-700">
-              Die Prüfung hat drei Teile. Sie haben pro Teil 30 Sekunden
+              Die Prüfung hat drei Teile. Sie haben pro Teil 30 bis 60 Sekunden
               Vorbereitung und sprechen dann mit Timer. Die Auswertung prüft
               Aufgabe, Flüssigkeit, Wortschatz und Grammatik. Alles bleibt auf
               Ihrem Gerät.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {a1SpeakingExam.map((item, index) => (
+              {parts.map((item, index) => (
                 <div key={item.id} className="rounded-lg bg-stone-50 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                     Teil {index + 1}
@@ -270,7 +286,7 @@ export function SpeakingExam() {
             onClick={nextPart}
             className="w-full rounded-lg bg-amber-600 px-4 py-3 text-base font-semibold text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
           >
-            {partIndex + 1 >= a1SpeakingExam.length
+            {partIndex + 1 >= parts.length
               ? "Auswertung ansehen"
               : "Weiter zu Teil " + (partIndex + 2)}
           </button>
@@ -286,7 +302,7 @@ export function SpeakingExam() {
             <p className="mt-1 text-3xl font-bold text-emerald-950">{overall}%</p>
             <p className="mt-1 text-sm text-emerald-800">
               {overall >= 60
-                ? "Das ist ein solides A1-Niveau. Wiederholen Sie die schwächsten Kriterien."
+                ? `Das ist ein solides ${levelLabel}-Niveau. Wiederholen Sie die schwächsten Kriterien.`
                 : "Wiederholen Sie die Prüfung und achten Sie auf die Rückmeldungen pro Teil."}
             </p>
           </div>

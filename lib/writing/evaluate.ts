@@ -2,10 +2,10 @@ import type { WritingExercise } from "@/content/schema";
 import { commonGrammarIssues } from "@/lib/language/grammar";
 
 /**
- * Local writing feedback for the A1 writing tasks. It is a rubric, not an
- * examiner: it checks length, greeting and closing, the content points, and
- * a short list of common A1 grammar traps. The learner still compares with
- * the model answer.
+ * Local writing feedback for the A1 and A2 writing tasks. It is a rubric,
+ * not an examiner: it checks length, greeting and closing, the content
+ * points, and a short list of common grammar traps. The learner still
+ * compares with the model answer.
  */
 
 const STOPWORDS = new Set([
@@ -88,10 +88,10 @@ function clamp(value: number): number {
 }
 
 /**
- * Content-point cues for the ideas A1 prompts usually ask for. The point
- * text is an instruction ("Nennen Sie den Grund"), so the learner often
- * expresses the idea with different words. These cues keep the checklist
- * useful instead of demanding the instruction's exact nouns.
+ * Content-point cues for the ideas A1 and A2 prompts usually ask for. The
+ * point text is an instruction ("Nennen Sie den Grund"), so the learner
+ * often expresses the idea with different words. These cues keep the
+ * checklist useful instead of demanding the instruction's exact nouns.
  */
 function pointMatches(point: string, normalized: string): boolean {
   const text = point.toLowerCase();
@@ -119,6 +119,24 @@ function pointMatches(point: string, normalized: string): boolean {
   }
   if (text.includes("gruß") || text.includes("verabschied")) {
     if (CLOSING_RE.test(normalized)) return true;
+  }
+  if (text.includes("meinung")) {
+    if (/\b(ich finde|meiner meinung|ich denke|ich glaube|finde ich)\b/.test(normalized)) {
+      return true;
+    }
+  }
+  if (text.includes("vorteil") || text.includes("nachteil")) {
+    if (/\b(vorteil|nachteil|positiv|negativ|praktisch|günstig|teuer|zeit)\b/.test(normalized)) {
+      return true;
+    }
+  }
+  if (text.includes("vorschlag") || text.includes("alternativ")) {
+    if (/\b(wie wäre|wir könnten|wollen wir|vorschlag|stattdessen|vielleicht)\b/.test(normalized)) {
+      return true;
+    }
+  }
+  if (text.includes("erfahrung")) {
+    if (/\b(erfahrung|früher|einmal|letztes jahr|schon mal)\b/.test(normalized)) return true;
   }
   return false;
 }
@@ -225,7 +243,7 @@ export function evaluateWriting(
           ? issues[0]
           : usedConnectors.length === 0
             ? "Verbinden Sie Sätze mit und, aber, denn oder weil."
-            : "Keine typischen A1-Fehler erkannt.",
+            : "Keine typischen Fehler erkannt.",
     },
   ];
 
