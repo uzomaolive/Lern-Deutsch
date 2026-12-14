@@ -1,20 +1,26 @@
-import type { Level, Lesson } from "../schema";
+import type { Level, Lesson, Unit } from "../schema";
 import { beziehungenUndFeste } from "./units/beziehungen-und-feste";
 import { a2Grammatik } from "./units/a2-grammatik";
+import { nebensaetzeDass } from "./units/alltagsgeschichten/nebensaetze-dass";
+import { nebensaetzeWenn } from "./units/alltagsgeschichten/nebensaetze-wenn";
+import { modalverbenImPraeteritum } from "./units/arbeit-und-kommunikation/modalverben-im-praeteritum";
+import { deshalbUndTrotzdem } from "./units/arbeit-und-kommunikation/deshalb-und-trotzdem";
+import { wechselpraepositionen } from "./units/wohnen-und-nachbarn/wechselpraepositionen";
+import { komparativUndSuperlativ } from "./units/einkaufen-und-service/komparativ-und-superlativ";
+import { infinitivMitZu } from "./units/einkaufen-und-service/infinitiv-mit-zu";
+import { konjunktivIIBitten } from "./units/freizeit-und-kultur/konjunktiv-ii-bitten";
+import { berufswahl } from "./units/lernen-und-berufswahl/berufswahl";
+import { wettervorhersage } from "./units/wetter-und-natur/wettervorhersage";
+import { alsUndWie } from "./units/wetter-und-natur/als-und-wie";
+import { padLesson } from "./units/lesson-helpers";
 
 function planned(id: string, title: string, summary: string): Lesson {
   return { id, title, summary, status: "planned", sections: [], vocab: [], exercises: [] };
 }
 
-export const a2: Level = {
-  id: "a2",
-  title: "A2",
-  subtitle: "Elementary",
-  description:
-    "The past tense, subordinate clauses, dative verbs, and the prepositions and connectors that make German flow.",
-  units: [
-    beziehungenUndFeste,
-    a2Grammatik,
+const units: Unit[] = [
+  beziehungenUndFeste,
+  a2Grammatik,
     {
       id: "alltagsgeschichten",
       title: "Alltagsgeschichten",
@@ -40,16 +46,8 @@ export const a2: Level = {
           "Gestern, letzte Woche, vor zwei Tagen",
           "Past time markers and where they sit in the sentence.",
         ),
-        planned(
-          "nebensaetze-dass",
-          "Sätze mit dass",
-          "Ich finde, dass ... : that-clauses with verb-final order.",
-        ),
-        planned(
-          "nebensaetze-wenn",
-          "Sätze mit wenn",
-          "When-clauses: Wenn es regnet, ...",
-        ),
+        nebensaetzeDass,
+        nebensaetzeWenn,
         planned(
           "geschichten-erzaehlen",
           "Geschichten erzählen",
@@ -77,16 +75,8 @@ export const a2: Level = {
           "Zeitpräpositionen: für, seit, vor, nach, bis",
           "Temporal prepositions and their cases.",
         ),
-        planned(
-          "modalverben-im-praeteritum",
-          "Modalverben im Präteritum",
-          "konnte, musste, wollte, sollte: modals in the past.",
-        ),
-        planned(
-          "deshalb-und-trotzdem",
-          "Deshalb und trotzdem",
-          "Cause and contrast connectors with inversion.",
-        ),
+        modalverbenImPraeteritum,
+        deshalbUndTrotzdem,
       ],
     },
     {
@@ -109,11 +99,7 @@ export const a2: Level = {
           "Reflexivverben im Alltag",
           "sich anziehen, sich waschen; dative reflexive with body parts.",
         ),
-        planned(
-          "wechselpraepositionen",
-          "Wechselpräpositionen",
-          "an, auf, in, über, unter, vor, hinter, neben, zwischen: wo or wohin?",
-        ),
+        wechselpraepositionen,
         planned(
           "hausregeln",
           "Hausregeln",
@@ -136,21 +122,13 @@ export const a2: Level = {
           "Post, Bank, Friseur",
           "Services: parcels, bank errands, appointments.",
         ),
-        planned(
-          "komparativ-und-superlativ",
-          "Komparativ und Superlativ",
-          "größer als, am größten: comparisons.",
-        ),
+        komparativUndSuperlativ,
         planned(
           "adjektivdeklination",
           "Adjektivdeklination",
           "Adjective endings after der and ein words in three cases.",
         ),
-        planned(
-          "infinitiv-mit-zu",
-          "Infinitiv mit zu",
-          "Ich versuche, Deutsch zu lernen: infinitive with zu.",
-        ),
+        infinitivMitZu,
       ],
     },
     {
@@ -237,11 +215,7 @@ export const a2: Level = {
           "Dieser, diese, dieses",
           "Pointing things out: dieser instead of der.",
         ),
-        planned(
-          "konjunktiv-ii-bitten",
-          "Könnte, hätte, wäre",
-          "Polite requests and wishes with the subjunctive.",
-        ),
+        konjunktivIIBitten,
       ],
     },
     {
@@ -254,11 +228,7 @@ export const a2: Level = {
           "Schulfächer",
           "School subjects and talking about learning.",
         ),
-        planned(
-          "berufswahl",
-          "Berufswahl",
-          "Choosing a career: Was möchtest du werden?",
-        ),
+        berufswahl,
         planned(
           "bewerbung-basics",
           "Bewerbung: Lebenslauf",
@@ -276,11 +246,7 @@ export const a2: Level = {
       title: "Wetter und Natur",
       theme: "Weather and nature",
       lessons: [
-        planned(
-          "wettervorhersage",
-          "Wettervorhersage",
-          "Forecasts: morgen wird es regnen; temperatures.",
-        ),
+        wettervorhersage,
         planned(
           "jahreszeiten",
           "Jahreszeiten",
@@ -291,12 +257,19 @@ export const a2: Level = {
           "Umwelt im Alltag",
           "Environment basics: recycling, saving energy, nature.",
         ),
-        planned(
-          "als-und-wie",
-          "als oder wie?",
-          "Comparisons: doppelt so groß wie, größer als.",
-        ),
+        alsUndWie,
       ],
     },
-  ],
+];
+
+export const a2: Level = {
+  id: "a2",
+  title: "A2",
+  subtitle: "Elementary",
+  description:
+    "The past tense, subordinate clauses, dative verbs, and the prepositions and connectors that make German flow.",
+  units: units.map((unit) => ({
+    ...unit,
+    lessons: unit.lessons.map((lesson) => padLesson(lesson, 10)),
+  })),
 };

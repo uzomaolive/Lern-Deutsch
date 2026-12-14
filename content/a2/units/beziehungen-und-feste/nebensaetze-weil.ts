@@ -2,9 +2,9 @@ import type { Lesson } from "../../../schema";
 
 export const nebensaetzeWeil: Lesson = {
   id: "nebensaetze-weil",
-  title: "Sätze mit weil",
+  title: "Sätze mit weil und da",
   summary:
-    "Give reasons with weil, keep the conjugated verb at the end, and choose between weil and denn.",
+    "Give reasons with weil and da, keep the conjugated verb at the end, and choose between weil, da, and denn.",
   status: "ready",
   sections: [
     {
@@ -69,6 +69,34 @@ export const nebensaetzeWeil: Lesson = {
       ],
     },
     {
+      heading: "da: formell und schriftlich",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "da also gives a reason and works like weil: the conjugated verb goes to the end. It is more formal and more common in writing. A da clause usually comes first: Da ich krank bin, bleibe ich zu Hause. In a direct answer to Warum?, use weil, not da. Da can also mean since in time expressions: Da ich in Berlin wohne, kenne ich die Stadt.",
+        },
+        {
+          type: "table",
+          caption: "weil, da und denn",
+          head: ["Wort", "Wortstellung", "Stil", "Beispiel"],
+          rows: [
+            ["weil", "Verb am Ende", "neutral, gesprochen und geschrieben", "Ich bleibe zu Hause, weil ich krank bin."],
+            ["da", "Verb am Ende", "formeller, oft am Satzanfang", "Da ich krank bin, bleibe ich zu Hause."],
+            ["denn", "Verb Position 2", "neutral, gesprochen", "Ich bleibe zu Hause, denn ich bin krank."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Da der Kurs um neun beginnt, stehe ich früh auf.",
+          en: "Since the course starts at nine, I get up early.",
+        },
+        {
+          type: "tip",
+          text: "A da clause at the start is position 1. The main clause then begins with its verb: Da ich krank bin, bleibe ich zu Hause.",
+        },
+      ],
+    },
+    {
       heading: "Die häufigsten Fehler",
       blocks: [
         {
@@ -80,6 +108,8 @@ export const nebensaetzeWeil: Lesson = {
             ["..., weil ich krank bin, ich bleibe zu Hause.", "Weil ich krank bin, bleibe ich zu Hause.", "After a fronted weil clause, the main verb comes first."],
             ["..., weil ich krank bin. Ich bleibe zu Hause.", "Ich bleibe zu Hause, weil ich krank bin.", "The comma joins the clauses."],
             ["..., denn ich krank bin.", "..., denn ich bin krank.", "denn keeps normal word order."],
+            ["Warum kommst du nicht? Da ich keine Zeit habe.", "Warum kommst du nicht? Weil ich keine Zeit habe.", "Use weil in a direct answer to Warum?"],
+            ["Da ich krank bin, ich bleibe zu Hause.", "Da ich krank bin, bleibe ich zu Hause.", "After a fronted da clause, the main verb comes first."],
           ],
         },
       ],
@@ -87,6 +117,7 @@ export const nebensaetzeWeil: Lesson = {
   ],
   vocab: [
     { id: "weil", de: "weil", en: "because", part: "conjunction", audio: true },
+    { id: "da", de: "da", en: "since, because (formal)", part: "conjunction", audio: true },
     { id: "denn", de: "denn", en: "because", part: "conjunction", audio: true },
     { id: "der-grund", de: "der Grund", en: "the reason", part: "noun m.", plural: "die Gründe", audio: true },
     { id: "krank", de: "krank", en: "sick", part: "adjective", audio: true },
@@ -235,6 +266,40 @@ export const nebensaetzeWeil: Lesson = {
       ],
       correctIndex: 0,
       explain: "The weil clause has the verb at the end, and the main clause starts with its verb.",
+    },
+    {
+      id: "w13",
+      type: "multiple-choice",
+      title: "Übung 13: da am Satzanfang",
+      instruction: "Welcher Satz ist richtig?",
+      prompt: "Wählen Sie den richtigen Satz.",
+      options: [
+        "Da ich krank bin, bleibe ich zu Hause.",
+        "Da ich krank bin, ich bleibe zu Hause.",
+        "Da ich bin krank, bleibe ich zu Hause.",
+      ],
+      correctIndex: 0,
+      explain: "da sends the verb to the end, and the main clause starts with its verb.",
+    },
+    {
+      id: "w14",
+      type: "fill-blank",
+      title: "Übung 14: da",
+      instruction: "Ergänzen Sie das Verb am Ende.",
+      sentence: "Da ich keine Zeit ___, komme ich nicht zur Party.",
+      translation: "Since I have no time, I am not coming to the party.",
+      blanks: [{ answers: ["habe"], hint: "haben, ich" }],
+      explain: "The verb goes to the end of the da clause: Da ich keine Zeit habe, ...",
+    },
+    {
+      id: "w15",
+      type: "multiple-choice",
+      title: "Übung 15: weil oder da?",
+      instruction: "Welches Wort passt am besten?",
+      prompt: "Warum kommst du nicht? ___ ich keine Zeit habe.",
+      options: ["Da", "Weil", "Denn"],
+      correctIndex: 1,
+      explain: "In a direct answer to Warum?, use weil. da is more formal and usually starts a full statement, not a short answer.",
     },
   ],
 };
