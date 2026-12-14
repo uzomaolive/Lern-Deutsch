@@ -111,6 +111,10 @@ interface ExerciseBase {
   explainWrong?: string;
   /** Short note shown after a wrong answer (legacy fallback for both). */
   explain?: string;
+  /** Optional English explanation shown for both answer states. */
+  explainEn?: string;
+  /** Optional German explanation shown for both answer states. */
+  explainDe?: string;
 }
 
 export interface MultipleChoiceExercise extends ExerciseBase {

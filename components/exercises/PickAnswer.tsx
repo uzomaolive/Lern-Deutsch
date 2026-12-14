@@ -18,6 +18,10 @@ interface PickAnswerProps {
   explainCorrect?: string;
   explainWrong?: string;
   explain?: string;
+  explainCorrectEn?: string;
+  explainCorrectDe?: string;
+  explainWrongEn?: string;
+  explainWrongDe?: string;
   /** Saved answer payload: { index } into the current options array. */
   savedAnswer?: unknown;
   onResult: (percent: number, answer?: unknown) => void;
@@ -46,6 +50,10 @@ export function PickAnswer({
   explainCorrect,
   explainWrong,
   explain,
+  explainCorrectEn,
+  explainCorrectDe,
+  explainWrongEn,
+  explainWrongDe,
   savedAnswer,
   onResult,
 }: PickAnswerProps) {
@@ -126,6 +134,8 @@ export function PickAnswer({
           explainCorrect={explainCorrect}
           explainWrong={explainWrong}
           explain={explain}
+          explainEn={feedback === "correct" ? explainCorrectEn : explainWrongEn}
+          explainDe={feedback === "correct" ? explainCorrectDe : explainWrongDe}
         />
       ) : null}
 

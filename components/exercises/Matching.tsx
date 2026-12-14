@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { percentCorrect } from "@/lib/progress/scoring";
 import { FeedbackBanner } from "./feedback";
+import { resolveExerciseExplanation } from "@/lib/content/explanations";
 import type { MatchingExercise } from "@/content/schema";
 
 interface MatchingProps {
@@ -131,14 +132,20 @@ export function Matching({ exercise, savedAnswer, onResult }: MatchingProps) {
         </div>
       </div>
 
-      {done ? (
-        <FeedbackBanner
-          kind={firstTryErrors.size === 0 ? "correct" : "wrong"}
-          explainCorrect={exercise.explainCorrect}
-          explainWrong={exercise.explainWrong}
-          explain={exercise.explain}
-        />
-      ) : null}
+      {done ? (() => {
+        const kind = firstTryErrors.size === 0 ? "correct" : "wrong";
+        const explanation = resolveExerciseExplanation(exercise, kind);
+        return (
+          <FeedbackBanner
+            kind={kind}
+            explainCorrect={exercise.explainCorrect}
+            explainWrong={exercise.explainWrong}
+            explain={exercise.explain}
+            explainEn={explanation.en}
+            explainDe={explanation.de}
+          />
+        );
+      })() : null}
 
       {done ? (
         <button

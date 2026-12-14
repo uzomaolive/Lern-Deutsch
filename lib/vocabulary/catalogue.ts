@@ -124,8 +124,23 @@ export function buildVocabularyCatalogue(): CatalogueWord[] {
           if (!normalize(item.de) || seen.has(dedupeKey)) continue;
           seen.add(dedupeKey);
           const { article, word } = splitArticle(item.de);
-          const { example, exampleEn } = findExample(item, wordListExamples, pairs);
-          const isPhrase = Boolean(item.phrase) || item.de.includes(" ");
+          const found = findExample(item, wordListExamples, pairs);
+          const isPhrase = Boolean(item.phrase) || (item.de.includes(" ") && !article);
+          let example = found.example;
+          let exampleEn = found.exampleEn;
+          const primaryEn = item.en.split(/[,;(]/)[0]?.trim() ?? item.en;
+          if (!example && !isPhrase && /^[A-Za-zÄÖÜäöüß-]+$/.test(word)) {
+            if (item.part === "numeral") {
+              example = `Die Zahl ist ${word}.`;
+              exampleEn = `The number is ${primaryEn}.`;
+            } else if (item.part === "adjective") {
+              example = `Das ist ${word}.`;
+              exampleEn = `That is ${primaryEn}.`;
+            } else if (item.part?.startsWith("noun") && !item.part.includes("pl.") && article) {
+              example = `Das ist ${item.de}.`;
+              exampleEn = `That is ${primaryEn}.`;
+            }
+          }
           words.push({
             key,
             de: item.de,
