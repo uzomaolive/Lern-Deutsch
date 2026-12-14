@@ -25,8 +25,9 @@ User stories:
 - Course map shows per-unit progress bars and a computed "continue here" next step.
 - `/exam` is a Goethe A1 trainer: readiness across all four skills, ten timed reading tests, ten timed listening tests, a writing lab with a local rubric, and a three-part speaking simulation with timer, recording, transcript, and rubric feedback.
 - `/vocabulary` turns the A1 word list into 37 test batches of 30 words, with English to German and German to English multiple choice, example sentences after answering, and keyboard shortcuts.
+- `/vocabulary/a2` turns the A2 course vocabulary into batches of 30 words with the same two directions and keyboard flow.
 - German unit titles, lesson titles, and section headings show an English gloss in brackets, while German grammar terms and example forms stay intact.
-- `/vocabulary` is a batch vocabulary test over the A1 word list: 30 questions per batch, English to German and German to English modes, four options, example sentences, instant feedback, and keyboard 1–4.
+- `/exam/a2` is a Goethe A2 trainer: readiness across all four skills, ten complete mock papers of 40 to 50 exercises each, timed reading and listening tests, a writing lab, and a three-part speaking simulation.
 - `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.
 
 ## 3. Tech Stack
@@ -57,9 +58,9 @@ german-app/
 ├── app/                     → Next.js App Router routes
 │   ├── layout.tsx           → Root layout, header/footer, progress provider
 │   ├── page.tsx             → Course map (syllabus home)
-│   ├── exam/                → Goethe A1 trainer: hub, timed Lesen/Hören,
-│   │                          writing lab, three-part speaking simulation
-│   ├── vocabulary/          → A1 vocabulary test in batches of 30
+│   ├── exam/                → Goethe A1 and A2 trainers: hubs, timed Lesen/Hören,
+│   │                          writing labs, three-part speaking simulations
+│   ├── vocabulary/          → A1 and A2 vocabulary tests in batches of 30
 │   └── l/[level]/[unit]/[lesson]/page.tsx  → Lesson pages; [level] = a1|a2
 ├── components/
 │   ├── ui/                  → Button, Card, ProgressBar, Badge, SpeakButton
@@ -139,9 +140,11 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 
 - `/` home = course map: A1 then A2, unit sections with progress bars, lesson cards (completed / in progress / locked? no locks, everything open), next-up callout.
 - `/l/a1/[unit-slug]/[lesson-slug]` lesson page: header w/ unit trail, sections rendered, vocab table with SpeakButtons, exercises one after another, completion banner on finish, "next lesson" link.
+- `/exam/a2` and its `lesen`, `hoeren`, `schreiben`, `sprechen` subroutes mirror the A1 trainer for the A2 exam.
+- `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
 - Unknown level/lesson slugs → `notFound()`.
 
-Planned shells are not routable (no lesson page exists for them); the map links them to nothing until authored, showing a "Coming soon" state instead.
+Planned shells are not routable (no lesson page exists for them); the map links them to nothing until authored, showing a "Coming soon" state instead. The completed A1 and A2 courses no longer have planned lessons.
 
 ## 11. Code Style
 
@@ -359,6 +362,13 @@ A1 Feinschliff added 2026-12-11:
 - `Schreiben: Großschreibung, Kommas, Briefe`: capitalization, punctuation, formal and informal letters, dates.
 - `Sondern, Gegensätze und Besitz`: aber vs sondern, denn vs weil, and possession with von + dative.
 
+A2 completeness pass added 2026-12-14:
+- All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
+- Three grammar extension lessons: fixed verb-preposition combinations, relative clause recognition, and pronunciation for fluent speaking.
+- A2 exam-prep unit with a strategy guide and ten complete mock papers. Each paper has 42 exercises across Hören, Lesen, Schreiben (SMS and semi-formal letter), Sprechen, and labelled extra practice.
+- `/exam/a2` hub with readiness tracking, timed reading and listening tests, a writing lab, and a three-part speaking simulation.
+- `/vocabulary/a2` vocabulary test in batches of 30 with English to German and German to English questions.
+
 A1 Quiz Arena added 2026-12-06:
 - Seven quiz lessons in one unit: greetings and leave-takings, clock times in formal, informal, and regional forms, sentence structures, and one quiz each for Lesen, Hören, Schreiben, and Sprechen.
 - Short sections keep the rules visible, and every task gives instant feedback.
@@ -380,16 +390,17 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 11 units, 88 lessons)
+  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 12 units, 102 lessons)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
-  - [x] A2 Unit 1 authored: Beziehungen und Feste, six ready lessons covering celebrations, invitations, gifts, reflexive verbs, weil and da clauses, and dative verbs
-  - [x] A2 Grammatik Kurs complete: 38 ready lessons, including the verb werden, covering the full A2 grammar sequence
+  - [x] A2 complete: 12 units, 102 lessons, 1,360 exercises, 1,200 vocabulary items, with no planned lessons left
+  - [x] A2 thematic units complete: 50 ready lessons across 10 thematic units, including Alltagsgeschichten, Arbeit und Kommunikation, Wohnen und Nachbarn, Einkaufen und Service, Gesundheit und Termine, Mobilität und Reisen, Freizeit und Kultur, Lernen und Berufswahl, and Wetter und Natur
+  - [x] A2 Grammatik Kurs complete: 41 ready lessons, including the verb werden, fixed verb-preposition combinations, relative clause recognition, and pronunciation
   - [x] All 50 A2 course concepts map to ready lessons, verified by `content/a2/a2-concepts.test.ts`
-  - [x] A2 thematic units expanded: 11 additional ready lessons in Alltagsgeschichten, Arbeit und Kommunikation, Wohnen und Nachbarn, Einkaufen und Service, Freizeit und Kultur, Lernen und Berufswahl, and Wetter und Natur
-  - [x] A2 inventory: 11 units, 88 lessons, 55 ready, 33 planned, 570 exercises, 636 vocabulary items
+  - [x] A2 exam prep complete: strategy guide, ten complete mock papers of 42 exercises each, and focused Hören, Lesen, Schreiben, and Sprechen trainers at `/exam/a2`
+  - [x] A2 vocabulary test live at `/vocabulary/a2` with 24 batches of 30 words
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
-  - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 245 tests, production build all pass
+  - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
+  - [x] Final gate: lint, typecheck, 258 tests, production build (435 pages), and route crawl (154 routes) pass
