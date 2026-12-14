@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { computeDashboardMetrics, type DashboardLevel } from "./metrics";
 import { emptyState } from "@/lib/progress/store";
 import { recordExercise, scheduleReview, toggleFavorite } from "@/lib/progress/reducer";
+import { todayKey } from "@/lib/progress/streak";
 
 const levels: DashboardLevel[] = [
   {
@@ -35,7 +36,7 @@ const levels: DashboardLevel[] = [
 
 describe("dashboard metrics", () => {
   it("reports empty progress safely", () => {
-    const metrics = computeDashboardMetrics(levels, emptyState(), "2026-12-14");
+    const metrics = computeDashboardMetrics(levels, emptyState(), todayKey());
     expect(metrics.levels.a1).toMatchObject({ total: 2, completed: 0, percent: 0 });
     expect(metrics.levels.a2.total).toBe(1);
     expect(metrics.weakestUnits).toEqual([]);
@@ -43,7 +44,7 @@ describe("dashboard metrics", () => {
   });
 
   it("computes completion, weakest topics, daily activity and reviews", () => {
-    const today = "2026-12-14";
+    const today = todayKey();
     let state = emptyState();
     state = recordExercise(state, "a1/u1/l1:e1", 100);
     state = recordExercise(state, "a1/u1/l2:e1", 40);
