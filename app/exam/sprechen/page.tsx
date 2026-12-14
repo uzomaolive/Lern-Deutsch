@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SpeakingExam } from "@/components/exam/SpeakingExam";
+import { a1SpeakingExam } from "@/content/practice/exam-a1";
 
 export const metadata: Metadata = {
   title: "Goethe A1 Sprechen üben",
@@ -19,7 +20,12 @@ export default function SpeakingExamPage() {
         <span>Sprechen</span>
       </nav>
       <div className="mt-3">
-        <SpeakingExam />
+        <SpeakingExam
+          parts={a1SpeakingExam}
+          level="a1"
+          examLabel="Goethe A1 Sprechen"
+          levelLabel="A1"
+        />
       </div>
       <p className="mt-6 text-sm text-stone-500">
         Für freies Sprechtraining mit wechselnden Themen:{" "}

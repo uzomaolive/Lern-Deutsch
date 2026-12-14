@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import type { ContentSection, Exercise } from "@/content/schema";
+import type { ContentSection, Exercise, LevelId } from "@/content/schema";
 import { repository } from "@/content";
 import { useProgress } from "@/components/progress/ProgressProvider";
 import { useMounted } from "@/hooks/useMounted";
@@ -19,6 +19,8 @@ interface ExamSkillRunnerProps {
   exercises: Exercise[];
   unitId: string;
   lessonId: string;
+  level?: LevelId;
+  backHref?: string;
 }
 
 /**
@@ -34,6 +36,8 @@ export function ExamSkillRunner({
   exercises,
   unitId,
   lessonId,
+  level = "a1",
+  backHref = "/exam",
 }: ExamSkillRunnerProps) {
   const { state, recordExercise } = useProgress();
   const mounted = useMounted();
@@ -49,9 +53,9 @@ export function ExamSkillRunner({
   const keys = useMemo(
     () =>
       exercises.map((exercise) =>
-        repository.exerciseKey("a1", unitId, lessonId, exercise.id),
+        repository.exerciseKey(level, unitId, lessonId, exercise.id),
       ),
-    [exercises, unitId, lessonId],
+    [exercises, level, unitId, lessonId],
   );
 
   const done = mounted
@@ -91,7 +95,7 @@ export function ExamSkillRunner({
           Test starten
         </button>
         <Link
-          href="/exam"
+          href={backHref}
           className="mt-3 block text-center text-sm text-stone-500 hover:text-amber-700"
         >
           Zurück zum Prüfungsportal
@@ -176,7 +180,7 @@ export function ExamSkillRunner({
       </div>
 
       <Link
-        href="/exam"
+        href={backHref}
         className="block rounded-lg border border-stone-300 bg-white px-4 py-3 text-center text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
       >
         Zurück zum Prüfungsportal

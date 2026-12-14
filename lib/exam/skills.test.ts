@@ -36,6 +36,21 @@ describe("skillOfExercise", () => {
       skillOfExercise("goethe-a1-pruefung-01-alltag", exercise({ id: "sp01", title: "Sprechen, Teil 1", type: "word-order" })),
     ).toBe("sprechen");
   });
+
+  it("routes A2 exam paper exercises the same way", () => {
+    expect(
+      skillOfExercise("goethe-a2-pruefung-01-alltag", exercise({ id: "l01", title: "Lesen, Aufgabe 1", type: "multiple-choice" })),
+    ).toBe("lesen");
+    expect(
+      skillOfExercise("goethe-a2-pruefung-01-alltag", exercise({ id: "h01", title: "Hören, Aufgabe 1", type: "listening" })),
+    ).toBe("hoeren");
+    expect(
+      skillOfExercise("goethe-a2-pruefung-01-alltag", exercise({ id: "w02", title: "Schreiben, Teil 2: Halbformeller Brief", type: "writing" })),
+    ).toBe("schreiben");
+    expect(
+      skillOfExercise("goethe-a2-pruefung-01-alltag", exercise({ id: "sp04", title: "Sprechen, Teil 3: Gemeinsam planen", type: "word-order" })),
+    ).toBe("sprechen");
+  });
 });
 
 describe("computeSkillProgress", () => {

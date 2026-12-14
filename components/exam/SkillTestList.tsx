@@ -7,6 +7,8 @@ interface SkillTestListProps {
   durationMinutes: number;
   hrefBase: string;
   tests: { id: string; title: string; summary: string }[];
+  backHref?: string;
+  formatLabel?: string;
 }
 
 export function SkillTestList({
@@ -16,11 +18,13 @@ export function SkillTestList({
   durationMinutes,
   hrefBase,
   tests,
+  backHref = "/exam",
+  formatLabel = "Goethe-A1-Format",
 }: SkillTestListProps) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="text-sm text-stone-500">
-        <Link href="/exam" className="hover:text-amber-700">
+        <Link href={backHref} className="hover:text-amber-700">
           Prüfungstraining
         </Link>
         <span aria-hidden="true"> / </span>
@@ -31,7 +35,7 @@ export function SkillTestList({
       </h1>
       <p className="mt-2 text-stone-600">{blurb}</p>
       <p className="mt-1 text-sm text-stone-500">
-        {durationMinutes} Minuten pro Test, im Goethe-A1-Format.
+        {durationMinutes} Minuten pro Test, im {formatLabel}.
       </p>
 
       <div className="mt-6 space-y-3">

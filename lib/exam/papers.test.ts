@@ -20,8 +20,19 @@ describe("exam paper slices", () => {
     );
   });
 
+  it("finds and slices the ten A2 papers", () => {
+    expect(examPaperSummaries("a2")).toHaveLength(10);
+    expect(examPaperIds("a2")).toContain("goethe-a2-pruefung-01-alltag");
+    const paper = getExamPaper("goethe-a2-pruefung-01-alltag", "a2");
+    expect(paper).not.toBeNull();
+    expect(paper?.readingExercises).toHaveLength(16);
+    expect(paper?.listeningExercises).toHaveLength(16);
+    expect(paper?.readingSections).toHaveLength(3);
+  });
+
   it("rejects non-paper lessons", () => {
     expect(getExamPaper("goethe-a1-pruefung-guide")).toBeNull();
+    expect(getExamPaper("goethe-a2-pruefung-guide", "a2")).toBeNull();
     expect(getExamPaper("missing")).toBeNull();
   });
 });

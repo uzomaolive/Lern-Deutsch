@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { LevelId } from "@/content/schema";
 import { useProgress } from "@/components/progress/ProgressProvider";
 import { useMounted } from "@/hooks/useMounted";
 import { EXERCISE_COMPLETED_THRESHOLD } from "@/lib/progress/scoring";
@@ -21,31 +22,104 @@ export interface ExamPaperSummary {
 interface ExamHubProps {
   skillKeys: Record<ExamSkill, string[]>;
   papers: ExamPaperSummary[];
+  level?: LevelId;
 }
 
-const SKILL_COPY: Record<
-  ExamSkill,
-  { blurb: string; href: string; action: string }
+const LEVEL_COPY: Record<
+  LevelId,
+  {
+    label: string;
+    skills: Record<ExamSkill, { blurb: string; href: string; action: string }>;
+    more: { href: string; label: string }[];
+  }
 > = {
-  lesen: {
-    blurb: "Zwei Texte und fünf Schilder pro Test, im Originalformat.",
-    href: "/exam/lesen",
-    action: "Lesen üben",
+  a1: {
+    label: "Goethe-Zertifikat A1",
+    skills: {
+      lesen: {
+        blurb: "Zwei Texte und fünf Schilder pro Test, im Originalformat.",
+        href: "/exam/lesen",
+        action: "Lesen üben",
+      },
+      hoeren: {
+        blurb: "Fünfzehn Hörtexte pro Test, mit sofortiger Auswertung.",
+        href: "/exam/hoeren",
+        action: "Hören üben",
+      },
+      schreiben: {
+        blurb: "Formular und kurze Mitteilung, mit Musterlösung und Rubrik.",
+        href: "/exam/schreiben",
+        action: "Schreiben üben",
+      },
+      sprechen: {
+        blurb: "Drei Teile, Timer, Aufnahme und Rückmeldung zu vier Kriterien.",
+        href: "/exam/sprechen",
+        action: "Sprechen üben",
+      },
+    },
+    more: [
+      { href: "/practice", label: "Freies Sprechen mit Thema ziehen" },
+      {
+        href: "/l/a1/exam-prep/goethe-a1-schreiben-30-uebungen",
+        label: "Schreibaufgaben mit Musterlösungen",
+      },
+      {
+        href: "/l/a1/exam-prep/goethe-a1-sprechen-30-uebungen",
+        label: "Sprechübungen mit Sätzen",
+      },
+      {
+        href: "/l/a1/exam-prep/goethe-a1-hoeren",
+        label: "Komplette Hörprüfung",
+      },
+      {
+        href: "/l/a1/grammatik-kompakt-3/reflexive-verben-a1",
+        label: "Grammatik: reflexive Verben",
+      },
+    ],
   },
-  hoeren: {
-    blurb: "Fünfzehn Hörtexte pro Test, mit sofortiger Auswertung.",
-    href: "/exam/hoeren",
-    action: "Hören üben",
-  },
-  schreiben: {
-    blurb: "Formular und kurze Mitteilung, mit Musterlösung und Rubrik.",
-    href: "/exam/schreiben",
-    action: "Schreiben üben",
-  },
-  sprechen: {
-    blurb: "Drei Teile, Timer, Aufnahme und Rückmeldung zu vier Kriterien.",
-    href: "/exam/sprechen",
-    action: "Sprechen üben",
+  a2: {
+    label: "Goethe-Zertifikat A2",
+    skills: {
+      lesen: {
+        blurb: "Drei Texte und Anzeigen pro Test, mit sofortiger Auswertung.",
+        href: "/exam/a2/lesen",
+        action: "Lesen üben",
+      },
+      hoeren: {
+        blurb: "Fünfzehn Hörtexte pro Test, mit sofortiger Auswertung.",
+        href: "/exam/a2/hoeren",
+        action: "Hören üben",
+      },
+      schreiben: {
+        blurb: "SMS und halbformeller Brief, mit Musterlösung und Rubrik.",
+        href: "/exam/a2/schreiben",
+        action: "Schreiben üben",
+      },
+      sprechen: {
+        blurb: "Drei Teile, Timer, Aufnahme und Rückmeldung zu vier Kriterien.",
+        href: "/exam/a2/sprechen",
+        action: "Sprechen üben",
+      },
+    },
+    more: [
+      { href: "/practice", label: "Freies Sprechen mit Thema ziehen" },
+      {
+        href: "/l/a2/a2-grammatik/halbformeller-brief",
+        label: "Halbformeller Brief mit Musterlösung",
+      },
+      {
+        href: "/l/a2/a2-grammatik/sms-schreiben",
+        label: "SMS schreiben üben",
+      },
+      {
+        href: "/l/a2/a2-grammatik/gemeinsam-planen",
+        label: "Gemeinsam planen",
+      },
+      {
+        href: "/l/a2/a2-grammatik/dialoge",
+        label: "10 authentische Dialoge",
+      },
+    ],
   },
 };
 
@@ -53,9 +127,10 @@ function percent(done: number, total: number): number {
   return total === 0 ? 0 : Math.round((done / total) * 100);
 }
 
-export function ExamHub({ skillKeys, papers }: ExamHubProps) {
+export function ExamHub({ skillKeys, papers, level = "a1" }: ExamHubProps) {
   const { state } = useProgress();
   const mounted = useMounted();
+  const copy = LEVEL_COPY[level];
 
   const done = (keys: string[]) =>
     mounted
@@ -89,7 +164,7 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
     <div className="space-y-8">
       <section className="rounded-xl border border-amber-200 bg-amber-50 p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-          Goethe-Zertifikat A1
+          {copy.label}
         </p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -135,7 +210,7 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {EXAM_SKILLS.map((skill) => {
-            const copy = SKILL_COPY[skill];
+            const skillCopy = copy.skills[skill];
             const value = progress[skill];
             return (
               <div
@@ -150,7 +225,7 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
                     {mounted ? `${value.done}/${value.total}` : "…"}
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-stone-600">{copy.blurb}</p>
+                <p className="mt-1 text-sm text-stone-600">{skillCopy.blurb}</p>
                 <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-200">
                   <div
                     className="h-full rounded-full bg-amber-500"
@@ -162,10 +237,10 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
                     {mounted ? `${value.percent}% geschafft` : ""}
                   </span>
                   <Link
-                    href={copy.href}
+                    href={skillCopy.href}
                     className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-stone-950 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                   >
-                    {copy.action}
+                    {skillCopy.action}
                   </Link>
                 </div>
               </div>
@@ -190,7 +265,7 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
             return (
               <Link
                 key={paper.id}
-                href={`/l/a1/exam-prep/${paper.id}`}
+                href={`/l/${level}/exam-prep/${paper.id}`}
                 className="rounded-xl border border-stone-200 bg-white p-4 transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
               >
                 <div className="flex items-baseline justify-between gap-3">
@@ -219,36 +294,15 @@ export function ExamHub({ skillKeys, papers }: ExamHubProps) {
           Noch mehr Training
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            href="/practice"
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-          >
-            Freies Sprechen mit Thema ziehen
-          </Link>
-          <Link
-            href="/l/a1/exam-prep/goethe-a1-schreiben-30-uebungen"
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-          >
-            Schreibaufgaben mit Musterlösungen
-          </Link>
-          <Link
-            href="/l/a1/exam-prep/goethe-a1-sprechen-30-uebungen"
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-          >
-            Sprechübungen mit Sätzen
-          </Link>
-          <Link
-            href="/l/a1/exam-prep/goethe-a1-hoeren"
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-          >
-            Komplette Hörprüfung
-          </Link>
-          <Link
-            href="/l/a1/grammatik-kompakt-3/reflexive-verben-a1"
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-          >
-            Grammatik: reflexive Verben
-          </Link>
+          {copy.more.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
       </section>
     </div>

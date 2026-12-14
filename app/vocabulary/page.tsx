@@ -42,6 +42,12 @@ export default function VocabularyPage() {
         <p className="mt-2 text-sm text-stone-500">
           {vocabularyBatches.length} batches · {words} words · keyboard 1–4
         </p>
+        <p className="mt-2 text-sm text-stone-500">
+          Also available:{" "}
+          <Link href="/vocabulary/a2" className="text-amber-700 hover:underline">
+            A2 Vocabulary Test
+          </Link>
+        </p>
       </header>
 
       <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5">
