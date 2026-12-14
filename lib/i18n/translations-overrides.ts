@@ -339,4 +339,53 @@ export const translationOverrides: Record<string, string> = {
   "Umwelt und Alltag": "Environment and everyday life",
   "Müll trennen und Energie sparen": "Separating waste and saving energy",
   "Unterwegs: Bus, Bahn und Fahrrad": "Out and about: bus, train, and bike",
+  "A1 Meisterklasse": "A1 Master Class",
+  "A2 Vertiefung": "A2 Deep Practice",
+  "sein, haben und werden": "sein, haben, and werden",
+  "Possessivartikel: mein, dein, sein, ihr": "Possessive articles: mein, dein, sein, ihr",
+  "Adjektivendungen: strukturiert üben": "Adjective endings: structured practice",
+  "Die Grundidee: Artikel und Adjektiv teilen sich die Arbeit":
+    "The basic idea: article and adjective share the work",
+  "Nach der-, die-, das-Wörtern: meistens -e oder -en":
+    "After der-, die-, das-words: mostly -e or -en",
+  "Genitiv erkennen": "Recognising the genitive",
+  "Wechselpräpositionen: in, an, auf, neben, vor, hinter, über, unter, zwischen":
+    "Two-way prepositions: in, an, auf, neben, vor, hinter, über, unter, zwischen",
+  "Nach ein-, eine-, kein- und Possessivartikeln":
+    "After ein-, eine-, kein-, and possessive articles",
+  "Ohne Artikel: das Adjektiv zeigt den Fall":
+    "Without an article: the adjective shows the case",
+  "Temporale Präpositionen, Genitiv und Verschmelzungen":
+    "Temporal prepositions, genitive, and contractions",
+  "Verneinung mit nicht und kein": "Negation with nicht and kein",
+  "Umlaute, ß und die Laute ch und sch": "Umlauts, ß, and the ch and sch sounds",
+  "ei, ie, eu und weitere wichtige Buchstaben":
+    "ei, ie, eu, and other important letter combinations",
+  "Satzmelodie und Betonung": "Sentence melody and stress",
+  "Aussprache und Datum": "Pronunciation and dates",
+  "Wechselpräpositionen: Vertiefung": "Two-way prepositions: in depth",
+  "Die neun Wechselpräpositionen": "The nine two-way prepositions",
+  "Wo oder wohin? Die Grundregel": "wo or wohin? The basic rule",
+  "Adjektivdeklination: Mischpraxis": "Adjective endings: mixed practice",
+  "Konjunktiv II: Wünsche und Hypothesen": "Konjunktiv II: wishes and hypotheses",
+  "Hypothesen mit wenn": "Hypotheses with wenn",
+  "Formen: hätte, wäre, könnte, müsste": "Forms: hätte, wäre, könnte, müsste",
+  "Vergangene Hypothesen erkennen": "Recognising past hypotheses",
+  "Fragen mit wo(r) + Präposition": "Questions with wo(r) + preposition",
+  "Verb und Präposition als feste Verbindung":
+    "Verb and preposition as a fixed pair",
+  "Kasus erkennen und lernen": "Recognising and learning cases",
+  "Pronomen: darauf, daran, damit": "Pronouns: darauf, daran, damit",
+  "Nebensätze: weil, dass, wenn, obwohl, bevor, nachdem":
+    "Subordinate clauses: weil, dass, wenn, obwohl, bevor, nachdem",
+  "W-Fragen indirekt": "Indirect W-questions",
+  "Nebensätze mit weil und dass": "Subordinate clauses with weil and dass",
+  "bevor und nachdem mit Zeitlogik": "bevor and nachdem with time logic",
+  "Register: formell und informell": "Register: formal and informal",
+  "war und hatte statt Perfekt im Gespräch":
+    "war and hatte instead of Perfekt in conversation",
+  "Höfliche und lockere Gespräche": "Polite and casual conversations",
+  "Natürlich reagieren": "Reacting naturally",
+  "Perfekt in Gesprächen": "Perfekt in conversations",
+  "Einladungen, Zusagen und Absagen": "Invitations, acceptances, and declines",
 };

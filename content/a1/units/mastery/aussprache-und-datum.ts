@@ -1,0 +1,426 @@
+import type { Lesson } from "../../../schema";
+import { cards, fill1, listen, match, mc, wo, write } from "../../../a2/units/lesson-helpers";
+
+export const ausspracheUndDatum: Lesson = {
+  id: "aussprache-und-datum",
+  title: "Aussprache und Datum",
+  summary:
+    "Practise German sounds and spelling patterns, sentence melody, cardinal and ordinal numbers, months, birthdays, calendar dates, and written date formats.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Umlaute, ß und die Laute ch und sch",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "German has three umlauts: ä, ö, and ü. They change the quality of the vowel and sometimes the meaning of a word. ä sounds close to the e in bed or the long vowel in late without the final glide: Mädchen, spät, Bär. ö has no exact English equivalent: round your lips as if saying o, then say e. ü also has no exact English equivalent: round your lips as if saying u, then say i or ee. Listen and imitate the rounded lip position for ö in schön, hören, können and for ü in über, müde, fünf.",
+        },
+        {
+          type: "table",
+          caption: "Umlaute mit Beispielen",
+          head: ["Umlaut", "Hinweis", "Beispiele"],
+          rows: [
+            ["ä", "e-Laut, kurze oder lange Form", "Mädchen, spät, Bär, Käse"],
+            ["ö", "Lippen rund wie bei o, Zunge wie bei e", "schön, hören, können, möchten"],
+            ["ü", "Lippen rund wie bei u, Zunge wie bei i", "über, müde, fünf, Bücher"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The letter ß is called scharfes S or Eszett. It sounds exactly like ss in English kiss, but the spelling follows the vowel before it. After a long vowel or a diphthong, write ß: Straße, groß, heißen, Fuß, süß, dreißig. After a short vowel, write ss: Fluss, muss, Klasse, essen, Tasse. In Switzerland people write ss everywhere, but standard German in Germany and Austria uses ß after long vowels and diphthongs.",
+        },
+        {
+          type: "table",
+          caption: "ß nach langem Vokal gegen ss nach kurzem Vokal",
+          head: ["Schreibung", "Vokal", "Beispiele"],
+          rows: [
+            ["ß", "lang oder Diphthong", "Straße, groß, heißen, Fuß, süß"],
+            ["ss", "kurz", "Fluss, muss, Klasse, essen, Tasse"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The letters ch have two important sounds. After a, o, u, or au, ch is deep and raspy, coming from the throat: der ach-Laut in ach, Buch, Nacht, auch, kochen. After e, i, ä, ö, ü, or consonants, ch is soft and light: der ich-Laut in ich, nicht, Milch, Mädchen, Bücher, möchte. The sequence sch is always pronounced like the English sh: Schule, Tisch, Fisch, schreiben, schlafen.",
+        },
+        {
+          type: "table",
+          caption: "ch und sch",
+          head: ["Schreibung", "Klang", "Beispiele"],
+          rows: [
+            ["ch nach a, o, u, au", "tiefer ach-Laut", "ach, Buch, Nacht, auch"],
+            ["ch nach e, i, ä, ö, ü", "weicher ich-Laut", "ich, nicht, Milch, Bücher"],
+            ["sch", "wie englisch sh", "Schule, Tisch, Fisch, schreiben"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Das Mädchen liest ein Buch über eine große Straße in München.",
+          en: "The girl reads a book about a big street in Munich.",
+        },
+        {
+          type: "tip",
+          text: "Watch your lips for ö and ü and your tongue for ch. Say Buch with a deep sound from the throat and ich with a soft sound near the front of the mouth. Then say Straße with a long vowel and a sharp s.",
+        },
+      ],
+    },
+    {
+      heading: "ei, ie, eu und weitere wichtige Buchstaben",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Three vowel combinations cause many reading mistakes for English speakers. ei sounds like the English word eye: eins, zwei, mein, klein, heißen. ie sounds like a long ee in see: Liebe, Bier, spielen, wie, hier. eu and äu sound like oy in boy: neun, heute, Freund, Häuser, Bäume, läuft. Remember that German ie is never the English sound in pie; it is always a long ee.",
+        },
+        {
+          type: "table",
+          caption: "ei, ie, eu und äu",
+          head: ["Schreibung", "Klang", "Beispiele"],
+          rows: [
+            ["ei", "wie englisch eye", "eins, zwei, mein, klein, heißen"],
+            ["ie", "langes i wie ee in see", "Liebe, Bier, spielen, wie, hier"],
+            ["eu und äu", "wie oy in boy", "neun, heute, Freund, Häuser, Bäume"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "A few consonants also differ from English. w sounds like English v: Wasser, Wein, wohnen. v sounds like English f: Vater, viel, von. z sounds like ts: Zug, Zeit, zwölf, zwei. j sounds like English y: ja, Jahr, Juli. At the start of a word or syllable, sp is pronounced shp and st is pronounced sht: sprechen, spät, Straße, Stadt, Student. In the middle of a word or at the end, sp and st keep the normal s sound: bist, Fenster, Wespe.",
+        },
+        {
+          type: "table",
+          caption: "Wichtige Buchstaben und Laute",
+          head: ["Buchstabe", "Klang", "Beispiele"],
+          rows: [
+            ["w", "wie englisch v", "Wasser, Wein, wohnen"],
+            ["v", "wie englisch f", "Vater, viel, von"],
+            ["z", "wie ts", "Zug, Zeit, zwölf, zwei"],
+            ["j", "wie englisch y", "ja, Jahr, Juli"],
+            ["sp und st am Wortanfang", "shp und sht", "sprechen, spät, Straße, Stadt"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Heute trinken wir Bier und sprechen mit unserem Freund über die Häuser in der Stadt.",
+          en: "Today we drink beer and talk with our friend about the houses in the city.",
+        },
+        {
+          type: "tip",
+          text: "Read new words in small pieces and say the vowel combination first: ei, ie, eu, äu. Then connect it to the consonants. This prevents you from reading ie as eye or ei as ee.",
+        },
+      ],
+    },
+    {
+      heading: "Satzmelodie und Betonung",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The melody of a sentence tells the listener what kind of sentence it is. Statements fall at the end: Ich wohne in Berlin. W-questions also fall at the end: Wo wohnst du? Yes/no questions rise at the end: Wohnst du in Berlin? That final rise is the signal that the answer is ja or nein. Imperatives and polite requests often fall gently or rise slightly depending on friendliness: Kommen Sie bitte herein.",
+        },
+        {
+          type: "table",
+          caption: "Satzmelodie",
+          head: ["Satztyp", "Melodie", "Beispiel"],
+          rows: [
+            ["Aussage", "fallend", "Ich lerne Deutsch."],
+            ["W-Frage", "fallend", "Wo wohnst du?"],
+            ["Ja/Nein-Frage", "steigend", "Lernst du Deutsch?"],
+            ["Höfliche Bitte", "fallend und freundlich", "Sprechen Sie bitte langsamer."],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Word stress usually falls on the first syllable: ÁRbeit, LÉHrer, MÚtter, DÉUTSCH. Separable prefixes are stressed and stand at the front in the infinitive: ÁUFstehen, ÁNRufen, EÍNkaufen. Inseparable prefixes are not stressed: verSTÉHen, beKÓMMen, erZÄHlen. In a sentence, you can also stress one word to change the meaning or correct someone: ICH lerne Deutsch, nicht er. Ich lerne DEUTSCH, nicht Englisch.",
+        },
+        {
+          type: "example",
+          de: "Wo wohnst du? Wohnst du in Berlin? Ja, ich wohne in Berlin.",
+          en: "Where do you live? Do you live in Berlin? Yes, I live in Berlin.",
+        },
+        {
+          type: "tip",
+          text: "Record yourself saying one statement, one W-question, and one yes/no question. Listen for the fall in the statement and W-question and the rise in the yes/no question.",
+        },
+      ],
+    },
+    {
+      heading: "Zahlen, Ordinalzahlen und Datum",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Cardinal numbers count things: eins, zwei, drei. From 13 to 19 add -zehn to the unit, with small spelling changes: dreizehn, sechzehn (drop s), siebzehn (drop en), achtzehn, neunzehn. The tens are zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. From 21 onward, say the unit first, then und, then the ten: einundzwanzig, zweiunddreißig, fünfundvierzig. Write these numbers as one word.",
+        },
+        {
+          type: "table",
+          caption: "Kardinalzahlen",
+          head: ["Zahl", "Deutsch", "Hinweis"],
+          rows: [
+            ["0 bis 10", "null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn", "Grundzahlen"],
+            ["11 und 12", "elf, zwölf", "unregelmäßig"],
+            ["13 bis 19", "dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn", "-zehn, mit sechzehn und siebzehn"],
+            ["20 bis 90", "zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig", "dreißig mit ß"],
+            ["21 bis 29", "einundzwanzig, zweiundzwanzig, dreiundzwanzig", "Einer vor Zehner mit und"],
+            ["100 und 1000", "hundert, tausend", "einhundert, eintausend"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Ordinal numbers order things: first, second, third. From 1 to 19, add -te to the number, with irregular forms erste, dritte, siebte, achte. From 20 onward, add -ste: zwanzigste, einundzwanzigste, dreißigste. Before a noun, ordinal numbers take adjective endings just like adjectives: der erste Mai, am ersten Mai, der dritte Oktober, am dritten Oktober, der vierzehnte Dezember, am vierzehnten Dezember.",
+        },
+        {
+          type: "table",
+          caption: "Ordinalzahlen",
+          head: ["Zahl", "Ordinalzahl", "Regel"],
+          rows: [
+            ["1 bis 19", "erste, zweite, dritte, vierte, fünfte, sechste, siebte, achte, neunte, zehnte", "-te, mit erste, dritte, achte"],
+            ["11 bis 19", "elfte, zwölfte, dreizehnte, vierzehnte, fünfzehnte", "-te"],
+            ["20 und mehr", "zwanzigste, einundzwanzigste, dreißigste", "-ste"],
+            ["am Datum", "am ersten Mai", "Ordinalzahl mit Dativendung -en nach am"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The twelve months are Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember. All months are masculine and take im with the dative when you say in a month: im Januar, im Juli, im Dezember. Days of the week take am with the dative: am Montag, am Freitag, am Sonntag. For a clock time use um: um acht Uhr, um siebzehn Uhr dreißig.",
+        },
+        {
+          type: "table",
+          caption: "Monate und Datumsformen",
+          head: ["Bereich", "Form", "Beispiel"],
+          rows: [
+            ["Monate", "Januar bis Dezember", "im Januar, im Mai, im Dezember"],
+            ["Tage", "Montag bis Sonntag", "am Montag, am Samstag, am Sonntag"],
+            ["Nominativ Datum", "der + Ordinalzahl + Monat", "Heute ist der 14. Dezember 2026."],
+            ["Dativ Datum", "am + Ordinalzahl mit -en", "Am 14. Dezember gehe ich zum Arzt."],
+            ["Briefkopf", "Ort, den + Datum", "Berlin, den 14. Dezember 2026"],
+            ["Numerisch", "Tag.Punkt.Monat.Punkt.Jahr", "14.12.2026"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "German dates are written day first, month second, year last: 14.12.2026 means the fourteenth of December 2026, not December 14 as in American month-first order. The dot after the day number shows that it is an ordinal number: der 14. Dezember. In speech you say der vierzehnte Dezember or am vierzehnten Dezember. A formal letter heading in Germany uses the accusative time expression Ort, den 14. Dezember 2026.",
+        },
+        {
+          type: "example",
+          de: "Heute ist der 3. Oktober. Am 3. Oktober hat meine Mutter Geburtstag.",
+          en: "Today is the 3rd of October. My mother's birthday is on the 3rd of October.",
+        },
+        {
+          type: "example",
+          de: "Wann hast du Geburtstag? Ich habe am 7. März Geburtstag.",
+          en: "When is your birthday? My birthday is on the 7th of March.",
+        },
+        {
+          type: "tip",
+          text: "For birthdays and calendar dates, learn the pattern am + [ordinal with -en] + month: am ersten Mai, am dritten Oktober, am vierzehnten Dezember. For the written date with der, use the -e form: der erste Mai, der dritte Oktober.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Pronunciation and date mistakes are easy to fix once you know the pattern: the ch sound depends on the vowel before it, eu is one diphthong, ordinals after am take -en, and a formal letter date uses den.",
+        },
+        {
+          type: "table",
+          caption: "Typische Fehler und ihre Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Buch mit weichem ich-Laut sprechen", "Buch mit tiefem ach-Laut sprechen", "Nach u spricht man ch tief und raspelnd."],
+            ["neun wie no-in aussprechen", "neun mit einem oy-Laut wie in boy sprechen", "eu ist ein Diphthong und wird als ein Laut gesprochen."],
+            ["Ich habe am erste Mai Geburtstag.", "Ich habe am ersten Mai Geburtstag.", "Nach am steht der Dativ, deshalb bekommt die Ordinalzahl die Endung -en."],
+            ["Berlin, der 14. Dezember 2026", "Berlin, den 14. Dezember 2026", "Im formellen Briefkopf steht das Datum im Akkusativ mit den."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Am ersten Mai ist der Feiertag, und am dritten Oktober feiern wir meinen Geburtstag.",
+          en: "The holiday is on the first of May, and we celebrate my birthday on the third of October.",
+        },
+        {
+          type: "tip",
+          text: "Say the date aloud twice: once as a question Wann? and once as a full sentence with am. The ending -en after am will soon sound natural.",
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "die-aussprache", de: "die Aussprache", en: "the pronunciation", part: "noun f.", plural: "die Aussprachen", audio: true },
+    { id: "der-umlaut", de: "der Umlaut", en: "the umlaut", part: "noun m.", plural: "die Umlaute", audio: true },
+    { id: "die-strasse", de: "die Straße", en: "the street", part: "noun f.", plural: "die Straßen", audio: true },
+    { id: "der-laut", de: "der Laut", en: "the sound", part: "noun m.", plural: "die Laute", audio: true },
+    { id: "die-silbe", de: "die Silbe", en: "the syllable", part: "noun f.", plural: "die Silben", audio: true },
+    { id: "die-betonung", de: "die Betonung", en: "the stress, emphasis", part: "noun f.", plural: "die Betonungen", audio: true },
+    { id: "die-intonation", de: "die Intonation", en: "the intonation", part: "noun f.", plural: "die Intonationen", audio: true },
+    { id: "der-geburtstag", de: "der Geburtstag", en: "the birthday", part: "noun m.", plural: "die Geburtstage", audio: true },
+    { id: "der-monat", de: "der Monat", en: "the month", part: "noun m.", plural: "die Monate", audio: true },
+    { id: "das-datum", de: "das Datum", en: "the date", part: "noun n.", plural: "die Daten", audio: true },
+    { id: "die-ordinalzahl", de: "die Ordinalzahl", en: "the ordinal number", part: "noun f.", plural: "die Ordinalzahlen", audio: true },
+    { id: "der-kalender", de: "der Kalender", en: "the calendar", part: "noun m.", plural: "die Kalender", audio: true },
+  ],
+  exercises: [
+    mc(
+      "ad01",
+      "Übung 1: Der Umlaut ö",
+      "Wählen Sie das Wort mit dem Umlaut ö.",
+      "Welches Wort enthält den Umlaut ö?",
+      ["hören", "Haus", "Schule"],
+      0,
+      "EN: Correct: hören is written with ö, the rounded front vowel as in schön and können. 'Haus' has the diphthong au and no umlaut, and 'Schule' has a plain u. DE: Richtig: hören schreibt man mit ö, dem gerundeten vorderen Vokal wie in schön und können. 'Haus' hat den Diphthong au und keinen Umlaut, und 'Schule' hat ein einfaches u.",
+    ),
+    mc(
+      "ad02",
+      "Übung 2: ß oder ss",
+      "Wählen Sie das Wort mit ß.",
+      "Welches Wort schreibt man mit ß?",
+      ["der Fuß", "der Fluss", "das Haus"],
+      0,
+      "EN: Correct: Fuß has a long u, so it is written with ß: der Fuß. 'Fluss' has a short u, so it takes ss, and 'Haus' has no s or ß at all. DE: Richtig: Fuß hat ein langes u, deshalb schreibt man es mit ß: der Fuß. 'Fluss' hat ein kurzes u, deshalb schreibt man ss, und 'Haus' hat gar kein s oder ß.",
+    ),
+    mc(
+      "ad03",
+      "Übung 3: Der weiche ich-Laut",
+      "Wählen Sie das Wort mit dem weichen ch.",
+      "In welchem Wort ist ch weich (ich-Laut)?",
+      ["ich", "Buch", "Nacht"],
+      0,
+      "EN: Correct: in ich, ch follows i, so it is the soft ich-Laut. In 'Buch' ch follows u and in 'Nacht' ch follows a, so both have the deep ach-Laut. DE: Richtig: In ich folgt ch auf i, deshalb ist es der weiche ich-Laut. In 'Buch' folgt ch auf u und in 'Nacht' auf a, deshalb haben beide den tiefen ach-Laut.",
+    ),
+    mc(
+      "ad04",
+      "Übung 4: Lang gesprochenes ie",
+      "Wählen Sie das Wort mit langem ie.",
+      "Welches Wort spricht man mit langem ie wie in see?",
+      ["Liebe", "mein", "neun"],
+      0,
+      "EN: Correct: Liebe is written with ie, which sounds like a long ee in see. 'mein' has ei, which sounds like eye, and 'neun' has eu, which sounds like oy. DE: Richtig: Liebe schreibt man mit ie, das wie ein langes ee in see klingt. 'mein' hat ei, das wie eye klingt, und 'neun' hat eu, das wie oy klingt.",
+    ),
+    mc(
+      "ad05",
+      "Übung 5: Der eu-Laut",
+      "Wählen Sie die Wörter mit dem eu-Laut.",
+      "Welche Wörter haben den Laut wie eu in neu?",
+      ["heute und Freund", "Bier und Liebe", "heißen und klein"],
+      0,
+      "EN: Correct: heute and Freund both contain eu, pronounced like oy in boy. 'Bier und Liebe' contain ie, the long ee sound, and 'heißen und klein' contain ei, the eye sound. DE: Richtig: heute und Freund enthalten beide eu, ausgesprochen wie oy in boy. 'Bier und Liebe' enthalten ie, den langen ee-Laut, und 'heißen und klein' enthalten ei, den eye-Laut.",
+    ),
+    mc(
+      "ad06",
+      "Übung 6: Satzmelodie der Ja/Nein-Frage",
+      "Wählen Sie die richtige Melodie.",
+      "Wie klingt eine Ja/Nein-Frage wie Kommst du heute?",
+      ["steigend am Ende", "fallend am Ende", "immer gleich"],
+      0,
+      "EN: Correct: a yes/no question rises at the end, and that rise signals that the listener should answer yes or no. Statements and W-questions fall at the end, so 'fallend' is wrong for a yes/no question. DE: Richtig: Eine Ja/Nein-Frage steigt am Ende an, und dieser Anstieg zeigt, dass der Hörer ja oder nein antworten soll. Aussagen und W-Fragen fallen am Ende ab, deshalb ist 'fallend' bei einer Ja/Nein-Frage falsch.",
+    ),
+    fill1(
+      "ad07",
+      "Übung 7: Die Zahl 21",
+      "Schreiben Sie die Zahl als deutsches Wort.",
+      "Die Zahl 21 heißt ___.",
+      "einundzwanzig",
+      "EN: Correct: from 21 onward German says the unit first, then und, then the ten: ein und zwanzig, written as one word einundzwanzig. 'zwanzigeins' follows English order and is wrong, and 'zwanzigundeins' also puts the ten first. DE: Richtig: Ab 21 nennt man zuerst die Einerstelle, dann und, dann die Zehnerstelle: ein und zwanzig, zusammengeschrieben einundzwanzig. 'zwanzigeins' folgt der englischen Reihenfolge und ist falsch, und 'zwanzigundeins' stellt die Zehnerstelle auch vorne.",
+      "21 = Einer + und + Zehner",
+      "The number 21 is called einundzwanzig.",
+    ),
+    fill1(
+      "ad08",
+      "Übung 8: Ordinalzahl nach am",
+      "Ergänzen Sie die Ordinalzahl für den 1. Mai.",
+      "Ich habe am ___ Mai Geburtstag.",
+      "ersten",
+      "EN: Correct: after am the date stands in the dative, so the ordinal erste takes the ending -en: am ersten Mai. 'erste' is the nominative form, as in der erste Mai, and 'erst' is not an ordinal date form. DE: Richtig: Nach am steht das Datum im Dativ, deshalb bekommt die Ordinalzahl erste die Endung -en: am ersten Mai. 'erste' ist die Nominativform wie in der erste Mai, und 'erst' ist keine Ordinalzahlform für das Datum.",
+      "1. Mai mit am",
+      "My birthday is on the first of May.",
+    ),
+    fill1(
+      "ad09",
+      "Übung 9: Der formelle Briefkopf",
+      "Ergänzen Sie den Artikel im Briefkopf.",
+      "Berlin, ___ 14. Dezember 2026.",
+      "den",
+      "EN: Correct: a formal German letter heading writes the city, then den and the date: Berlin, den 14. Dezember 2026. The date is an accusative time expression, so the masculine article is den. 'der' would be nominative and does not fit the fixed heading pattern. DE: Richtig: Ein formeller deutscher Briefkopf schreibt die Stadt, dann den und das Datum: Berlin, den 14. Dezember 2026. Das Datum ist eine Akkusativ-Zeitangabe, deshalb steht der maskuline Artikel den. 'der' wäre Nominativ und passt nicht zum festen Briefkopf.",
+      "Briefkopf: Ort, den ...",
+      "Berlin, 14 December 2026.",
+    ),
+    fill1(
+      "ad10",
+      "Übung 10: Rechtschreibung mit ß",
+      "Ergänzen Sie das Wort mit der richtigen Schreibung.",
+      "Die ___ ist lang und ruhig. (Straße)",
+      "Straße",
+      "EN: Correct: Straße has a long a, so standard German writes ß after the long vowel: die Straße. 'Strasse' uses ss after a long vowel and is not standard German spelling in Germany and Austria, and 'Schtraße' falsely adds an English sh sound to the consonant cluster. DE: Richtig: Straße hat ein langes a, deshalb schreibt man im Standarddeutschen ß nach dem langen Vokal: die Straße. 'Strasse' benutzt ss nach langem Vokal und ist in Deutschland und Österreich keine standarddeutsche Rechtschreibung, und 'Schtraße' fügt dem Konsonantencluster fälschlich einen englischen sh-Laut hinzu.",
+      "langer Vokal + scharfes s",
+      "The street is long and quiet.",
+    ),
+    wo(
+      "ad11",
+      "Übung 11: Geburtstag am Datum",
+      "Bauen Sie den Satz richtig.",
+      ["Am", "dritten", "Oktober", "hat", "meine", "Schwester", "Geburtstag."],
+      "EN: Correct: Am dritten Oktober is the date in position 1, with the ordinal taking -en after am. The verb hat stays in position 2, and the subject meine Schwester follows after the verb. Putting meine Schwester before hat would break the verb-second rule. DE: Richtig: Am dritten Oktober ist das Datum in Position 1, wobei die Ordinalzahl nach am die Endung -en bekommt. Das Verb hat bleibt in Position 2, und das Subjekt meine Schwester folgt nach dem Verb. Würde meine Schwester vor hat stehen, wäre die Zweitstellung des Verbs gebrochen.",
+      "On the third of October my sister has her birthday.",
+    ),
+    wo(
+      "ad12",
+      "Übung 12: Kursbeginn am Datum",
+      "Bauen Sie den Satz richtig.",
+      ["Der", "Deutschkurs", "beginnt", "am", "ersten", "September."],
+      "EN: Correct: Der Deutschkurs is the subject in position 1, beginnt is the verb in position 2, and am ersten September is the date with the dative ordinal form ersten. 'am erste' would miss the -en ending required after am. DE: Richtig: Der Deutschkurs ist das Subjekt in Position 1, beginnt ist das Verb in Position 2, und am ersten September ist das Datum mit der Dativform ersten. 'am erste' würde die Endung -en vermissen, die nach am nötig ist.",
+      "The German course starts on the first of September.",
+    ),
+    match(
+      "ad13",
+      "Übung 13: Laute und Datumsformen verbinden",
+      "Verbinden Sie die Schreibung mit dem passenden Klang oder Hinweis.",
+      [
+        ["ei", "wie eye in my"],
+        ["ie", "wie ee in see"],
+        ["eu", "wie oy in boy"],
+        ["ch nach a, o, u", "tiefer ach-Laut"],
+        ["ch nach e, i", "weicher ich-Laut"],
+        ["ß", "scharfes s nach langem Vokal"],
+      ],
+    ),
+    listen(
+      "ad14",
+      "Übung 14: Hören: Datum",
+      "Hören Sie den Satz und wählen Sie das Datum.",
+      "Am vierzehnten Dezember ist mein Geburtstag.",
+      ["14. Dezember", "40. Dezember", "4. Dezember"],
+      0,
+      "EN: Correct: the audio says vierzehnten, which is the ordinal for 14: am vierzehnten Dezember. '40.' would be vierzigsten and '4.' would be vierten, so neither matches the sound. DE: Richtig: Man hört vierzehnten, das ist die Ordinalzahl für 14: am vierzehnten Dezember. '40.' wäre vierzigsten und '4.' wäre vierten, deshalb passt keins zum gehörten Laut.",
+    ),
+    cards(
+      "ad15",
+      "Übung 15: Aussprachekarten",
+      "Sagen Sie das Wort laut, bevor Sie die Karte umdrehen.",
+      [
+        { front: "die Straße", back: "the street: ß after a long vowel" },
+        { front: "das Mädchen", back: "the girl: ä and soft ch" },
+        { front: "Liebe", back: "love: ie sounds like long ee" },
+        { front: "heute", back: "today: eu sounds like oy" },
+        { front: "der Geburtstag", back: "the birthday" },
+        { front: "am ersten Mai", back: "on the first of May" },
+      ],
+    ),
+    Object.assign(
+      write(
+        "ad16",
+        "Übung 16: Einladung zum Geburtstag",
+        "Schreiben Sie eine kurze Einladung an Ihre Freundin Nina.",
+        "Laden Sie Nina zu Ihrer Geburtstagsfeier ein. Nennen Sie das Datum, die Uhrzeit und den Ort und bitten Sie um Antwort. Schreiben Sie in der du-Form an Nina.",
+        [
+          "Datum mit Tag und Monat auf Deutsch",
+          "Uhrzeit auf Deutsch",
+          "Ort oder Adresse",
+          "Eine Frage an Nina und ein formelhafter Schluss",
+        ],
+        "Hallo Nina, am Samstag, dem zwölften September, feiere ich meinen Geburtstag. Die Party beginnt um neunzehn Uhr bei mir zu Hause. Ich wohne in der Gartenstraße 5. Kommst du auch? Bitte antworte mir bis zum fünften September. Viele Grüße, Lara",
+        "circa 50 Wörter",
+      ),
+      {
+        explain:
+          "EN: Model check: the date uses the German weekday and the ordinal zwölften September, the time uses neunzehn Uhr, the address spells Straße with ß after the long vowel, and the question Kommst du auch? uses the verb-first pattern for a yes/no question in the informal du-form. The closing and the request to reply match the informal tone. DE: Musterlösung: Das Datum nennt den Wochentag und die Ordinalzahl zwölften September, die Uhrzeit benutzt neunzehn Uhr, die Adresse schreibt Straße mit ß nach dem langen Vokal, und die Frage Kommst du auch? nutzt die Verb-Erst-Stellung für eine Ja/Nein-Frage in der informellen du-Form. Der Schluss und die Bitte um Antwort passen zum informellen Ton.",
+      },
+    ),
+  ],
+};

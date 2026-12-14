@@ -1,0 +1,385 @@
+import type { Lesson } from "../../../schema";
+import { cards, fill1, listen, match, mc, wo, write } from "../../../a2/units/lesson-helpers";
+
+export const adjektivendungenMeister: Lesson = {
+  id: "adjektivendungen-meister",
+  title: "Adjektivendungen: strukturiert üben",
+  summary:
+    "A clear, beginner-friendly system for adjective endings after der-words, ein-words, and with no article in the nominative, accusative, and dative, with mixed practice.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Die Grundidee: Artikel und Adjektiv teilen sich die Arbeit",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "When an adjective stands before a noun, it takes an ending: der gute Mann, ein gutes Buch, mit kaltem Wasser. The ending tells the listener the gender and case of the noun. Sometimes the article already shows that information clearly, so the adjective needs only a small ending. Sometimes the article gives no clue, so the adjective must show the full signal itself.",
+        },
+        {
+          type: "paragraph",
+          text: "Think of three groups. Group 1 has der-words: der, die, das, den, dem, dieser, diese, dieses. Group 2 has ein-words: ein, eine, einen, einem, einer, kein, mein, dein, sein, ihr, unser, euer. Group 3 has no article at all: Ich trinke guten Wein. Gutes Brot ist lecker. The adjective endings are always chosen from five endings: -e, -en, -er, -es, -em.",
+        },
+        {
+          type: "table",
+          caption: "Die drei Gruppen auf einen Blick",
+          head: ["Gruppe", "Beispiele vor dem Nomen", "Was macht das Adjektiv?"],
+          rows: [
+            ["der-Wörter", "der, die, das, dieser", "es nimmt meistens -e oder -en"],
+            ["ein-Wörter", "ein, eine, kein, mein, dein", "es zeigt die fehlende Endung: -er, -es oder -e"],
+            ["ohne Artikel", "kein Artikel vor dem Nomen", "es übernimmt die Endung des Artikels"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Der kleine Junge spielt mit einem roten Ball.",
+          en: "The little boy is playing with a red ball.",
+        },
+        {
+          type: "tip",
+          text: "Ask two questions before you choose an ending: Which group is in front of the adjective (der-word, ein-word, or no article)? What is the gender and case of the noun? Answer those two questions and the ending follows from a small table.",
+        },
+      ],
+    },
+    {
+      heading: "Nach der-, die-, das-Wörtern: meistens -e oder -en",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "After a der-word, the article already carries a strong ending. In the nominative singular and in the accusative feminine and neuter, the adjective takes the simple ending -e. In every other form, the adjective takes -en. That means you only need to remember five -e forms; everything else is -en.",
+        },
+        {
+          type: "table",
+          caption: "Adjektivendungen nach der-Wörtern",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "der gute Mann", "die gute Frau", "das gute Kind", "die guten Kinder"],
+            ["Akkusativ", "den guten Mann", "die gute Frau", "das gute Kind", "die guten Kinder"],
+            ["Dativ", "dem guten Mann", "der guten Frau", "dem guten Kind", "den guten Kindern"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Look at the pattern: der gute, die gute, das gute, den guten, dem guten, der guten, den guten. The ending -e appears after der, die, das, and after die and das in the accusative. Everything with den, dem, or der in the dative takes -en. The plural is always -en: die guten Kinder, den guten Kindern.",
+        },
+        {
+          type: "table",
+          caption: "Nur -e oder -en nach der-Wörtern",
+          head: ["Form", "Beispiel", "Endung"],
+          rows: [
+            ["Nominativ maskulin", "der gute Mann", "-e"],
+            ["Nominativ feminin", "die gute Frau", "-e"],
+            ["Nominativ neutrum", "das gute Kind", "-e"],
+            ["Akkusativ maskulin", "den guten Mann", "-en"],
+            ["Akkusativ feminin und neutrum", "die gute Frau, das gute Kind", "-e"],
+            ["Dativ alle Formen", "dem guten Mann, der guten Frau, dem guten Kind, den guten Kindern", "-en"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Der neue Lehrer erklärt die schwierige Grammatik.",
+          en: "The new teacher explains the difficult grammar.",
+        },
+        {
+          type: "tip",
+          text: "When you see der, die, das, den, dem, or dieser before a noun, the adjective is easy: -e in the nominative and in the accusative feminine and neuter, otherwise -en.",
+        },
+      ],
+    },
+    {
+      heading: "Nach ein-, eine-, kein- und Possessivartikeln",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "After an ein-word, the adjective sometimes has to do the article's job. The masculine nominative is the clearest example: ein guter Mann. The article ein has no ending, so the adjective shows -er. The neuter nominative and accusative work the same way: ein gutes Kind, ein gutes Buch. The feminine nominative and accusative are regular: eine gute Frau, eine gute Frau. Everything in the dative and everything in the plural takes -en.",
+        },
+        {
+          type: "table",
+          caption: "Adjektivendungen nach ein-Wörtern",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "ein guter Mann", "eine gute Frau", "ein gutes Kind", "keine guten Kinder"],
+            ["Akkusativ", "einen guten Mann", "eine gute Frau", "ein gutes Kind", "keine guten Kinder"],
+            ["Dativ", "einem guten Mann", "einer guten Frau", "einem guten Kind", "keinen guten Kindern"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The same endings apply after kein and after possessive articles: keine gute Idee, mein neuer Satz, deine alte Tasche, meinem kleinen Bruder. The possessive article behaves exactly like ein, because it has the same endings: mein has no ending in the masculine nominative, so the adjective must show -er: mein guter Freund.",
+        },
+        {
+          type: "table",
+          caption: "Typische Formen nach ein-Wörtern",
+          head: ["Ausdruck", "Endung", "Warum"],
+          rows: [
+            ["ein guter Freund", "-er", "maskulin Nominativ, ein hat keine Endung"],
+            ["einen guten Freund", "-en", "maskulin Akkusativ, einen endet auf -en"],
+            ["ein gutes Buch", "-es", "neutrum Nominativ oder Akkusativ"],
+            ["eine gute Idee", "-e", "feminin Nominativ oder Akkusativ"],
+            ["meinem kleinen Bruder", "-en", "maskulin Dativ nach meinem"],
+            ["keine guten Kinder", "-en", "Plural nach keine"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Ich trinke morgens einen heißen Kaffee und esse ein frisches Brötchen.",
+          en: "In the morning I drink a hot coffee and eat a fresh roll.",
+        },
+        {
+          type: "tip",
+          text: "The mixed pattern after ein-words: the adjective shows -er for masculine nominative, -es for neuter nominative and accusative, and -e for feminine nominative and accusative. All dative and plural forms are -en.",
+        },
+      ],
+    },
+    {
+      heading: "Ohne Artikel: das Adjektiv zeigt den Fall",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "When there is no article, the adjective takes over the full signal of the article. This happens with plural nouns, uncountable things, and after quantity words: Ich trinke guten Wein. Gutes Brot ist lecker. Frische Äpfel sind süß. The endings are strong because nothing else marks the noun.",
+        },
+        {
+          type: "table",
+          caption: "Adjektivendungen ohne Artikel",
+          head: ["Fall", "maskulin", "feminin", "neutrum", "Plural"],
+          rows: [
+            ["Nominativ", "guter Wein", "gute Milch", "gutes Brot", "gute Äpfel"],
+            ["Akkusativ", "guten Wein", "gute Milch", "gutes Brot", "gute Äpfel"],
+            ["Dativ", "gutem Wein", "guter Milch", "gutem Brot", "guten Äpfeln"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Read the table like the definite article without its first letters: nominative -er, -e, -es, -e match der, die, das, die; accusative -en, -e, -es, -e match den, die, das, die; dative -em, -er, -em, -en match dem, der, dem, den. In the dative plural, the noun also gets -n: mit guten Freunden, aus alten Häusern.",
+        },
+        {
+          type: "example",
+          de: "Frische Äpfel und gutes Brot kaufe ich auf dem Markt.",
+          en: "I buy fresh apples and good bread at the market.",
+        },
+        {
+          type: "example",
+          de: "Mit heißem Wasser und guter Seife wasche ich mir die Hände.",
+          en: "I wash my hands with hot water and good soap.",
+        },
+        {
+          type: "tip",
+          text: "If you are unsure about the adjective ending with no article, imagine the definite article in front of the noun. Use the last letter of that article as the adjective ending: der -> -er, die -> -e, das -> -es, den -> -en, dem -> -em.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Most mistakes happen when the article already gives a clue and the adjective is forgotten, or when the article has no ending and the adjective still stays bare. Check the group and the case every time.",
+        },
+        {
+          type: "table",
+          caption: "Typische Fehler und ihre Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            ["Das ist ein gute Mann.", "Das ist ein guter Mann.", "ein hat im maskulinen Nominativ keine Endung, deshalb zeigt das Adjektiv -er."],
+            ["Ich sehe den kleine Mann.", "Ich sehe den kleinen Mann.", "Nach den im Akkusativ maskulin bekommt das Adjektiv -en."],
+            ["Ich helfe meinem kleine Bruder.", "Ich helfe meinem kleinen Bruder.", "Im Dativ nach einem ein-Wort steht immer -en."],
+            ["Ich trinke kalt Wasser.", "Ich trinke kaltes Wasser.", "Ohne Artikel übernimmt das Adjektiv die Endung -es für neutrum Akkusativ."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Die alte Frau kauft einen frischen Fisch und trinkt kaltes Wasser.",
+          en: "The old woman buys a fresh fish and drinks cold water.",
+        },
+        {
+          type: "tip",
+          text: "Read each adjective phrase aloud as one unit: der gute Mann, ein guter Mann, guter Wein, mit gutem Wein. Your ear will start to hear which ending is missing.",
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "das-adjektiv", de: "das Adjektiv", en: "the adjective", part: "noun n.", plural: "die Adjektive", audio: true },
+    { id: "die-endung", de: "die Endung", en: "the ending", part: "noun f.", plural: "die Endungen", audio: true },
+    { id: "die-deklination", de: "die Deklination", en: "the declension", part: "noun f.", plural: "die Deklinationen", audio: true },
+    { id: "der-artikel", de: "der Artikel", en: "the article", part: "noun m.", plural: "die Artikel", audio: true },
+    { id: "schwach", de: "schwach", en: "weak (endings)", part: "adjective", audio: true },
+    { id: "stark", de: "stark", en: "strong (endings)", part: "adjective", audio: true },
+    { id: "gemischt", de: "gemischt", en: "mixed", part: "adjective", audio: true },
+    { id: "neu", de: "neu", en: "new", part: "adjective", audio: true },
+    { id: "alt", de: "alt", en: "old", part: "adjective", audio: true },
+    { id: "die-tasche", de: "die Tasche", en: "the bag", part: "noun f.", plural: "die Taschen", audio: true },
+    { id: "das-buch", de: "das Buch", en: "the book", part: "noun n.", plural: "die Bücher", audio: true },
+    { id: "die-schuhe", de: "die Schuhe", en: "the shoes", part: "noun pl.", plural: "die Schuhe", audio: true },
+  ],
+  exercises: [
+    mc(
+      "ae01",
+      "Übung 1: Nach der im Nominativ",
+      "Wählen Sie die richtige Adjektivendung.",
+      "Der ___ Mann wohnt hier. (neu)",
+      ["neue", "neuen", "neuer"],
+      0,
+      "EN: Correct: after the der-word der in the masculine nominative, the adjective takes -e: der neue Mann. 'neuen' belongs to den, dem, or plural forms, and 'neuer' would be used without an article or after ein. DE: Richtig: Nach dem der-Wort der im maskulinen Nominativ bekommt das Adjektiv -e: der neue Mann. 'neuen' gehört zu den, dem oder Pluralformen, und 'neuer' würde ohne Artikel oder nach ein stehen.",
+    ),
+    mc(
+      "ae02",
+      "Übung 2: Nach ein im Nominativ",
+      "Wählen Sie die richtige Adjektivendung.",
+      "Das ist ein ___ Freund. (gut)",
+      ["guter", "gute", "guten"],
+      0,
+      "EN: Correct: der Freund is masculine nominative, and the ein-word ein has no ending there. The adjective must show the gender signal -er: ein guter Freund. 'gute' is feminine or plural, and 'guten' is masculine accusative or dative, so neither fits the nominative here. DE: Richtig: der Freund ist maskulin im Nominativ, und das ein-Wort ein hat dort keine Endung. Das Adjektiv muss das Signal -er zeigen: ein guter Freund. 'gute' ist feminin oder Plural, und 'guten' ist maskulin Akkusativ oder Dativ, deshalb passt keins zum Nominativ.",
+    ),
+    mc(
+      "ae03",
+      "Übung 3: Ohne Artikel im Akkusativ",
+      "Wählen Sie die richtige Adjektivendung.",
+      "Ich trinke gern ___ Wein. (rot)",
+      ["roten", "roter", "rote"],
+      0,
+      "EN: Correct: there is no article before Wein, and der Wein is masculine. In the accusative masculine with no article, the adjective takes -en: roten Wein. 'roter' is nominative and 'rote' is feminine or plural, so both are wrong in this accusative phrase. DE: Richtig: Vor Wein steht kein Artikel, und der Wein ist maskulin. Im maskulinen Akkusativ ohne Artikel bekommt das Adjektiv -en: roten Wein. 'roter' ist Nominativ und 'rote' ist feminin oder Plural, deshalb sind beide in dieser Akkusativgruppe falsch.",
+    ),
+    mc(
+      "ae04",
+      "Übung 4: Nach einem ein-Wort im Dativ",
+      "Wählen Sie die richtige Adjektivendung.",
+      "Ich wohne in einem ___ Haus. (alt)",
+      ["alten", "alter", "altes"],
+      0,
+      "EN: Correct: einem is a dative ein-word, and in the dative every adjective takes -en: in einem alten Haus. 'alter' and 'altes' are strong nominative endings, so they cannot follow einem. DE: Richtig: einem ist ein ein-Wort im Dativ, und im Dativ bekommt jedes Adjektiv -en: in einem alten Haus. 'alter' und 'altes' sind starke Nominativendungen, deshalb können sie nicht nach einem stehen.",
+    ),
+    mc(
+      "ae05",
+      "Übung 5: Ohne Artikel im Dativ",
+      "Wählen Sie die richtige Adjektivendung.",
+      "Ich wasche mich mit ___ Wasser. (kalt)",
+      ["kaltem", "kalter", "kaltes"],
+      0,
+      "EN: Correct: mit takes the dative, Wasser is neuter, and there is no article. The zero-article dative neuter ending is -em: mit kaltem Wasser. 'kalter' is feminine dative or masculine nominative, and 'kaltes' is nominative or accusative neuter, so neither fits the dative neuter. DE: Richtig: mit verlangt den Dativ, Wasser ist neutrum, und es steht kein Artikel davor. Die Endung ohne Artikel im Dativ neutrum ist -em: mit kaltem Wasser. 'kalter' ist femininer Dativ oder maskuliner Nominativ, und 'kaltes' ist Nominativ oder Akkusativ neutrum, deshalb passt keins zum Dativ neutrum.",
+    ),
+    fill1(
+      "ae06",
+      "Übung 6: Nach der im Dativ",
+      "Ergänzen Sie die Adjektivendung.",
+      "Sie spricht mit der ___ Lehrerin. (freundlich)",
+      "freundlichen",
+      "EN: Correct: mit takes the dative, and der here is the feminine dative of die. After a der-word in the dative, every adjective takes -en: mit der freundlichen Lehrerin. 'freundliche' would be nominative or accusative feminine, and 'freundlicher' does not fit after der in the dative. DE: Richtig: mit verlangt den Dativ, und der ist hier der feminine Dativ von die. Nach einem der-Wort im Dativ bekommt jedes Adjektiv -en: mit der freundlichen Lehrerin. 'freundliche' wäre Nominativ oder Akkusativ feminin, und 'freundlicher' passt nicht nach der im Dativ.",
+      "freundlich + der-Wort im Dativ",
+      "She speaks with the friendly teacher.",
+    ),
+    fill1(
+      "ae07",
+      "Übung 7: Nach einen im Akkusativ",
+      "Ergänzen Sie die Adjektivendung.",
+      "Sie kauft einen ___ Rock. (schön)",
+      "schönen",
+      "EN: Correct: einen marks masculine accusative, and after an ein-word in the accusative masculine the adjective takes -en: einen schönen Rock. 'schöner' belongs to the nominative after ein, and 'schöne' is feminine or plural, so neither fits einen Rock. DE: Richtig: einen markiert maskulinen Akkusativ, und nach einem ein-Wort im maskulinen Akkusativ bekommt das Adjektiv -en: einen schönen Rock. 'schöner' gehört zum Nominativ nach ein, und 'schöne' ist feminin oder Plural, deshalb passt keins zu einen Rock.",
+      "der Rock, Akkusativ maskulin",
+      "She is buying a beautiful skirt.",
+    ),
+    fill1(
+      "ae08",
+      "Übung 8: Ohne Artikel im Plural",
+      "Ergänzen Sie die Adjektivendung.",
+      "___ Äpfel sind lecker. (frisch)",
+      "Frische",
+      "EN: Correct: there is no article before Äpfel, and the noun is plural nominative. Without an article, the plural nominative adjective takes -e: Frische Äpfel sind lecker. 'Frischer' would be masculine nominative singular, and 'Frisches' would be neuter, so neither fits the plural noun Äpfel. DE: Richtig: Vor Äpfel steht kein Artikel, und das Nomen ist Plural Nominativ. Ohne Artikel bekommt das Adjektiv im Plural Nominativ -e: Frische Äpfel sind lecker. 'Frischer' wäre maskulin Nominativ Singular, und 'Frisches' wäre neutrum, deshalb passt keins zum Plural Äpfel.",
+      "Äpfel, Plural Nominativ",
+      "Fresh apples are tasty.",
+    ),
+    fill1(
+      "ae09",
+      "Übung 9: Ohne Artikel im Akkusativ neutrum",
+      "Ergänzen Sie die Adjektivendung.",
+      "Ich möchte ___ Brot. (gut)",
+      "gutes",
+      "EN: Correct: das Brot is neuter, there is no article, and the sentence position is accusative. The zero-article neuter accusative ending is -es: Ich möchte gutes Brot. 'guter' is masculine nominative, and 'gute' is feminine or plural, so neither fits the neuter noun Brot. DE: Richtig: das Brot ist neutrum, es steht kein Artikel davor, und die Satzstellung ist Akkusativ. Die Endung ohne Artikel im neutrum Akkusativ ist -es: Ich möchte gutes Brot. 'guter' ist maskulin Nominativ, und 'gute' ist feminin oder Plural, deshalb passt keins zum neutralen Nomen Brot.",
+      "das Brot, Akkusativ neutrum",
+      "I would like good bread.",
+    ),
+    fill1(
+      "ae10",
+      "Übung 10: Possessivartikel im Dativ",
+      "Ergänzen Sie die Adjektivendung.",
+      "Ich fahre mit meinem ___ Bruder. (klein)",
+      "kleinen",
+      "EN: Correct: meinem is a dative ein-word (possessive), so the adjective takes -en in every gender: mit meinem kleinen Bruder. 'kleiner' is strong nominative, and 'kleines' is neuter nominative or accusative, so neither can follow meinem in the dative. DE: Richtig: meinem ist ein ein-Wort im Dativ (Possessivartikel), deshalb bekommt das Adjektiv in jedem Genus -en: mit meinem kleinen Bruder. 'kleiner' ist stark nominativ, und 'kleines' ist neutrum Nominativ oder Akkusativ, deshalb kann keins nach meinem im Dativ stehen.",
+      "mein Bruder, Dativ maskulin",
+      "I drive with my little brother.",
+    ),
+    wo(
+      "ae11",
+      "Übung 11: Ein-Wort und Adjektiv",
+      "Bauen Sie den Satz richtig.",
+      ["Das", "ist", "ein", "sehr", "freundlicher", "Lehrer."],
+      "EN: Correct: Das ist ein sehr freundlicher Lehrer. The subject complement stays nominative, and after the ein-word ein in the masculine nominative the adjective takes -er: ein freundlicher Lehrer. Putting freundlichen after ein would use the accusative or dative ending and break the nominative sentence. DE: Richtig: Das ist ein sehr freundlicher Lehrer. Die Ergänzung zum Subjekt steht im Nominativ, und nach dem ein-Wort ein im maskulinen Nominativ bekommt das Adjektiv -er: ein freundlicher Lehrer. Mit freundlichen nach ein wäre es Akkusativ oder Dativ und damit falsch im Nominativ.",
+      "That is a very friendly teacher.",
+    ),
+    wo(
+      "ae12",
+      "Übung 12: Dativ und Akkusativ in einem Satz",
+      "Bauen Sie den Satz richtig.",
+      ["Ich", "kaufe", "meiner", "Mutter", "einen", "neuen", "Mantel."],
+      "EN: Correct: meiner Mutter is the dative receiver (wem kaufe ich?), and einen neuen Mantel is the accusative object (was kaufe ich?). After einen in the masculine accusative, the adjective takes -en: einen neuen Mantel. Changing the order would hide who receives the coat and what is bought. DE: Richtig: meiner Mutter ist der Empfänger im Dativ (wem kaufe ich?), und einen neuen Mantel ist das Akkusativobjekt (was kaufe ich?). Nach einen im maskulinen Akkusativ bekommt das Adjektiv -en: einen neuen Mantel. Eine andere Reihenfolge würde verdecken, wer den Mantel bekommt und was gekauft wird.",
+      "I am buying my mother a new coat.",
+    ),
+    match(
+      "ae13",
+      "Übung 13: Endungen verbinden",
+      "Verbinden Sie den Ausdruck mit der Erklärung der Endung.",
+      [
+        ["der gute Mann", "-e (Nominativ maskulin nach der)"],
+        ["den guten Mann", "-en (Akkusativ maskulin nach den)"],
+        ["ein guter Mann", "-er (Nominativ maskulin nach ein)"],
+        ["gutes Brot", "-es (Neutrum ohne Artikel)"],
+        ["mit heißem Tee", "-em (Dativ maskulin ohne Artikel)"],
+      ],
+    ),
+    listen(
+      "ae14",
+      "Übung 14: Hören: Kleidung im Akkusativ",
+      "Hören Sie den Satz und wählen Sie die richtige Form.",
+      "Ich trage heute meinen neuen Mantel.",
+      [
+        "meinen neuen Mantel (Akkusativ maskulin, -en)",
+        "mein neuer Mantel (Nominativ maskulin)",
+        "meinem neuen Mantel (Dativ maskulin)",
+      ],
+      0,
+      "EN: Correct: tragen takes an accusative object, and der Mantel is masculine. The possessive meinen shows the accusative, and the adjective follows with -en: meinen neuen Mantel. 'mein neuer Mantel' is nominative and would be the subject, not the thing carried, and 'meinem neuen Mantel' is dative, which does not fit tragen. DE: Richtig: tragen verlangt ein Akkusativobjekt, und der Mantel ist maskulin. Der Possessivartikel meinen zeigt den Akkusativ, und das Adjektiv folgt mit -en: meinen neuen Mantel. 'mein neuer Mantel' ist Nominativ und wäre das Subjekt, nicht die getragene Sache, und 'meinem neuen Mantel' ist Dativ, was nicht zu tragen passt.",
+    ),
+    cards(
+      "ae15",
+      "Übung 15: Adjektivkarten",
+      "Sagen Sie den Ausdruck laut, bevor Sie die Karte umdrehen.",
+      [
+        { front: "der neue Tisch", back: "the new table (der-word, nominative)" },
+        { front: "das kleine Kind", back: "the small child (der-word, nominative or accusative)" },
+        { front: "ein guter Freund", back: "a good friend (ein-word, masculine nominative)" },
+        { front: "einen roten Apfel", back: "a red apple (ein-word, masculine accusative)" },
+        { front: "frisches Brot", back: "fresh bread (no article, neuter)" },
+        { front: "mit kaltem Wasser", back: "with cold water (no article, dative neuter)" },
+      ],
+    ),
+    Object.assign(
+      write(
+        "ae16",
+        "Übung 16: Kleidung und Zimmer",
+        "Beschreiben Sie Ihre Kleidung und Ihr Zimmer in einem kurzen Text.",
+        "Schreiben Sie fünf bis sieben Sätze über Ihre Sachen. Benutzen Sie Adjektive mit Endungen nach der-Wörtern, nach ein-Wörtern und ohne Artikel.",
+        [
+          "Mindestens fünf Adjektive mit der richtigen Endung",
+          "Ein Satz mit der, die oder das und Adjektiv",
+          "Ein Satz mit ein, eine, einen oder kein und Adjektiv",
+          "Ein Satz ohne Artikel mit Adjektiv",
+        ],
+        "In meinem Zimmer steht ein kleiner Tisch. Mein neuer Schreibtisch ist sehr praktisch. Die alte Lampe ist kaputt, deshalb kaufe ich eine helle Lampe. Ich trinke morgens schwarzen Kaffee und esse frisches Brot. Meine neuen Schuhe sind bequem.",
+        "circa 50 Wörter",
+      ),
+      {
+        explain:
+          "EN: Model check: ein kleiner Tisch uses -er after ein in the masculine nominative, mein neuer Schreibtisch also has -er, Die alte Lampe has -e after die, eine helle Lampe has -e after eine, schwarzen Kaffee has -en with no article in the masculine accusative, frisches Brot has -es with no article in the neuter accusative, and Meine neuen Schuhe has -en in the plural after meine. DE: Musterlösung: ein kleiner Tisch hat -er nach ein im maskulinen Nominativ, mein neuer Schreibtisch hat ebenfalls -er, Die alte Lampe hat -e nach die, eine helle Lampe hat -e nach eine, schwarzen Kaffee hat -en ohne Artikel im maskulinen Akkusativ, frisches Brot hat -es ohne Artikel im neutrum Akkusativ, und Meine neuen Schuhe hat -en im Plural nach meine.",
+      },
+    ),
+  ],
+};

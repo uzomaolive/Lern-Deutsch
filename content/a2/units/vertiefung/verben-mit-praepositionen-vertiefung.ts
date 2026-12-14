@@ -1,0 +1,401 @@
+import type { Lesson } from "../../../schema";
+import { cards, fill1, listen, match, mc, wo, write } from "../lesson-helpers";
+
+export const verbenMitPraepositionenVertiefung: Lesson = {
+  id: "verben-mit-praepositionen-vertiefung",
+  title: "Verben mit Präpositionen: Kasus",
+  summary:
+    "Learn common A2 verbs with their fixed prepositions and cases, question words with wo(r)-, and pronouns such as darauf, daran, and damit.",
+  status: "ready",
+  sections: [
+    {
+      heading: "Verb und Präposition als feste Verbindung",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Many German verbs need a fixed preposition, and that preposition controls the case of the following noun. The preposition is part of the verb, so you cannot translate it freely from English. Learn each verb as a complete chunk with its preposition and case: warten auf + accusative, fragen nach + dative, sich interessieren für + accusative. When you learn a new verb, write down the whole pattern and one full example sentence.",
+        },
+        {
+          type: "table",
+          caption: "Häufige A2-Verben mit Präposition",
+          head: ["Verb + Präposition", "Kasus", "Bedeutung", "Beispiel"],
+          rows: [
+            ["warten auf", "Akkusativ", "to wait for", "Ich warte auf den Bus."],
+            ["sich interessieren für", "Akkusativ", "to be interested in", "Er interessiert sich für Musik."],
+            ["sich freuen auf", "Akkusativ", "to look forward to", "Wir freuen uns auf den Urlaub."],
+            ["sich freuen über", "Akkusativ", "to be happy about", "Sie freut sich über das Geschenk."],
+            ["denken an", "Akkusativ", "to think about", "Ich denke oft an meinen Freund."],
+            ["sprechen über", "Akkusativ", "to talk about", "Wir sprechen über den Film."],
+            ["sich kümmern um", "Akkusativ", "to take care of", "Ich kümmere mich um meine Katze."],
+            ["bitten um", "Akkusativ", "to ask for", "Er bittet mich um Hilfe."],
+            ["fragen nach", "Dativ", "to ask about", "Sie fragt nach dem Weg."],
+            ["helfen bei", "Dativ", "to help with", "Kannst du mir bei den Hausaufgaben helfen?"],
+            ["beginnen mit", "Dativ", "to begin with", "Wir beginnen mit Übung eins."],
+            ["träumen von", "Dativ", "to dream of", "Ich träume von einer Weltreise."],
+            ["abhängen von", "Dativ", "to depend on", "Das hängt vom Wetter ab."],
+            ["Angst haben vor", "Dativ", "to be afraid of", "Sie hat Angst vor Hunden."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Ich freue mich auf das Wochenende.",
+          en: "I am looking forward to the weekend.",
+        },
+        {
+          type: "example",
+          de: "Sie fragt nach dem nächsten Zug.",
+          en: "She is asking about the next train.",
+        },
+        {
+          type: "tip",
+          text: "Do not translate the preposition from your native language. German says warten auf, but English says wait for. German says sich interessieren für, and the case is accusative because für always takes the accusative.",
+        },
+      ],
+    },
+    {
+      heading: "Fragen mit wo(r) + Präposition",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "To ask about a thing or a situation, German builds a question word from wo + the preposition. If the preposition begins with a vowel, insert r: wo + auf becomes worauf, wo + an becomes woran, wo + über becomes worüber, wo + in becomes worin. If the preposition begins with a consonant, there is no r: wo + mit becomes womit, wo + von becomes wovon, wo + für becomes wofür, wo + nach becomes wonach. To ask about a person, use the preposition with wen in the accusative or wem in the dative.",
+        },
+        {
+          type: "table",
+          caption: "Fragen nach Sachen und Personen",
+          head: ["Verb", "Frage nach einer Sache", "Frage nach einer Person"],
+          rows: [
+            ["warten auf", "Worauf wartest du?", "Auf wen wartest du?"],
+            ["denken an", "Woran denkst du?", "An wen denkst du?"],
+            ["sich freuen auf", "Worauf freust du dich?", "Auf wen freust du dich?"],
+            ["sich interessieren für", "Wofür interessierst du dich?", "Für wen interessierst du dich?"],
+            ["sprechen über", "Worüber sprichst du?", "Über wen sprichst du?"],
+            ["träumen von", "Wovon träumst du?", "Von wem träumst du?"],
+            ["fragen nach", "Wonach fragst du?", "Nach wem fragst du?"],
+          ],
+        },
+        {
+          type: "example",
+          de: "Worauf wartest du? Ich warte auf den Bus.",
+          en: "What are you waiting for? I am waiting for the bus.",
+        },
+        {
+          type: "example",
+          de: "Womit fährst du zur Arbeit? Mit dem Fahrrad.",
+          en: "What do you travel to work with? By bicycle.",
+        },
+        {
+          type: "tip",
+          text: "Check the first letter of the preposition. Vowels need r: worauf, woran, worüber, worum. Consonants do not: womit, wovon, wofür, wonach, wozu. For people, use prepositions such as auf wen, an wen, mit wem, von wem, and nach wem.",
+        },
+      ],
+    },
+    {
+      heading: "Pronomen: darauf, daran, damit",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "When you answer a wo(r)- question about a thing or a situation, German does not repeat the noun. Instead it uses a pronoun made from da(r) + preposition: darauf, daran, darüber, damit, davon, dafür, dazu. The same r rule applies: insert r before a vowel, as in darauf and daran, and no r before a consonant, as in damit and davon. For people, use a personal pronoun after the preposition: auf ihn, an sie, mit ihm, von uns.",
+        },
+        {
+          type: "table",
+          caption: "Frage und Antwort mit Pronomen",
+          head: ["Frage", "Antwort mit Pronomen", "Bedeutung"],
+          rows: [
+            ["Worauf wartest du?", "Ich warte darauf.", "I am waiting for it."],
+            ["Woran denkst du?", "Ich denke oft daran.", "I often think about it."],
+            ["Womit fährst du?", "Ich fahre damit.", "I go with it."],
+            ["Wovon träumst du?", "Ich träume davon.", "I dream of it."],
+            ["Wofür interessierst du dich?", "Ich interessiere mich dafür.", "I am interested in it."],
+            ["Worüber sprichst du?", "Ich spreche darüber.", "I am talking about it."],
+          ],
+        },
+        {
+          type: "example",
+          de: "Worauf wartest du? Ich warte auf meinen Freund.",
+          en: "Who are you waiting for? I am waiting for my friend.",
+        },
+        {
+          type: "example",
+          de: "Worauf wartest du? Ich warte darauf, dass der Kurs beginnt.",
+          en: "What are you waiting for? I am waiting for the course to begin.",
+        },
+        {
+          type: "tip",
+          text: "Use darauf, daran, and damit for things, facts, and activities. Use auf ihn, an sie, or mit ihm for people. A useful contrast is Ich warte darauf (I am waiting for it) and Ich warte auf ihn (I am waiting for him).",
+        },
+      ],
+    },
+    {
+      heading: "Kasus erkennen und lernen",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The case belongs to the preposition, not to the verb's English translation. Prepositions such as für, um, durch, gegen, and ohne always take the accusative. Prepositions such as mit, nach, von, zu, bei, aus, and seit always take the dative. Many fixed verb prepositions in this lesson use accusative forms such as auf, an, über, für, and um, while others use dative prepositions such as mit, von, nach, bei, and vor. Learn verbs in two groups and test the case with a question word.",
+        },
+        {
+          type: "table",
+          caption: "Verben nach Kasus gruppiert",
+          head: ["Akkusativ", "Dativ"],
+          rows: [
+            ["warten auf", "fragen nach"],
+            ["denken an", "träumen von"],
+            ["sich freuen auf oder über", "sich treffen mit"],
+            ["sich interessieren für", "helfen bei"],
+            ["sprechen über", "abhängen von"],
+            ["sich kümmern um", "Angst haben vor"],
+            ["bitten um", "aufhören mit"],
+            ["glauben an", "beginnen mit"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Pay attention to meaning differences too. Sich freuen auf + accusative refers to something in the future: Ich freue mich auf das Wochenende. Sich freuen über + accusative refers to something that is already here or has happened: Ich freue mich über das Geschenk. The preposition changes the perspective, so check the situation before choosing.",
+        },
+        {
+          type: "example",
+          de: "Ich freue mich auf die Reise.",
+          en: "I am looking forward to the trip.",
+        },
+        {
+          type: "example",
+          de: "Ich freue mich über die gute Nachricht.",
+          en: "I am happy about the good news.",
+        },
+        {
+          type: "tip",
+          text: "Test the case with a question. Auf wen? and für wen? are accusative, while mit wem? and von wem? are dative. If you remember the question word wem for dative and wen for accusative, you can check the pronoun in the answer: mit dem Bus, mit ihm, mit wem.",
+        },
+      ],
+    },
+    {
+      heading: "Die häufigsten Fehler",
+      blocks: [
+        {
+          type: "table",
+          caption: "Fehler und die Lösung",
+          head: ["Fehler", "Besser", "Warum"],
+          rows: [
+            [
+              "Ich warte für den Bus.",
+              "Ich warte auf den Bus.",
+              "warten is used with the fixed preposition auf + accusative, not für.",
+            ],
+            [
+              "Ich interessiere mich von Musik.",
+              "Ich interessiere mich für Musik.",
+              "sich interessieren takes the fixed preposition für + accusative.",
+            ],
+            [
+              "Ich träume über einem Haus.",
+              "Ich träume von einem Haus.",
+              "träumen takes von + dative; das Haus becomes einem Haus in the dative.",
+            ],
+            [
+              "Sie hat Angst für den Hund.",
+              "Sie hat Angst vor dem Hund.",
+              "Angst haben takes vor + dative; der Hund becomes dem Hund in the dative.",
+            ],
+          ],
+        },
+      ],
+    },
+  ],
+  vocab: [
+    { id: "warten-auf", de: "warten auf", en: "to wait for", part: "verb phrase", audio: true },
+    { id: "sich-interessieren-fuer", de: "sich interessieren für", en: "to be interested in", part: "verb phrase", audio: true },
+    { id: "sich-freuen-auf", de: "sich freuen auf", en: "to look forward to", part: "verb phrase", audio: true },
+    { id: "denken-an", de: "denken an", en: "to think about", part: "verb phrase", audio: true },
+    { id: "sich-kuemmern-um", de: "sich kümmern um", en: "to take care of", part: "verb phrase", audio: true },
+    { id: "fragen-nach", de: "fragen nach", en: "to ask about", part: "verb phrase", audio: true },
+    { id: "sprechen-ueber", de: "sprechen über", en: "to talk about", part: "verb phrase", audio: true },
+    { id: "traeumen-von", de: "träumen von", en: "to dream of", part: "verb phrase", audio: true },
+    { id: "abhaengen-von", de: "abhängen von", en: "to depend on", part: "verb phrase", audio: true },
+    { id: "angst-haben-vor", de: "Angst haben vor", en: "to be afraid of", part: "verb phrase", audio: true },
+    { id: "die-frage", de: "die Frage", en: "the question", part: "noun f.", plural: "die Fragen", audio: true },
+    { id: "die-antwort", de: "die Antwort", en: "the answer", part: "noun f.", plural: "die Antworten", audio: true },
+  ],
+  exercises: [
+    mc(
+      "vmp01",
+      "Übung 1: Auf den Bus warten",
+      "Wählen Sie die richtige Präposition.",
+      "Ich warte ___ den Bus.",
+      ["auf", "für", "an"],
+      0,
+      "EN: warten is used with the fixed preposition auf + accusative: Ich warte auf den Bus. für is the wrong fixed preposition even though it also takes the accusative, and an does not fit this verb. DE: warten wird mit der festen Präposition auf + Akkusativ benutzt: Ich warte auf den Bus. für ist die falsche feste Präposition, obwohl es auch den Akkusativ verlangt, und an passt nicht zu diesem Verb.",
+    ),
+    mc(
+      "vmp02",
+      "Übung 2: Interesse für Musik",
+      "Wählen Sie die richtige Präposition.",
+      "Er interessiert sich ___ Musik.",
+      ["für", "von", "über"],
+      0,
+      "EN: sich interessieren is always used with für + accusative: Er interessiert sich für Musik. von belongs to verbs such as träumen von, and über belongs to sprechen über or sich ärgern über. DE: sich interessieren wird immer mit für + Akkusativ benutzt: Er interessiert sich für Musik. von gehört zu Verben wie träumen von, und über gehört zu sprechen über oder sich ärgern über.",
+    ),
+    mc(
+      "vmp03",
+      "Übung 3: Nach dem Weg fragen",
+      "Wählen Sie die richtige Präposition.",
+      "Sie fragt ___ dem Weg.",
+      ["nach", "für", "an"],
+      0,
+      "EN: fragen nach takes the dative, and dem Weg is dative. The fixed phrase is fragen nach + dative: Sie fragt nach dem Weg. für would require the accusative den Weg, not dem Weg. DE: fragen nach verlangt den Dativ, und dem Weg ist Dativ. Die feste Verbindung ist fragen nach + Dativ: Sie fragt nach dem Weg. für würde den Akkusativ den Weg verlangen, nicht dem Weg.",
+    ),
+    mc(
+      "vmp04",
+      "Übung 4: Nach einer Person fragen",
+      "Wählen Sie die richtige Frage.",
+      "___ wartest du? Ich warte auf meinen Freund.",
+      ["Auf wen", "Worauf", "Womit"],
+      0,
+      "EN: The answer auf meinen Freund refers to a person, so the question needs the preposition with the accusative personal question word wen: Auf wen wartest du? Worauf asks about a thing or situation, and Womit asks about a tool or means. DE: Die Antwort auf meinen Freund bezieht sich auf eine Person, deshalb braucht die Frage die Präposition mit dem Akkusativfragewort wen: Auf wen wartest du? Worauf fragt nach einer Sache oder Situation, und Womit fragt nach einem Mittel oder Werkzeug.",
+    ),
+    mc(
+      "vmp05",
+      "Übung 5: An den Urlaub denken",
+      "Wählen Sie die richtige Präposition.",
+      "Ich denke oft ___ meinen Urlaub.",
+      ["an", "von", "bei"],
+      0,
+      "EN: denken an + accusative is the fixed pattern for thinking about someone or something: Ich denke oft an meinen Urlaub. von is used with träumen von or sprechen von, and bei does not fit this verb. DE: denken an + Akkusativ ist die feste Verbindung für das Denken an jemanden oder etwas: Ich denke oft an meinen Urlaub. von wird bei träumen von oder sprechen von benutzt, und bei passt nicht zu diesem Verb.",
+    ),
+    fill1(
+      "vmp06",
+      "Übung 6: Von einer Weltreise träumen",
+      "Ergänzen Sie die Präposition.",
+      "Ich träume ___ einer Weltreise.",
+      "von",
+      "EN: träumen takes the fixed preposition von + dative. Einer Weltreise is feminine dative, which confirms von. DE: träumen nimmt die feste Präposition von + Dativ. Einer Weltreise ist feminin im Dativ, was von bestätigt.",
+      "träumen + Präposition",
+      "I dream of a world trip.",
+    ),
+    fill1(
+      "vmp07",
+      "Übung 7: Sich um die Katze kümmern",
+      "Ergänzen Sie die Präposition.",
+      "Sie kümmert sich ___ ihre Katze.",
+      "um",
+      "EN: sich kümmern takes um + accusative: Sie kümmert sich um ihre Katze. Ihre Katze is feminine accusative, so the form stays ihre. DE: sich kümmern nimmt um + Akkusativ: Sie kümmert sich um ihre Katze. Ihre Katze ist feminin im Akkusativ, deshalb bleibt die Form ihre.",
+      "sich kümmern + Präposition",
+      "She takes care of her cat.",
+    ),
+    fill1(
+      "vmp08",
+      "Übung 8: Über den Film sprechen",
+      "Ergänzen Sie die Präposition.",
+      "Wir sprechen ___ den Film.",
+      "über",
+      "EN: sprechen über takes the accusative: Wir sprechen über den Film. Den Film is masculine accusative, which shows the case clearly. DE: sprechen über verlangt den Akkusativ: Wir sprechen über den Film. Den Film ist maskulin im Akkusativ und zeigt den Kasus deutlich.",
+      "sprechen + Präposition, Thema",
+      "We are talking about the film.",
+    ),
+    fill1(
+      "vmp09",
+      "Übung 9: Darauf warten",
+      "Ergänzen Sie das Pronomen.",
+      "Worauf wartest du? Ich warte ___.",
+      "darauf",
+      "EN: For a thing or situation, German answers a wo(r)- question with da(r) + preposition. auf begins with a vowel, so the pronoun is darauf: Ich warte darauf. DE: Bei einer Sache oder Situation antwortet man auf eine wo(r)-Frage mit da(r) + Präposition. auf beginnt mit einem Vokal, deshalb lautet das Pronomen darauf: Ich warte darauf.",
+      "Pronomen für eine Sache, da(r) + auf",
+      "What are you waiting for? I am waiting for it.",
+    ),
+    wo(
+      "vmp10",
+      "Übung 10: Auf das Wochenende",
+      "Bauen Sie den Satz.",
+      ["Ich", "freue", "mich", "auf", "das", "Wochenende."],
+      "EN: The reflexive verb sich freuen needs the accusative pronoun mich for ich. It is combined with the fixed preposition auf + accusative: auf das Wochenende. DE: Das reflexive Verb sich freuen braucht für ich das Akkusativpronomen mich. Es wird mit der festen Präposition auf + Akkusativ verbunden: auf das Wochenende.",
+      "I am looking forward to the weekend.",
+    ),
+    wo(
+      "vmp11",
+      "Übung 11: Womit fährst du?",
+      "Bauen Sie die Frage.",
+      ["Womit", "fährst", "du", "zur", "Arbeit?"],
+      "EN: Womit asks about a means or tool, from wo + mit. In a W-question the finite verb fährst stands in position two, followed by the subject du. zur is the contraction of zu der and takes the dative. DE: Womit fragt nach einem Mittel oder Werkzeug und entsteht aus wo + mit. In einer W-Frage steht das finite Verb fährst an zweiter Stelle, danach folgt das Subjekt du. zur ist die Kurzform von zu der und verlangt den Dativ.",
+      "What do you travel to work with?",
+    ),
+    {
+      ...match(
+        "vmp12",
+        "Übung 12: Sätze verbinden",
+        "Verbinden Sie den deutschen Satz mit der englischen Bedeutung.",
+        [
+          ["Ich warte auf den Bus.", "I am waiting for the bus."],
+          ["Er denkt an seine Familie.", "He is thinking about his family."],
+          ["Wir sprechen über unseren Urlaub.", "We are talking about our holiday."],
+          ["Sie kümmert sich um ihren Hund.", "She takes care of her dog."],
+          ["Ich träume von einem Haus am Meer.", "I dream of a house by the sea."],
+          ["Hast du Angst vor Spinnen?", "Are you afraid of spiders?"],
+        ],
+      ),
+      explain:
+        "EN: Each sentence uses a fixed verb-preposition combination. Notice the cases: auf den Bus, an seine Familie, über unseren Urlaub, und um ihren Hund are accusative, while von einem Haus and vor Spinnen are dative. DE: Jeder Satz benutzt eine feste Verb-Präposition-Verbindung. Beachte die Kasus: auf den Bus, an seine Familie, über unseren Urlaub und um ihren Hund stehen im Akkusativ, während von einem Haus und vor Spinnen im Dativ stehen.",
+    },
+    {
+      ...cards(
+        "vmp13",
+        "Übung 13: Karteikarten",
+        "Sagen Sie den Satz laut, dann drehen Sie die Karte um.",
+        [
+          { front: "Ich warte darauf.", back: "I am waiting for it (thing or situation)." },
+          { front: "Ich warte auf ihn.", back: "I am waiting for him (person)." },
+          { front: "Worüber sprichst du?", back: "What are you talking about? (thing or topic)." },
+          { front: "Mit wem sprichst du?", back: "Who are you talking to? (person, dative wem)." },
+        ],
+      ),
+      explain:
+        "EN: German uses da(r) + preposition for things and situations, and a preposition plus personal pronoun for people. The question words follow the same contrast: worüber for a topic, mit wem for a person. DE: Für Sachen und Situationen benutzt man da(r) + Präposition, für Personen Präposition + Personalpronomen. Die Fragewörter folgen demselben Kontrast: worüber für ein Thema, mit wem für eine Person.",
+    },
+    listen(
+      "vmp14",
+      "Übung 14: Hören",
+      "Hören Sie die Frage und die Antwort und wählen Sie die richtige Bedeutung.",
+      "Auf wen wartest du? Ich warte auf meinen Bruder.",
+      [
+        "Who are you waiting for? I am waiting for my brother.",
+        "What are you waiting for? I am waiting for my brother.",
+        "Who are you waiting with? I am waiting with my brother.",
+      ],
+      0,
+      "EN: Auf wen wartest du asks about a person in the accusative: wen. The answer auf meinen Bruder also refers to a person, so the meaning is who are you waiting for. Worauf would ask about a thing, and mit wem would ask who you are waiting with. DE: Auf wen wartest du fragt nach einer Person im Akkusativ: wen. Die Antwort auf meinen Bruder bezieht sich ebenfalls auf eine Person, deshalb bedeutet der Satz, auf welche Person du wartest. Worauf würde nach einer Sache fragen, und mit wem danach, mit wem du wartest.",
+    ),
+    {
+      ...write(
+        "vmp15",
+        "Übung 15: Meine Woche",
+        "Schreiben Sie fünf Sätze über Ihre Woche. Benutzen Sie fünf verschiedene Verben mit Präposition aus dieser Lektion und mindestens ein Pronomen wie darauf, daran oder damit.",
+        "Schreiben Sie fünf Sätze über Ihre Woche.",
+        [
+          "Fünf vollständige Sätze auf Deutsch.",
+          "Fünf verschiedene Verben mit Präposition.",
+          "Die richtige Präposition und der richtige Kasus.",
+          "Mindestens ein Satz mit einem Pronomen wie darauf, daran oder damit.",
+        ],
+        "Ich freue mich auf das Wochenende und warte schon darauf. Ich denke oft an meinen Urlaub. Am Montag spreche ich über meine Pläne mit meiner Freundin. Ich kümmere mich um meinen kleinen Bruder. Kannst du mir bei den Hausaufgaben helfen?",
+        "circa 50 Wörter",
+      ),
+      explain:
+        "EN: The model uses fixed verb-preposition combinations with the correct cases: sich freuen auf, warten auf, denken an, sprechen über, sich kümmern um, and helfen bei. The pronoun darauf refers back to das Wochenende instead of repeating the noun. DE: Der Mustertext benutzt feste Verb-Präposition-Verbindungen mit den richtigen Kasus: sich freuen auf, warten auf, denken an, sprechen über, sich kümmern um und helfen bei. Das Pronomen darauf bezieht sich auf das Wochenende, ohne das Nomen zu wiederholen.",
+    },
+    {
+      ...write(
+        "vmp16",
+        "Übung 16: Eine Nachricht an eine Freundin",
+        "Schreiben Sie eine kurze Nachricht an eine Freundin in fünf Sätzen. Benutzen Sie die Verben sich interessieren für, sich freuen auf, fragen nach und träumen von. Bleiben Sie beim informellen Register mit du.",
+        "Schreiben Sie eine Nachricht an eine Freundin in fünf Sätzen.",
+        [
+          "Fünf Sätze auf Deutsch.",
+          "Informelle Anrede mit du.",
+          "sich interessieren für, sich freuen auf, fragen nach und träumen von.",
+          "Richtige Präpositionen und Kasus.",
+        ],
+        "Hallo Lea, ich freue mich auf unseren Ausflug am Samstag. Weißt du schon, ob du dich für das Museum interessierst? Wir fragen vorher nach den Öffnungszeiten. Ich träume von einem ruhigen Tag am See. Schreib mir bitte deine Antwort!",
+        "circa 40 Wörter",
+      ),
+      explain:
+        "EN: The model keeps the informal register with Hallo Lea, du, dich, and deine. It uses the fixed patterns sich freuen auf, sich interessieren für, fragen nach, and träumen von with the correct cases: auf unseren Ausflug (accusative), für das Museum (accusative), nach den Öffnungszeiten (dative), von einem ruhigen Tag (dative). DE: Der Mustertext bleibt in der informellen Anrede mit Hallo Lea, du, dich und deine. Er benutzt die festen Verbindungen sich freuen auf, sich interessieren für, fragen nach und träumen von mit den richtigen Kasus: auf unseren Ausflug (Akkusativ), für das Museum (Akkusativ), nach den Öffnungszeiten (Dativ), von einem ruhigen Tag (Dativ).",
+    },
+  ],
+};
