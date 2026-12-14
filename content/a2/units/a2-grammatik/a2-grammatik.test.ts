@@ -4,17 +4,50 @@ import { repository } from "../../../index";
 const unit = repository.getUnit("a2", "a2-grammatik")!;
 
 describe("A2 Grammatik Kurs", () => {
-  it("adds the Learn German Original A2 grammar sequence", () => {
-    expect(unit.lessons).toHaveLength(37);
+  it("ships the complete Learn German Original A2 grammar sequence", () => {
+    expect(unit.lessons).toHaveLength(38);
     const ready = unit.lessons.filter((lesson) => lesson.status === "ready");
     expect(ready.map((lesson) => lesson.id)).toEqual([
       "sich-vorstellen-a2",
       "charaktereigenschaften",
       "adjektivendungen-nominativ",
       "adjektivendungen-akkusativ",
+      "adjektivendungen-dativ",
+      "genitiv",
+      "adjektivendungen-genitiv",
+      "obwohl",
+      "werden",
+      "indirekte-fragen",
+      "waehrend-bevor",
+      "relativsaetze-nominativ",
+      "relativsaetze-akkusativ",
+      "relativsaetze-dativ",
+      "relativsaetze-genitiv",
+      "relativpronomen-wer-was",
+      "indefinite-pronomen",
+      "praeteritum-regelmaessig",
+      "praeteritum-unregelmaessig",
+      "als-nebensatz",
+      "kindheit",
+      "stadt-oder-land",
+      "infinitiv-ohne-zu",
+      "plusquamperfekt",
+      "nachdem-seitdem",
+      "vermutungen",
+      "bild-beschreiben",
+      "adjektive-als-nomen",
+      "passiv-teil-1",
+      "passiv-teil-2",
+      "rezept-schreiben",
+      "vorschlaege-konjunktiv",
+      "sms-schreiben",
+      "gefuehle",
+      "halbformeller-brief",
+      "urlaub-erzaehlen",
+      "gemeinsam-planen",
+      "dialoge",
     ]);
-    expect(unit.lessons.some((lesson) => lesson.id === "relativsaetze-nominativ")).toBe(true);
-    expect(unit.lessons.some((lesson) => lesson.id === "plusquamperfekt")).toBe(true);
+    expect(unit.lessons.every((lesson) => lesson.status === "ready")).toBe(true);
   });
 
   it("gives every ready lesson sections, vocabulary, and practice", () => {

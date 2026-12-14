@@ -308,23 +308,29 @@ Grammar A2 (must-know list):
 
 - Perfekt (systematizes the A1-end intro): haben vs sein rules deepened, complete common irregular and mixed verb participle inventory (bringen → gebracht, denken → gedacht, wissen → gewusst, bleiben, fliegen, schwimmen), separable and inseparable participles in depth, Perfekt in subordinate clauses
 - Perfekt with time markers: gestern, letzte Woche, vor zwei Tagen
-- Präteritum: war, hatte; modal verbs in Präteritum (konnte, musste, wollte, sollte)
+- Präteritum: war, hatte; regular and irregular verbs; modal verbs in Präteritum (konnte, musste, wollte, sollte, durfte, mochte)
+- Plusquamperfekt with hatte or war plus Partizip II
 - Complete imperative: du, ihr, Sie
 - Reflexive verbs: sich freuen, sich anziehen, sich treffen; dative reflexive (sich die Zähne putzen)
-- Subordinate clauses: weil, dass, wenn, ob + verb-final; inversion when the clause comes first
-- Infinitive with zu: beginnen, versuchen, vergessen, helfen + zu; es ist wichtig zu...
+- Subordinate clauses: weil, da, dass, wenn, ob, obwohl, während, bevor, als, nachdem, seitdem + verb-final; inversion when the clause comes first
+- Infinitive with zu: beginnen, versuchen, vergessen, hoffen, planen + zu; separable verbs with zu; es ist wichtig zu...
+- Infinitive without zu after modals, werden, perception verbs, lassen, gehen, bleiben, lernen
 - Modal verbs review in past and Perfekt (double infinitive recognition)
 - Two-way prepositions: an, auf, in, über, unter, vor, hinter, neben, zwischen; Wo? Dative, Wohin? Accusative
 - Temporal prepositions: für, seit, vor, nach (+ Dative), bis
-- Adjectives: comparative and superlative (+ als), adjective endings after der/ein words (Nominative, Accusative, Dative basics), sehr vs zu
-- Pronouns: man; es; demonstrative dieser/diese/dieses; dative personal pronouns with verbs (helfen, gefallen, gehören, antworten, danken); object order (mir + es: Ich gebe es dir)
-- Konjunktiv II: würde + infinitive, hätte, wäre, könnte (polite requests and wishes)
-- Future: werden + infinitive for plans and predictions; contrast with present + time word
-- Word order: time-manner-place; pronoun before noun objects
-- Connectors: deshalb, dann, danach, vorher, zuerst, endlich, trotzdem
-- Reported/polite framing: Ich finde, dass...; Er sagt, dass...
+- Adjectives: comparative and superlative (+ als), als vs wie, adjective endings after der/ein words in Nominative, Accusative, Dative, and Genitive; adjectives as nouns
+- Genitive case: articles, noun endings, genitive prepositions, and von + dative as an everyday alternative
+- Pronouns: man; es; demonstrative dieser/diese/dieses; indefinite pronouns (etwas, nichts, jemand, niemand, alle, manche, jeder, beide); dative personal pronouns with verbs (helfen, gefallen, gehören, antworten, danken); object order (mir + es: Ich gebe es dir)
+- Relative clauses and relative pronouns in all four cases, plus free relative clauses with wer and was
+- Indirect questions with W-words and ob
+- Connectors: deshalb, trotzdem, deshalb/trotzdem inversion, dann, danach, vorher, zuerst, endlich
+- Konjunktiv II: würde + infinitive, hätte, wäre, könnte (polite requests, wishes, and suggestions)
+- Future: werden + infinitive for plans and predictions; contrast with present + time word; the three uses of werden (become, future auxiliary, passive auxiliary)
+- Passive voice: present passive with werden + Partizip II, von + dative for the doer, passive with modals, and recognition of passive in Präteritum and Perfekt
+- Reporting and assumptions: Ich finde, dass...; Er sagt, dass...; vermutungen with wahrscheinlich, vielleicht, müssen, können, werden
+- A2 writing and speaking genres: SMS, semi-formal letter, recipe, picture description, holiday report, and planning something together
 
-Boundary notes: passive voice, relative clauses, genitive, obwohl/als-clauses, Konjunktiv II past, and um...zu/damit are B1 territory. Not in this spec; documented here so scope stays honest.
+Boundary notes: the Learn German Original A2 sequence treats genitive, relative clauses, obwohl/als clauses, and passive recognition as A2 topics, so they are covered here. Konjunktiv II past, full um...zu/damit patterns, and extended reported speech remain B1 territory.
 
 ### Ankommo-aligned additions (A1)
 
@@ -374,13 +380,16 @@ Goethe A1 trainer added 2026-12-04:
 - [x] Capability map approved (CAPABILITY-MAP.md)
 - [x] Spec reviewed and approved by human
 - [x] Success criteria section 2 testable end-to-end at milestone ends
-  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 11 units, 87 lessons)
+  - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 11 units, 88 lessons)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
-  - [x] A2 Unit 1 authored: Beziehungen und Feste, six ready lessons covering celebrations, invitations, gifts, reflexive verbs, weil clauses, and dative verbs
-  - [x] A2 Grammatik Kurs added: 37 lessons from the Learn German Original A2 sequence, with the first four ready (introductions, character traits, adjective endings nominative and accusative)
+  - [x] A2 Unit 1 authored: Beziehungen und Feste, six ready lessons covering celebrations, invitations, gifts, reflexive verbs, weil and da clauses, and dative verbs
+  - [x] A2 Grammatik Kurs complete: 38 ready lessons, including the verb werden, covering the Learn German Original A2 grammar sequence
+  - [x] All 50 Learn German Original A2 concepts map to ready lessons, verified by `content/a2/a2-concepts.test.ts`
+  - [x] A2 thematic units expanded: 11 additional ready lessons in Alltagsgeschichten, Arbeit und Kommunikation, Wohnen und Nachbarn, Einkaufen und Service, Freizeit und Kultur, Lernen und Berufswahl, and Wetter und Natur
+  - [x] A2 inventory: 11 units, 88 lessons, 55 ready, 33 planned, 570 exercises, 636 vocabulary items
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
   - [x] Progress survives reload (verified in browser and by unit tests)
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 244 tests, production build all pass
+  - [x] Final gate: lint, typecheck, 245 tests, production build all pass
