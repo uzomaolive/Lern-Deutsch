@@ -2,7 +2,7 @@
 
 ## Objective
 
-A speaking practice page that goes beyond Ankommo's random-topic generator. The learner picks a level (A1 or A2), draws a topic card, gets a cheat sheet (words, sentence starters, connectors), prepares on a timer, then speaks for one minute. Where Ankommo stops at a timer, this page uses the free browser Web Speech API to **transcribe the learner's speech live**, count which cheat-sheet words and sentence starters they actually used, measure speaking time, and offer a **local recording replay**. No backend, no uploads, no API keys: everything happens in the browser.
+A speaking practice page for free speaking practice. The learner picks a level (A1 or A2), draws a topic card, gets a cheat sheet (words, sentence starters, connectors), prepares on a timer, then speaks for one minute. The page uses the free browser Web Speech API to **transcribe the learner's speech live**, count which cheat-sheet words and sentence starters they actually used, measure speaking time, and offer a **local recording replay**. No backend, no uploads, no API keys: everything happens in the browser.
 
 User stories:
 

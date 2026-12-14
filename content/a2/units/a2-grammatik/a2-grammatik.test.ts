@@ -4,7 +4,7 @@ import { repository } from "../../../index";
 const unit = repository.getUnit("a2", "a2-grammatik")!;
 
 describe("A2 Grammatik Kurs", () => {
-  it("ships the complete Learn German Original A2 grammar sequence", () => {
+  it("ships the complete A2 grammar sequence", () => {
     expect(unit.lessons).toHaveLength(38);
     const ready = unit.lessons.filter((lesson) => lesson.status === "ready");
     expect(ready.map((lesson) => lesson.id)).toEqual([

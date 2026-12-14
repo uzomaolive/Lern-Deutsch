@@ -3,7 +3,7 @@ import { translationForSentence, translationForChunks } from "./translations";
 
 /**
  * Goethe A1 practice exam: 300 questions, one per exercise card, in the
- * Ankommo exercise style. Factories keep the authoring compact: each line
+ * Single-question exercise cards. Factories keep the authoring compact: each line
  * is one exam question with distractors and a rule explanation.
  */
 

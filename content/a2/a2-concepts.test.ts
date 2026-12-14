@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { repository } from "../index";
 
 /**
- * Every concept from the Learn German Original A2 course list must resolve to
- * a ready lesson. Some concepts live in the grammar unit and some in the
- * thematic units, so this map is the single checklist for the full course.
+ * Every concept in the A2 course list must resolve to a ready lesson. Some
+ * concepts live in the grammar unit and some in the thematic units, so this
+ * map is the single checklist for the full course.
  */
 const concepts: [string, string, string][] = [
   ["Introducing yourself", "a2-grammatik", "sich-vorstellen-a2"],
@@ -59,7 +59,7 @@ const concepts: [string, string, string][] = [
   ["Authentic dialogues", "a2-grammatik", "dialoge"],
 ];
 
-describe("Learn German Original A2 concept coverage", () => {
+describe("A2 concept coverage", () => {
   it("maps all fifty concepts to ready lessons", () => {
     expect(concepts).toHaveLength(50);
     for (const [concept, unitId, lessonId] of concepts) {

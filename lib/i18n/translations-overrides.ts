@@ -206,4 +206,6 @@ export const translationOverrides: Record<string, string> = {
   "werden im Präsens": "werden in the present tense",
   "Futur mit werden": "Future with werden",
   "Die wichtigsten Formen": "The most important forms",
+  "A1 Mock Exam: Wohnen und Stadt": "A1 Mock Exam: Housing and city life",
+  "So ist dieser Test aufgebaut": "How this test is structured",
 };

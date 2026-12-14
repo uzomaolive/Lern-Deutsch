@@ -2,7 +2,7 @@
 
 ## Overview
 
-A2 currently has 11 units and 88 lessons: 55 ready and 33 planned. The full Learn German Original A2 concept list (50 concepts) now maps to ready lessons across the A2 Grammatik Kurs and the thematic units. The goal is to finish the remaining thematic lessons and add the Goethe-Zertifikat A2 exam preparation.
+A2 currently has 11 units and 88 lessons: 55 ready and 33 planned. The full 50-concept A2 course now maps to ready lessons across the A2 Grammatik Kurs and the thematic units. The goal is to finish the remaining thematic lessons and add the Goethe-Zertifikat A2 exam preparation.
 
 The A1 course is the quality bar: short explanations, worked examples, tables, vocabulary with audio, and varied exercises with instant feedback.
 
@@ -55,7 +55,7 @@ Gaps to add during the build:
 - [x] Sätze mit weil und da
 - [x] Dativverben
 
-### Phase 1b: A2 Grammatik Kurs (Learn German Original)
+### Phase 1b: A2 Grammatik Kurs
 
 - [x] Sich vorstellen: A2
 - [x] Charaktereigenschaften
@@ -211,4 +211,4 @@ Gaps to add during the build:
 
 ## Definition of done
 
-A2 is complete when all 50 Learn German Original concepts and all remaining thematic lessons are ready, the four exam skills have dedicated trainers, at least ten A2 mock papers exist, and lint, typecheck, tests, build, and route checks pass.
+A2 is complete when all 50 A2 concepts and all remaining thematic lessons are ready, the four exam skills have dedicated trainers, at least ten A2 mock papers exist, and lint, typecheck, tests, build, and route checks pass.

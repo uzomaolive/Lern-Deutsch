@@ -330,11 +330,11 @@ Grammar A2 (must-know list):
 - Reporting and assumptions: Ich finde, dass...; Er sagt, dass...; vermutungen with wahrscheinlich, vielleicht, müssen, können, werden
 - A2 writing and speaking genres: SMS, semi-formal letter, recipe, picture description, holiday report, and planning something together
 
-Boundary notes: the Learn German Original A2 sequence treats genitive, relative clauses, obwohl/als clauses, and passive recognition as A2 topics, so they are covered here. Konjunktiv II past, full um...zu/damit patterns, and extended reported speech remain B1 territory.
+Boundary notes: genitive, relative clauses, obwohl/als clauses, and passive recognition are treated as A2 topics here. Konjunktiv II past, full um...zu/damit patterns, and extended reported speech remain B1 territory.
 
-### Ankommo-aligned additions (A1)
+### Additional A1 lessons
 
-Extra lessons added 2026-09-09 mirroring the chapter set of app.ankommo.de (Goethe/telc-oriented, Germany-life vocabulary), without touching the existing lessons: Nomen und Verben, Bestimmte und unbestimmte Artikel, Ja-Nein-Fragen, Starke Verben, Perfekt mit haben, Perfekt mit sein, Adjektivendungen, Der Dativ (consolidated), Konjunktionen, Wiederholung A1, Goethe-Style A1 Mock Exam, telc-Style A1 Mock Exam.
+Extra lessons added 2026-09-09 cover everyday German-life vocabulary without touching the existing lessons: Nomen und Verben, Bestimmte und unbestimmte Artikel, Ja-Nein-Fragen, Starke Verben, Perfekt mit haben, Perfekt mit sein, Adjektivendungen, Der Dativ (consolidated), Konjunktionen, Wiederholung A1, Goethe-Style A1 Mock Exam, A1 Mock Exam: Wohnen und Stadt.
 
 A1 completeness pass added 2026-12-03:
 - Grammatik Kompakt 3 with five lessons for the A1 items that were only mentioned in passing: reflexive verbs, `was für ein`, verbs with fixed prepositions (`warten auf`, `sich interessieren für`), `dieser/diese/dieses`, and nouns made from verbs.
@@ -383,8 +383,8 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Full A1-A2 syllabus index ships (A1: 18 units, 138 lessons; A2: 11 units, 88 lessons)
   - [x] A1 complete: all ten Goethe themes, the full grammar spine, ten mock papers with reading texts and writing tasks, 30 writing drills, 30 speaking drills, and the complete word list
   - [x] A2 Unit 1 authored: Beziehungen und Feste, six ready lessons covering celebrations, invitations, gifts, reflexive verbs, weil and da clauses, and dative verbs
-  - [x] A2 Grammatik Kurs complete: 38 ready lessons, including the verb werden, covering the Learn German Original A2 grammar sequence
-  - [x] All 50 Learn German Original A2 concepts map to ready lessons, verified by `content/a2/a2-concepts.test.ts`
+  - [x] A2 Grammatik Kurs complete: 38 ready lessons, including the verb werden, covering the full A2 grammar sequence
+  - [x] All 50 A2 course concepts map to ready lessons, verified by `content/a2/a2-concepts.test.ts`
   - [x] A2 thematic units expanded: 11 additional ready lessons in Alltagsgeschichten, Arbeit und Kommunikation, Wohnen und Nachbarn, Einkaufen und Service, Freizeit und Kultur, Lernen und Berufswahl, and Wetter und Natur
   - [x] A2 inventory: 11 units, 88 lessons, 55 ready, 33 planned, 570 exercises, 636 vocabulary items
   - [x] A1 exam prep includes a format and strategy guide, ten complete papers, and focused Hören, Schreiben and Sprechen drills
