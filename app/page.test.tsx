@@ -22,7 +22,7 @@ describe("Home (course map)", () => {
     expect(screen.getAllByText("Kennenlernen").length).toBeGreaterThan(0);
   });
 
-  it("links ready lessons and has no coming-soon shells left", () => {
+  it("links ready lessons and learning tools", () => {
     renderHome();
     expect(
       screen.getByRole("link", { name: /Hallo und Guten Tag/ }),
@@ -31,6 +31,13 @@ describe("Home (course map)", () => {
       "href",
       "/l/a2/wetter-und-natur/wettervorhersage",
     );
+    expect(screen.getByRole("link", { name: /Placement test/i })).toHaveAttribute(
+      "href",
+      "/placement",
+    );
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("/review");
+    expect(hrefs).toContain("/survival");
     expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
   });
 });
