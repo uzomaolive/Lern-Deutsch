@@ -1,265 +1,159 @@
-import type { Level, Lesson, Unit } from "../schema";
+import type { Level, Unit } from "../schema";
 import { beziehungenUndFeste } from "./units/beziehungen-und-feste";
 import { a2Grammatik } from "./units/a2-grammatik";
+import { a2ExamPrep } from "./units/exam-prep";
+import { padLesson } from "./units/lesson-helpers";
+import { perfektVertiefung } from "./units/alltagsgeschichten/perfekt-vertiefung";
+import { perfektMitSein } from "./units/alltagsgeschichten/perfekt-mit-sein";
+import { praeteritumWarHatte } from "./units/alltagsgeschichten/praeteritum-war-hatte";
+import { zeitadverbienVergangenheit } from "./units/alltagsgeschichten/zeitadverbien-vergangenheit";
 import { nebensaetzeDass } from "./units/alltagsgeschichten/nebensaetze-dass";
 import { nebensaetzeWenn } from "./units/alltagsgeschichten/nebensaetze-wenn";
+import { geschichtenErzaehlen } from "./units/alltagsgeschichten/geschichten-erzaehlen";
+import { telefonieren } from "./units/arbeit-und-kommunikation/telefonieren";
+import { termineVerschieben } from "./units/arbeit-und-kommunikation/termine-verschieben";
+import { zeitpraepositionen } from "./units/arbeit-und-kommunikation/zeitpraepositionen";
 import { modalverbenImPraeteritum } from "./units/arbeit-und-kommunikation/modalverben-im-praeteritum";
 import { deshalbUndTrotzdem } from "./units/arbeit-und-kommunikation/deshalb-und-trotzdem";
+import { umziehen } from "./units/wohnen-und-nachbarn/umziehen";
+import { wohnungsanzeigenVerstehen } from "./units/wohnen-und-nachbarn/wohnungsanzeigen-verstehen";
+import { reflexivverbenAlltag } from "./units/wohnen-und-nachbarn/reflexivverben-alltag";
 import { wechselpraepositionen } from "./units/wohnen-und-nachbarn/wechselpraepositionen";
+import { hausregeln } from "./units/wohnen-und-nachbarn/hausregeln";
+import { reklamationen } from "./units/einkaufen-und-service/reklamationen";
+import { dienstleistungen } from "./units/einkaufen-und-service/dienstleistungen";
 import { komparativUndSuperlativ } from "./units/einkaufen-und-service/komparativ-und-superlativ";
+import { adjektivdeklination } from "./units/einkaufen-und-service/adjektivdeklination";
 import { infinitivMitZu } from "./units/einkaufen-und-service/infinitiv-mit-zu";
+import { beimArztVertieft } from "./units/gesundheit-und-termine/beim-arzt-vertieft";
+import { gesundeGewohnheiten } from "./units/gesundheit-und-termine/gesunde-gewohnheiten";
+import { unfaelle } from "./units/gesundheit-und-termine/unfaelle";
+import { modalverbenWiederholung } from "./units/gesundheit-und-termine/modalverben-wiederholung";
+import { reisenPlanen } from "./units/mobilitaet-und-reisen/reisen-planen";
+import { amBahnhof } from "./units/mobilitaet-und-reisen/am-bahnhof";
+import { imHotel } from "./units/mobilitaet-und-reisen/im-hotel";
+import { konjunktivIIWuerde } from "./units/mobilitaet-und-reisen/konjunktiv-ii-wuerde";
+import { futurMitWerden } from "./units/mobilitaet-und-reisen/futur-mit-werden";
+import { medien } from "./units/freizeit-und-kultur/medien";
+import { veranstaltungen } from "./units/freizeit-und-kultur/veranstaltungen";
+import { pronomenManUndEs } from "./units/freizeit-und-kultur/pronomen-man-und-es";
+import { demonstrativDieser } from "./units/freizeit-und-kultur/demonstrativ-dieser";
 import { konjunktivIIBitten } from "./units/freizeit-und-kultur/konjunktiv-ii-bitten";
+import { schulfaecher } from "./units/lernen-und-berufswahl/schulfaecher";
 import { berufswahl } from "./units/lernen-und-berufswahl/berufswahl";
+import { bewerbungBasics } from "./units/lernen-und-berufswahl/bewerbung-basics";
+import { wortstellungVertieft } from "./units/lernen-und-berufswahl/wortstellung-vertieft";
 import { wettervorhersage } from "./units/wetter-und-natur/wettervorhersage";
+import { jahreszeiten } from "./units/wetter-und-natur/jahreszeiten";
+import { umweltBasics } from "./units/wetter-und-natur/umwelt-basics";
 import { alsUndWie } from "./units/wetter-und-natur/als-und-wie";
-import { padLesson } from "./units/lesson-helpers";
-
-function planned(id: string, title: string, summary: string): Lesson {
-  return { id, title, summary, status: "planned", sections: [], vocab: [], exercises: [] };
-}
 
 const units: Unit[] = [
   beziehungenUndFeste,
   a2Grammatik,
-    {
-      id: "alltagsgeschichten",
-      title: "Alltagsgeschichten",
-      theme: "Everyday stories",
-      lessons: [
-        planned(
-          "perfekt-vertiefung",
-          "Das Perfekt (Vertiefung)",
-          "The complete participle system: irregular and mixed verbs.",
-        ),
-        planned(
-          "perfekt-mit-sein",
-          "Perfekt mit sein",
-          "Movement and change of state: Ich bin gefahren, sie ist geblieben.",
-        ),
-        planned(
-          "praeteritum-war-hatte",
-          "Präteritum: war und hatte",
-          "The simple past of sein and haben; erzählen wie früher.",
-        ),
-        planned(
-          "zeitadverbien-vergangenheit",
-          "Gestern, letzte Woche, vor zwei Tagen",
-          "Past time markers and where they sit in the sentence.",
-        ),
-        nebensaetzeDass,
-        nebensaetzeWenn,
-        planned(
-          "geschichten-erzaehlen",
-          "Geschichten erzählen",
-          "Narrating the past: sequencing events in a story.",
-        ),
-      ],
-    },
-    {
-      id: "arbeit-und-kommunikation",
-      title: "Arbeit und Kommunikation",
-      theme: "Work and communication",
-      lessons: [
-        planned(
-          "telefonieren",
-          "Telefonieren",
-          "Phone calls: answering, asking to repeat, leaving messages.",
-        ),
-        planned(
-          "termine-verschieben",
-          "Termine verschieben",
-          "Arranging and changing appointments politely.",
-        ),
-        planned(
-          "zeitpraepositionen",
-          "Zeitpräpositionen: für, seit, vor, nach, bis",
-          "Temporal prepositions and their cases.",
-        ),
-        modalverbenImPraeteritum,
-        deshalbUndTrotzdem,
-      ],
-    },
-    {
-      id: "wohnen-und-nachbarn",
-      title: "Wohnen und Nachbarn",
-      theme: "Living and neighbors",
-      lessons: [
-        planned(
-          "umziehen",
-          "Umziehen",
-          "Moving house: boxes, transport, and new beginnings.",
-        ),
-        planned(
-          "wohnungsanzeigen-verstehen",
-          "Wohnungsanzeigen verstehen",
-          "Decoding ads: Kaltmiete, Nebenkosten, provisionsfrei.",
-        ),
-        planned(
-          "reflexivverben-alltag",
-          "Reflexivverben im Alltag",
-          "sich anziehen, sich waschen; dative reflexive with body parts.",
-        ),
-        wechselpraepositionen,
-        planned(
-          "hausregeln",
-          "Hausregeln",
-          "House rules and neighborly small talk.",
-        ),
-      ],
-    },
-    {
-      id: "einkaufen-und-service",
-      title: "Einkaufen und Service",
-      theme: "Shopping and services",
-      lessons: [
-        planned(
-          "reklamationen",
-          "Reklamationen",
-          "Complaints and returns: Ich möchte das zurückgeben.",
-        ),
-        planned(
-          "dienstleistungen",
-          "Post, Bank, Friseur",
-          "Services: parcels, bank errands, appointments.",
-        ),
-        komparativUndSuperlativ,
-        planned(
-          "adjektivdeklination",
-          "Adjektivdeklination",
-          "Adjective endings after der and ein words in three cases.",
-        ),
-        infinitivMitZu,
-      ],
-    },
-    {
-      id: "gesundheit-und-termine",
-      title: "Gesundheit und Termine",
-      theme: "Health and appointments",
-      lessons: [
-        planned(
-          "beim-arzt-vertieft",
-          "Beim Arzt (Vertiefung)",
-          "Symptoms, advice, and prescriptions in detail.",
-        ),
-        planned(
-          "gesunde-gewohnheiten",
-          "Gesunde Gewohnheiten",
-          "Fitness, food, and daily habits; soll and muss.",
-        ),
-        planned(
-          "unfaelle",
-          "Unfälle",
-          "Accidents and emergencies: Ich habe mir den Arm gebrochen.",
-        ),
-        planned(
-          "modalverben-wiederholung",
-          "Modalverben wiederholen",
-          "All modals across tenses; double infinitive in Perfekt.",
-        ),
-      ],
-    },
-    {
-      id: "mobilitaet-und-reisen",
-      title: "Mobilität und Reisen",
-      theme: "Mobility and travel",
-      lessons: [
-        planned(
-          "reisen-planen",
-          "Reisen planen",
-          "Planning trips: tickets, times, and connections.",
-        ),
-        planned(
-          "am-bahnhof",
-          "Am Bahnhof",
-          "At the station: announcements and asking for help.",
-        ),
-        planned(
-          "im-hotel",
-          "Im Hotel",
-          "Check-in, room requests, and complaints at the hotel.",
-        ),
-        planned(
-          "konjunktiv-ii-wuerde",
-          "Höflich mit würde",
-          "Ich würde gern ... : polite wishes and requests.",
-        ),
-        planned(
-          "futur-mit-werden",
-          "Das Futur: werden + Infinitiv",
-          "Plans and predictions: Ich werde morgen fliegen.",
-        ),
-      ],
-    },
-    {
-      id: "freizeit-und-kultur",
-      title: "Freizeit und Kultur",
-      theme: "Free time and culture",
-      lessons: [
-        planned(
-          "medien",
-          "Medien: Radio, Fernsehen, Internet",
-          "Media vocabulary and opinions: Ich finde, dass ...",
-        ),
-        planned(
-          "veranstaltungen",
-          "Veranstaltungen",
-          "Concerts, cinema, museums: tickets and small talk.",
-        ),
-        planned(
-          "pronomen-man-und-es",
-          "Man und es",
-          "Impersonal subjects: Man spricht Deutsch. Es regnet.",
-        ),
-        planned(
-          "demonstrativ-dieser",
-          "Dieser, diese, dieses",
-          "Pointing things out: dieser instead of der.",
-        ),
-        konjunktivIIBitten,
-      ],
-    },
-    {
-      id: "lernen-und-berufswahl",
-      title: "Lernen und Berufswahl",
-      theme: "Learning and career choice",
-      lessons: [
-        planned(
-          "schulfaecher",
-          "Schulfächer",
-          "School subjects and talking about learning.",
-        ),
-        berufswahl,
-        planned(
-          "bewerbung-basics",
-          "Bewerbung: Lebenslauf",
-          "Resume basics and job applications.",
-        ),
-        planned(
-          "wortstellung-vertieft",
-          "Wortstellung vertieft",
-          "Time, manner, place: where adverbs belong.",
-        ),
-      ],
-    },
-    {
-      id: "wetter-und-natur",
-      title: "Wetter und Natur",
-      theme: "Weather and nature",
-      lessons: [
-        wettervorhersage,
-        planned(
-          "jahreszeiten",
-          "Jahreszeiten",
-          "Seasons and seasonal activities in detail.",
-        ),
-        planned(
-          "umwelt-basics",
-          "Umwelt im Alltag",
-          "Environment basics: recycling, saving energy, nature.",
-        ),
-        alsUndWie,
-      ],
-    },
+  {
+    id: "alltagsgeschichten",
+    title: "Alltagsgeschichten",
+    theme: "Everyday stories",
+    lessons: [
+      perfektVertiefung,
+      perfektMitSein,
+      praeteritumWarHatte,
+      zeitadverbienVergangenheit,
+      nebensaetzeDass,
+      nebensaetzeWenn,
+      geschichtenErzaehlen,
+    ],
+  },
+  {
+    id: "arbeit-und-kommunikation",
+    title: "Arbeit und Kommunikation",
+    theme: "Work and communication",
+    lessons: [
+      telefonieren,
+      termineVerschieben,
+      zeitpraepositionen,
+      modalverbenImPraeteritum,
+      deshalbUndTrotzdem,
+    ],
+  },
+  {
+    id: "wohnen-und-nachbarn",
+    title: "Wohnen und Nachbarn",
+    theme: "Living and neighbors",
+    lessons: [
+      umziehen,
+      wohnungsanzeigenVerstehen,
+      reflexivverbenAlltag,
+      wechselpraepositionen,
+      hausregeln,
+    ],
+  },
+  {
+    id: "einkaufen-und-service",
+    title: "Einkaufen und Service",
+    theme: "Shopping and services",
+    lessons: [
+      reklamationen,
+      dienstleistungen,
+      komparativUndSuperlativ,
+      adjektivdeklination,
+      infinitivMitZu,
+    ],
+  },
+  {
+    id: "gesundheit-und-termine",
+    title: "Gesundheit und Termine",
+    theme: "Health and appointments",
+    lessons: [
+      beimArztVertieft,
+      gesundeGewohnheiten,
+      unfaelle,
+      modalverbenWiederholung,
+    ],
+  },
+  {
+    id: "mobilitaet-und-reisen",
+    title: "Mobilität und Reisen",
+    theme: "Mobility and travel",
+    lessons: [
+      reisenPlanen,
+      amBahnhof,
+      imHotel,
+      konjunktivIIWuerde,
+      futurMitWerden,
+    ],
+  },
+  {
+    id: "freizeit-und-kultur",
+    title: "Freizeit und Kultur",
+    theme: "Free time and culture",
+    lessons: [
+      medien,
+      veranstaltungen,
+      pronomenManUndEs,
+      demonstrativDieser,
+      konjunktivIIBitten,
+    ],
+  },
+  {
+    id: "lernen-und-berufswahl",
+    title: "Lernen und Berufswahl",
+    theme: "Learning and career choice",
+    lessons: [
+      schulfaecher,
+      berufswahl,
+      bewerbungBasics,
+      wortstellungVertieft,
+    ],
+  },
+  {
+    id: "wetter-und-natur",
+    title: "Wetter und Natur",
+    theme: "Weather and nature",
+    lessons: [wettervorhersage, jahreszeiten, umweltBasics, alsUndWie],
+  },
+  a2ExamPrep,
 ];
 
 export const a2: Level = {
@@ -267,7 +161,7 @@ export const a2: Level = {
   title: "A2",
   subtitle: "Elementary",
   description:
-    "The past tense, subordinate clauses, dative verbs, and the prepositions and connectors that make German flow.",
+    "The complete A2 course: past tenses, subordinate clauses, adjectives, prepositions, passive, exam writing, and full exam preparation.",
   units: units.map((unit) => ({
     ...unit,
     lessons: unit.lessons.map((lesson) => padLesson(lesson, 10)),

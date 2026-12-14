@@ -60,6 +60,14 @@ const concepts: [string, string, string][] = [
 ];
 
 describe("A2 concept coverage", () => {
+  it("has no planned lessons left in A2", () => {
+    const level = repository.getLevel("a2");
+    const planned = level?.units.flatMap((unit) =>
+      unit.lessons.filter((lesson) => lesson.status !== "ready"),
+    );
+    expect(planned).toEqual([]);
+  });
+
   it("maps all fifty concepts to ready lessons", () => {
     expect(concepts).toHaveLength(50);
     for (const [concept, unitId, lessonId] of concepts) {
