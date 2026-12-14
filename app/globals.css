@@ -22,8 +22,8 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Dark theme: retint the existing utility palette so every page follows the
-   theme without duplicating every component class. */
+/* Dark theme: retint the utility palette in one place so every page, table,
+   badge, and interactive state follows the theme. */
 .dark {
   color-scheme: dark;
 }
@@ -33,9 +33,14 @@ body {
   color: #f5f5f4;
 }
 
+/* Neutral surfaces and striped table rows */
 .dark .bg-white,
 .dark .bg-white\/95 {
   background-color: #1c1917;
+}
+
+.dark .bg-white\/70 {
+  background-color: #29221c;
 }
 
 .dark .bg-stone-50,
@@ -55,40 +60,57 @@ body {
   background-color: #4d4742;
 }
 
+.dark .bg-stone-400 {
+  background-color: #5b544e;
+}
+
 .dark .bg-stone-800 {
-  background-color: #e7e5e4;
+  background-color: #3f3a36;
 }
 
-.dark .text-stone-900 {
-  color: #f5f5f4;
+.dark .odd\:bg-white:nth-child(odd) {
+  background-color: #1c1917;
 }
 
-.dark .text-stone-800 {
-  color: #e7e5e4;
+.dark .even\:bg-stone-50:nth-child(2n) {
+  background-color: #141210;
 }
 
-.dark .text-stone-700 {
-  color: #d6d3d1;
-}
-
-.dark .text-stone-600 {
-  color: #b8b2ab;
-}
-
-.dark .text-stone-500 {
-  color: #9c958d;
-}
-
-.dark .text-stone-400 {
-  color: #8a837c;
-}
-
-.dark .text-stone-300 {
-  color: #6d6660;
+/* Neutral text and borders */
+.dark .text-stone-50 {
+  color: #fafaf9;
 }
 
 .dark .text-stone-100 {
   color: #f5f5f4;
+}
+
+.dark .text-stone-300 {
+  color: #7a736d;
+}
+
+.dark .text-stone-400 {
+  color: #9a938b;
+}
+
+.dark .text-stone-500 {
+  color: #b3aca4;
+}
+
+.dark .text-stone-600 {
+  color: #c9c2ba;
+}
+
+.dark .text-stone-700 {
+  color: #ddd7d0;
+}
+
+.dark .text-stone-800 {
+  color: #eeeae5;
+}
+
+.dark .text-stone-900 {
+  color: #faf7f2;
 }
 
 .dark .border-stone-200 {
@@ -103,8 +125,21 @@ body {
   border-color: #625b55;
 }
 
+.dark .border-stone-800 {
+  border-color: #a8a29e;
+}
+
+/* Amber accents */
 .dark .bg-amber-50 {
   background-color: #2a1e12;
+}
+
+.dark .bg-amber-50\/50 {
+  background-color: #241a10;
+}
+
+.dark .bg-amber-50\/60 {
+  background-color: #281d11;
 }
 
 .dark .bg-amber-100 {
@@ -115,24 +150,32 @@ body {
   background-color: #573c1d;
 }
 
-.dark .text-amber-950 {
-  color: #fef3c7;
+.dark .text-amber-500 {
+  color: #fbbf24;
 }
 
-.dark .text-amber-900 {
-  color: #fde68a;
-}
-
-.dark .text-amber-800 {
-  color: #fcd34d;
+.dark .text-amber-600 {
+  color: #f59e0b;
 }
 
 .dark .text-amber-700 {
   color: #fbbf24;
 }
 
-.dark .text-amber-600 {
-  color: #f59e0b;
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+
+.dark .text-amber-900 {
+  color: #fde68a;
+}
+
+.dark .text-amber-900\/80 {
+  color: rgba(253, 230, 138, 0.85);
+}
+
+.dark .text-amber-950 {
+  color: #fef3c7;
 }
 
 .dark .border-amber-200 {
@@ -143,10 +186,15 @@ body {
   border-color: #7a5426;
 }
 
+.dark .border-amber-400 {
+  border-color: #a16207;
+}
+
 .dark .border-amber-600 {
   border-color: #d97706;
 }
 
+/* Emerald success states */
 .dark .bg-emerald-50 {
   background-color: #10231c;
 }
@@ -155,20 +203,32 @@ body {
   background-color: #14352a;
 }
 
-.dark .text-emerald-950 {
-  color: #d1fae5;
+.dark .text-emerald-500 {
+  color: #34d399;
 }
 
-.dark .text-emerald-900 {
-  color: #a7f3d0;
-}
-
-.dark .text-emerald-800 {
-  color: #86efac;
+.dark .text-emerald-600 {
+  color: #6ee7b7;
 }
 
 .dark .text-emerald-700 {
-  color: #6ee7b7;
+  color: #86efac;
+}
+
+.dark .text-emerald-700\/90 {
+  color: rgba(134, 239, 172, 0.9);
+}
+
+.dark .text-emerald-800 {
+  color: #a7f3d0;
+}
+
+.dark .text-emerald-900 {
+  color: #d1fae5;
+}
+
+.dark .text-emerald-950 {
+  color: #ecfdf5;
 }
 
 .dark .border-emerald-200 {
@@ -179,6 +239,15 @@ body {
   border-color: #2d6a50;
 }
 
+.dark .border-emerald-400 {
+  border-color: #34d399;
+}
+
+.dark .border-emerald-600 {
+  border-color: #059669;
+}
+
+/* Rose and red error states */
 .dark .bg-rose-50 {
   background-color: #2a1518;
 }
@@ -187,32 +256,44 @@ body {
   background-color: #3a1a20;
 }
 
-.dark .text-rose-950 {
-  color: #ffe4e6;
+.dark .text-rose-400 {
+  color: #fb7185;
 }
 
-.dark .text-rose-900 {
-  color: #fecdd3;
-}
-
-.dark .text-rose-800 {
-  color: #fda4af;
+.dark .text-rose-600 {
+  color: #f87171;
 }
 
 .dark .text-rose-700 {
-  color: #fb7185;
+  color: #fda4af;
+}
+
+.dark .text-rose-800 {
+  color: #fecdd3;
+}
+
+.dark .text-rose-800\/80 {
+  color: rgba(254, 205, 211, 0.85);
+}
+
+.dark .text-rose-900 {
+  color: #ffe4e6;
+}
+
+.dark .text-rose-950 {
+  color: #fff1f2;
+}
+
+.dark .border-rose-200 {
+  border-color: #4a2028;
 }
 
 .dark .border-rose-300 {
   border-color: #6b2a35;
 }
 
-.dark .bg-blue-50 {
-  background-color: #142033;
-}
-
-.dark .text-blue-900 {
-  color: #bfdbfe;
+.dark .border-rose-400 {
+  border-color: #9f1239;
 }
 
 .dark .bg-red-50 {
@@ -223,8 +304,147 @@ body {
   color: #fecaca;
 }
 
+.dark .border-red-300 {
+  border-color: #6b2a2a;
+}
+
+/* Part-of-speech and category colors */
+.dark .bg-blue-50 {
+  background-color: #142033;
+}
+
+.dark .text-blue-900 {
+  color: #bfdbfe;
+}
+
+.dark .border-blue-300 {
+  border-color: #1e3a5f;
+}
+
+.dark .bg-cyan-50 {
+  background-color: #102026;
+}
+
+.dark .text-cyan-900 {
+  color: #a5f3fc;
+}
+
+.dark .border-cyan-300 {
+  border-color: #164e63;
+}
+
+.dark .bg-violet-50 {
+  background-color: #221a35;
+}
+
+.dark .text-violet-900 {
+  color: #ddd6fe;
+}
+
+.dark .border-violet-300 {
+  border-color: #4c3a7a;
+}
+
+.dark .bg-orange-50 {
+  background-color: #2b1c12;
+}
+
+.dark .text-orange-900 {
+  color: #fed7aa;
+}
+
+.dark .border-orange-300 {
+  border-color: #7c4a1e;
+}
+
+.dark .bg-fuchsia-50 {
+  background-color: #2b1730;
+}
+
+.dark .text-fuchsia-900 {
+  color: #f5d0fe;
+}
+
+.dark .border-fuchsia-300 {
+  border-color: #6b2a75;
+}
+
+.dark .bg-lime-50 {
+  background-color: #1b2412;
+}
+
+.dark .text-lime-900 {
+  color: #d9f99d;
+}
+
+.dark .border-lime-300 {
+  border-color: #3f6212;
+}
+
+/* Gradient cards */
+.dark .from-amber-50 {
+  --tw-gradient-from: #2a1e12;
+}
+
+.dark .to-orange-50 {
+  --tw-gradient-to: #2b1a10;
+}
+
+.dark .from-amber-200 {
+  --tw-gradient-from: #573c1d;
+}
+
+.dark .to-orange-100 {
+  --tw-gradient-to: #3a2414;
+}
+
+.dark .from-blue-200 {
+  --tw-gradient-from: #1e3a5f;
+}
+
+.dark .to-indigo-100 {
+  --tw-gradient-to: #25244d;
+}
+
+.dark .from-emerald-200 {
+  --tw-gradient-from: #1e4d3b;
+}
+
+.dark .to-teal-100 {
+  --tw-gradient-to: #123a3a;
+}
+
+.dark .from-sky-200 {
+  --tw-gradient-from: #1e4a63;
+}
+
+.dark .to-blue-100 {
+  --tw-gradient-to: #1a2e4d;
+}
+
+.dark .from-rose-200 {
+  --tw-gradient-from: #5a2730;
+}
+
+.dark .to-pink-100 {
+  --tw-gradient-to: #4a2038;
+}
+
+.dark .from-violet-200 {
+  --tw-gradient-from: #3b2a5f;
+}
+
+.dark .to-purple-100 {
+  --tw-gradient-to: #33205a;
+}
+
+/* Hover, group-hover, disabled, and placeholder states */
 .dark .hover\:bg-amber-50:hover {
   background-color: #2a1e12;
+}
+
+.dark .hover\:bg-amber-100:hover {
+  background-color: #3a2a18;
 }
 
 .dark .hover\:bg-stone-50:hover,
@@ -232,9 +452,93 @@ body {
   background-color: #292524;
 }
 
-.dark .hover\:text-amber-900:hover,
-.dark .hover\:text-amber-700:hover {
+.dark .hover\:bg-stone-200:hover {
+  background-color: #3a3633;
+}
+
+.dark .hover\:bg-rose-50:hover {
+  background-color: #2a1518;
+}
+
+.dark .hover\:bg-rose-100:hover {
+  background-color: #3a1a20;
+}
+
+.dark .hover\:bg-emerald-100:hover {
+  background-color: #14352a;
+}
+
+.dark .hover\:text-amber-600:hover,
+.dark .hover\:text-amber-700:hover,
+.dark .hover\:text-amber-800:hover,
+.dark .hover\:text-amber-900:hover {
   color: #fcd34d;
+}
+
+.dark .hover\:text-amber-950:hover {
+  color: #fef3c7;
+}
+
+.dark .hover\:text-stone-700:hover,
+.dark .hover\:text-stone-900:hover {
+  color: #faf7f2;
+}
+
+.dark .group:hover .group-hover\:text-amber-800 {
+  color: #fcd34d;
+}
+
+.dark .disabled\:bg-stone-200:disabled {
+  background-color: #3a3633;
+}
+
+.dark .disabled\:bg-stone-300:disabled {
+  background-color: #4d4742;
+}
+
+.dark .disabled\:text-stone-500:disabled {
+  color: #b3aca4;
+}
+
+.dark .placeholder\:text-stone-400::placeholder {
+  color: #9a938b;
+}
+
+.dark .disabled\:hover\:border-stone-300:disabled:hover {
+  border-color: #4a4440;
+}
+
+.dark .disabled\:hover\:text-stone-700:disabled:hover {
+  color: #ddd7d0;
+}
+
+/* Contrast refinements for colored buttons and links */
+.dark .bg-emerald-600 {
+  background-color: #047857;
+}
+
+.dark .hover\:bg-emerald-500:hover {
+  background-color: #047857;
+}
+
+.dark .hover\:bg-emerald-800:hover {
+  background-color: #065f46;
+}
+
+.dark .bg-rose-600 {
+  background-color: #be123c;
+}
+
+.dark .bg-amber-600.text-white {
+  background-color: #b45309;
+}
+
+.dark .hover\:bg-amber-700:hover {
+  background-color: #b45309;
+}
+
+.dark .text-stone-950.hover\:bg-amber-700:hover {
+  background-color: #f59e0b;
 }
 
 .dark input,
