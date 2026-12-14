@@ -115,6 +115,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Culture
               </Link>
               <Link
+                href="/facts"
+                className="text-sm text-stone-600 hover:text-stone-900"
+              >
+                Facts
+              </Link>
+              <Link
                 href="/"
                 className="text-sm text-stone-600 hover:text-stone-900"
               >

@@ -27,6 +27,7 @@ User stories:
 - `/vocabulary` turns the A1 word list into 37 test batches of 30 words, with English to German and German to English multiple choice, example sentences after answering, and keyboard shortcuts.
 - `/vocabulary/a2` turns the A2 course vocabulary into batches of 30 words with the same two directions and keyboard flow.
 - `/culture` is a Landeskunde reference: Germany at a glance, all 16 federal states, the nine neighbours, German-speaking countries, language facts, everyday culture, and a 20-question interactive quiz.
+- `/facts` is a Did You Know reference with bilingual facts about the German language, Germany, everyday culture, and learning German.
 - German unit titles, lesson titles, and section headings show an English gloss in brackets, while German grammar terms and example forms stay intact.
 - `/exam/a2` is a Goethe A2 trainer: readiness across all four skills, ten complete mock papers of 40 to 50 exercises each, timed reading and listening tests, a writing lab, and a three-part speaking simulation.
 - `/placement` is a 24-question placement test across A1 and A2 with bilingual explanations and a saved recommendation.
@@ -71,6 +72,7 @@ german-app/
 │   │                          writing labs, three-part speaking simulations
 │   ├── vocabulary/          → A1 and A2 vocabulary tests in batches of 30
 │   ├── culture/             → Landeskunde: Germany, neighbours, language, quiz
+│   ├── facts/               → Did You Know facts with bilingual explanations
 │   ├── placement/           → Level placement test with bilingual explanations
 │   ├── search/              → Site-wide lesson, vocabulary, and grammar search
 │   ├── review/              → Spaced vocabulary review and word bank
@@ -434,5 +436,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 335 tests, production build (459 pages), and route crawl (313 routes) pass
+  - [x] Final gate: lint, typecheck, 339 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz

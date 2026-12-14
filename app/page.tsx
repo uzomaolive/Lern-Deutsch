@@ -77,6 +77,7 @@ export default function Home() {
             ["/survival", "Survival phrases", "Everyday situations and dialogues"],
             ["/sentence-construction", "Sentence construction", "Build and analyse German sentences"],
             ["/search", "Search", "Find lessons, words, and grammar topics"],
+            ["/facts", "Did you know?", "Quick facts about German, Germany, and culture"],
           ].map(([href, title, blurb]) => (
             <Link
               key={href}

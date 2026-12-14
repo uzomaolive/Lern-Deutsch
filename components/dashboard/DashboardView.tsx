@@ -250,6 +250,7 @@ export function DashboardView({ levels }: DashboardViewProps) {
             ["/survival", "Survival phrases"],
             ["/sentence-construction", "Sentence construction"],
             ["/search", "Search"],
+            ["/facts", "Did you know facts"],
             ["/exam", "A1 exam"],
             ["/exam/a2", "A2 exam"],
           ].map(([href, label]) => (
