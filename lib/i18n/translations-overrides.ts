@@ -388,4 +388,33 @@ export const translationOverrides: Record<string, string> = {
   "Natürlich reagieren": "Reacting naturally",
   "Perfekt in Gesprächen": "Perfekt in conversations",
   "Einladungen, Zusagen und Absagen": "Invitations, acceptances, and declines",
+  "Was ist ein Nomen? Menschen, Tiere, Dinge, Orte und Gefühle":
+    "What is a noun? People, animals, things, places, and feelings",
+  "Die Großschreibung: Nomen schreibt man groß":
+    "Capitalization: nouns start with a capital letter",
+  "Der, die, das: das grammatische Geschlecht": "der, die, das: grammatical gender",
+  "Negationsartikel: kein, keine, keinen": "Negative articles: kein, keine, keinen",
+  "Singular und Plural: die fünf Muster": "Singular and plural: the five patterns",
+  "Umlaute: ä, ö und ü aussprechen": "Umlauts: pronouncing ä, ö, and ü",
+  "Die vier Fälle: Überblick": "The four cases: overview",
+  "Nominativ: Wer oder was?": "Nominative: who or what?",
+  "Akkusativ: Wen oder was?": "Accusative: whom or what?",
+  "Dativ: Wem?": "Dative: to whom?",
+  "Genitiv: Wessen? (Genitiv erkennen)": "Genitive: whose? (recognising the genitive)",
+  "Infinitive, Stamm und Endung": "Infinitive, stem, and ending",
+  "Personalpronomen: ich, du, er, sie, es, wir, ihr, sie, Sie":
+    "Personal pronouns: ich, du, er, sie, es, wir, ihr, sie, Sie",
+  "Starke Verben: Vokalwechsel": "Strong verbs: vowel changes",
+  "Modalverben 1: können, müssen und dürfen": "Modal verbs 1: können, müssen, and dürfen",
+  "Modalverben 2: sollen, wollen und möchten": "Modal verbs 2: sollen, wollen, and möchten",
+  "Verben mit Akkusativ, Dativ und beiden": "Verbs with accusative, dative, and both",
+  "Trennbare Verben: der Präfix wandert ans Ende":
+    "Separable verbs: the prefix moves to the end",
+  "Wortstellung: das Verb an Position 2": "Word order: the verb in position 2",
+  "Fragen und Imperativ: Verb am Anfang": "Questions and imperative: verb at the start",
+  "Nomen und Verben im Alltag verbinden": "Connecting nouns and verbs in everyday life",
+  "Alltagsausdrücke: Hunger, Es geht, Es gibt":
+    "Everyday expressions: Hunger, Es geht, Es gibt",
+  "Schnelle Wiederholung: das Wichtigste auf einen Blick":
+    "Quick revision: the essentials at a glance",
 };
