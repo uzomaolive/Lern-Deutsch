@@ -150,6 +150,20 @@ describe("fill-blank", () => {
       values: ["fuer", "dich"],
     });
   });
+
+  it("accepts ss for ß and shows the keyboard tip", async () => {
+    const onResult = host({
+      ...fillBlank,
+      sentence: "Die ___ ist lang.",
+      blanks: [{ answers: ["Straße"], hint: "street" }],
+    });
+    expect(
+      screen.getByText(/type ss for ß, and ae, oe, ue/i),
+    ).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox"), "Strasse");
+    await userEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(onResult).toHaveBeenCalledWith(100, { values: ["Strasse"] });
+  });
 });
 
 describe("matching", () => {
