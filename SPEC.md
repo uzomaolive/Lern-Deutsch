@@ -393,12 +393,17 @@ Learning experience expansion added 2026-12-14:
 - Additional practice units: A1 Meisterklasse and A2 Vertiefung, each with sixteen exercises per lesson.
 - Feedback banners display bilingual English and German explanations when an exercise provides both.
 
-A1 Nomen und Verben mastery rewrite added 2026-12-21:
-- Rebuilt `/l/a1/kennenlernen/nomen-und-verben` from a compact reference into a beginner-friendly mastery lesson: 28 sections, 41 vocabulary items, and 77 interactive exercises.
+A1 Kennenlernen mastery expansion added 2026-12-21:
+- Rebuilt five foundation lessons into beginner-friendly mastery paths: `/l/a1/kennenlernen/nomen-und-verben`, `/l/a1/kennenlernen/hallo-und-guten-tag`, `/l/a1/kennenlernen/alphabet-und-aussprache`, `/l/a1/kennenlernen/artikel`, and `/l/a1/kennenlernen/sein-und-haben`.
+- Together they add 118 sections, 281 vocabulary items, and 377 interactive exercises covering all seven exercise types.
 - Noun coverage starts with plain-English definitions and everyday categories, then capitalization, gender, article types, `kein`, five plural patterns, umlauts, all four cases, and common mistakes.
 - Verb coverage explains what verbs do, infinitives and stems, personal pronouns, regular conjugation, `sein` and `haben`, strong verbs, each modal verb separately, accusative and dative verbs, separable verbs, word order, questions, and the imperative.
+- Greeting coverage teaches formal and informal greetings, time-of-day and regional forms, introductions, small talk, farewells, polite phrases, phone and email register, and matching replies.
+- Alphabet and pronunciation coverage teaches letter names, spelling aloud, umlauts and `ß`, vowel length, diphthongs, `ch`, `sch`, `sp`/`st`, `r`, final devoicing, stress, sentence melody, and practical spelling.
+- Article coverage teaches definite, indefinite, and negative articles, gender clues, nominative and accusative, dative, genitive recognition, prepositions, contractions, and articles with countries and time expressions.
+- `sein` and `haben` coverage teaches both full present paradigms, every core use, nominative and accusative, negation, questions, `es gibt`, `Ich habe Hunger` versus `Ich bin hungrig`, dative expressions, Perfekt helpers, and everyday dialogues.
 - Every grammar topic follows explanation, rule, examples, sentence breakdown, common mistakes, practice, and a quick revision summary.
-- Exercises include a gender game, conjugation drills, sentence construction, listening, writing, flashcards, practical scenarios, and a final test. Every auto-graded, matching, and writing task carries bilingual English and German feedback.
+- Exercises include gender games, conjugation drills, sentence construction, listening, writing, flashcards, practical scenarios, and final tests. Every auto-graded, matching, and writing task carries bilingual English and German feedback.
 
 A2 completeness pass added 2026-12-14:
 - All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
@@ -443,5 +448,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 354 tests, production build (460 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 387 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz
