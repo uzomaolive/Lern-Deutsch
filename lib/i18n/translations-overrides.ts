@@ -496,4 +496,50 @@ export const translationOverrides: Record<string, string> = {
     "Accusative: whom or what? (the direct object)",
   "Dativ: Wem? (der Empfänger)": "Dative: to whom? (the receiver)",
   "Genitiv: Wessen? (Besitz erkennen)": "Genitive: whose? (recognising possession)",
+  "Teil 1: Nomen erkennen": "Part 1: Recognising nouns",
+  "Teil 2: Artikel und Plural": "Part 2: Articles and plural",
+  "Teil 3: Die vier Fälle": "Part 3: The four cases",
+  "Teil 4: Verben erkennen und konjugieren":
+    "Part 4: Recognising and conjugating verbs",
+  "Teil 5: sein, haben und Modalverben":
+    "Part 5: sein, haben, and modal verbs",
+  "Teil 6: Objekte, trennbare Verben und Satzbau":
+    "Part 6: Objects, separable verbs, and sentence structure",
+  "Teil 7: Alltag, Fehler und Wiederholung":
+    "Part 7: Everyday life, mistakes, and revision",
+  "Teil 1: Begrüßen und anreden": "Part 1: Greeting and addressing people",
+  "Teil 2: Sich vorstellen und höflich fragen":
+    "Part 2: Introducing yourself and asking politely",
+  "Teil 3: Smalltalk und Abschiede": "Part 3: Small talk and farewells",
+  "Teil 4: Telefon, Glückwünsche und Antworten":
+    "Part 4: Phone, wishes, and replies",
+  "Teil 5: Dialoge, Regeln und Abschlusstest":
+    "Part 5: Dialogues, rules, and final test",
+  "Teil 1: Alphabet, Umlaute und Vokallänge":
+    "Part 1: Alphabet, umlauts, and vowel length",
+  "Teil 2: Vokale und Diphthonge": "Part 2: Vowels and diphthongs",
+  "Teil 3: Konsonanten und besondere Laute":
+    "Part 3: Consonants and special sounds",
+  "Teil 4: Wortakzent, Satzmelodie und Buchstabieren":
+    "Part 4: Word stress, sentence melody, and spelling",
+  "Teil 5: Lesen, Alltag und Wiederholung":
+    "Part 5: Reading, everyday life, and revision",
+  "Teil 1: Artikel und Geschlecht": "Part 1: Articles and gender",
+  "Teil 2: Unbestimmt, Plural und Negation":
+    "Part 2: Indefinite, plural, and negation",
+  "Teil 3: Artikel in den vier Fällen":
+    "Part 3: Articles in all four cases",
+  "Teil 4: Präpositionen und Alltag":
+    "Part 4: Prepositions and everyday life",
+  "Teil 5: Fehler, Wiederholung und Abschlusstest":
+    "Part 5: Mistakes, revision, and final test",
+  "Teil 1: Die Grundformen": "Part 1: The basic forms",
+  "Teil 2: sein und haben im Alltag":
+    "Part 2: sein and haben in everyday life",
+  "Teil 3: Artikel, Negation und Fragen":
+    "Part 3: Articles, negation, and questions",
+  "Teil 4: Weitere Ausdrücke und Perfekt":
+    "Part 4: More expressions and Perfekt",
+  "Teil 5: Dialoge, Fehler und Wiederholung":
+    "Part 5: Dialogues, mistakes, and revision",
 };
