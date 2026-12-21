@@ -369,196 +369,682 @@ export const nomenUndVerben: Lesson = {
       ],
     },
     {
-      heading: "Die vier Fälle: Überblick",
+      heading: "Die vier Fälle: Rollen im Satz",
       blocks: [
         {
-          type: "paragraph",
-          text: "A case is the job a noun does in a sentence. German has four cases: nominative, accusative, dative, and genitive. The article changes to show the job. Think of it like this: the nominative is the subject, the accusative is the direct object, the dative is the receiver, and the genitive shows possession or belonging.",
+          "type": "paragraph",
+          "text": "A case is the job a noun does in a sentence. English shows these jobs mostly through word order: The man sees the dog and The dog sees the man are different scenes because the words swap places. German can move words around, so it changes the article in front of the noun instead. The article is like a badge that tells you the noun's job. German has four cases: nominative, accusative, dative, and genitive."
         },
         {
-          type: "table",
-          caption: "The four cases at a glance",
-          head: ["Case", "Question", "Job", "Example"],
-          rows: [
-            ["Nominativ", "Wer oder was?", "subject, who does it", "Der Mann schläft."],
-            ["Akkusativ", "Wen oder was?", "direct object, who or what is acted on", "Ich sehe den Mann."],
-            ["Dativ", "Wem?", "indirect object, receiver", "Ich gebe dem Mann ein Buch."],
-            ["Genitiv", "Wessen?", "possession or belonging", "die Tasche des Mannes"],
+          "type": "paragraph",
+          "text": "Think of a sentence as a small scene. In Der Mann gibt dem Kind einen Apfel, three nouns have three different jobs. Der Mann is the giver and the subject (nominative). Dem Kind is the receiver (dative). Einen Apfel is the thing being given and the direct object (accusative). Look at the labels before you read the tables."
+        },
+        {
+          "type": "table",
+          "caption": "One sentence, three cases",
+          "head": [
+            "Part of the sentence",
+            "Question",
+            "Job in the scene",
+            "Case"
           ],
+          "rows": [
+            [
+              "Der Mann",
+              "Wer gibt den Apfel?",
+              "giver / subject",
+              "Nominativ"
+            ],
+            [
+              "dem Kind",
+              "Wem gibt er den Apfel?",
+              "receiver",
+              "Dativ"
+            ],
+            [
+              "einen Apfel",
+              "Was gibt er?",
+              "thing being given / direct object",
+              "Akkusativ"
+            ]
+          ]
         },
         {
-          type: "table",
-          caption: "Definite articles across the cases",
-          head: ["Case", "Masculine", "Feminine", "Neuter", "Plural"],
-          rows: [
-            ["Nominative", "der", "die", "das", "die"],
-            ["Accusative", "den", "die", "das", "die"],
-            ["Dative", "dem", "der", "dem", "den (+n)"],
-            ["Genitive", "des (+s/-es)", "der", "des (+s/-es)", "der"],
+          "type": "gloss",
+          "de": "Der Mann gibt dem Kind einen Apfel.",
+          "en": "The man gives the child an apple.",
+          "words": [
+            {
+              "word": "Der",
+              "pos": "Artikel",
+              "en": "the",
+              "detail": "Definite article, masculine nominative; signals the subject"
+            },
+            {
+              "word": "Mann",
+              "pos": "Nomen",
+              "en": "man",
+              "detail": "Noun, masculine; the giver and subject"
+            },
+            {
+              "word": "gibt",
+              "pos": "Verb",
+              "en": "gives",
+              "detail": "Conjugated verb in position 2; describes the action"
+            },
+            {
+              "word": "dem",
+              "pos": "Artikel",
+              "en": "the",
+              "detail": "Definite article, neuter dative; signals the receiver"
+            },
+            {
+              "word": "Kind",
+              "pos": "Nomen",
+              "en": "child",
+              "detail": "Noun, neuter; the receiver"
+            },
+            {
+              "word": "einen",
+              "pos": "Artikel",
+              "en": "a",
+              "detail": "Indefinite article, masculine accusative; signals the direct object"
+            },
+            {
+              "word": "Apfel",
+              "pos": "Nomen",
+              "en": "apple",
+              "detail": "Noun, masculine; the thing being given"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "The same nouns in all four cases",
+          "head": [
+            "Case",
+            "Masculine",
+            "Feminine",
+            "Neuter",
+            "Plural"
           ],
+          "rows": [
+            [
+              "Nominativ (subject)",
+              "der Mann",
+              "die Frau",
+              "das Kind",
+              "die Kinder"
+            ],
+            [
+              "Akkusativ (direct object)",
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "die Kinder"
+            ],
+            [
+              "Dativ (receiver)",
+              "dem Mann",
+              "der Frau",
+              "dem Kind",
+              "den Kindern"
+            ],
+            [
+              "Genitiv (owner)",
+              "des Mannes",
+              "der Frau",
+              "des Kindes",
+              "der Kinder"
+            ]
+          ]
         },
         {
-          type: "tip",
-          text: "For A1 you need the nominative, accusative, and dative actively. The genitive is introduced here for recognition. In spoken German, possession is often expressed with von + dative: das Auto von Anna.",
+          "type": "paragraph",
+          "text": "Read the table by row. In the accusative, only the masculine article changes: der becomes den. In the dative, every gender changes: der, die, das, die become dem, der, dem, den. In the genitive, masculine and neuter nouns add -s or -es. Feminine, neuter, and plural often look the same in the nominative and accusative. When that happens, use the verb and the meaning to find the job."
+        },
+        {
+          "type": "table",
+          "caption": "Four steps to find the case",
+          "head": [
+            "Step",
+            "Question to ask",
+            "What you find"
+          ],
+          "rows": [
+            [
+              "1. Find the verb",
+              "Where is the conjugated verb?",
+              "The verb shows the action and helps you find the other parts."
+            ],
+            [
+              "2. Find the subject",
+              "Wer oder was + verb?",
+              "The subject is nominative."
+            ],
+            [
+              "3. Find the direct object",
+              "Wen oder was + verb?",
+              "The direct object is accusative."
+            ],
+            [
+              "4. Find the receiver",
+              "Wem + verb?",
+              "The receiver is dative."
+            ],
+            [
+              "Check the owner",
+              "Wessen?",
+              "The owner is genitive; at A1 you mainly recognise it."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "de": "Der Hund beißt den Mann. Den Hund beißt der Mann.",
+          "en": "The dog bites the man. The man bites the dog."
+        },
+        {
+          "type": "paragraph",
+          "text": "The two sentences use exactly the same words, but the articles tell you who bites and who is bitten. In the second sentence, den Hund is still the direct object and der Mann is still the subject, even though den Hund comes first. German can move the subject behind the verb, but the case stays the same."
+        },
+        {
+          "type": "tip",
+          "text": "Do not rely on English word order. Find the verb, ask the question, and read the article. If two nouns could both be the subject, the article decides which one is nominative and which one is accusative."
         },
       ],
     },
     {
-      heading: "Nominativ: Wer oder was?",
+      heading: "Nominativ: Wer oder was? (das Subjekt)",
       blocks: [
         {
-          type: "paragraph",
-          text: "The nominative is the basic form of the noun. It is the subject: the person or thing that does the action or is described. Ask Wer oder was? (who or what?). The verb agrees with the nominative subject: Der Mann schläft. Die Frau arbeitet. Das Kind spielt. Die Kinder spielen.",
+          "type": "paragraph",
+          "text": "The nominative is the case of the subject. The subject is the person or thing that does the action, or the person or thing that is described. Ask Wer oder was? with the verb: Wer schläft? Der Mann. Was ist rot? Der Apfel. The subject also controls the verb ending: Der Mann schläft (singular), Die Männer schlafen (plural)."
         },
         {
-          type: "table",
-          caption: "Articles in the nominative",
-          head: ["Gender", "Definite", "Indefinite", "Negative", "Example"],
-          rows: [
-            ["Masculine", "der", "ein", "kein", "Der Mann ist nett."],
-            ["Feminine", "die", "eine", "keine", "Die Frau ist nett."],
-            ["Neuter", "das", "ein", "kein", "Das Kind ist nett."],
-            ["Plural", "die", "no indefinite", "keine", "Die Kinder spielen."],
+          "type": "table",
+          "caption": "Articles in the nominative",
+          "head": [
+            "Gender",
+            "Definite",
+            "Indefinite",
+            "Negative",
+            "Example"
           ],
+          "rows": [
+            [
+              "Masculine",
+              "der",
+              "ein",
+              "kein",
+              "Der Mann ist nett."
+            ],
+            [
+              "Feminine",
+              "die",
+              "eine",
+              "keine",
+              "Die Frau ist nett."
+            ],
+            [
+              "Neuter",
+              "das",
+              "ein",
+              "kein",
+              "Das Kind ist nett."
+            ],
+            [
+              "Plural",
+              "die",
+              "no indefinite",
+              "keine",
+              "Die Kinder spielen."
+            ]
+          ]
         },
         {
-          type: "example",
-          de: "Der Mann schläft. Die Frau arbeitet. Das Kind spielt. Die Katze trinkt Milch. Der Apfel ist rot.",
-          en: "The man is sleeping. The woman is working. The child is playing. The cat is drinking milk. The apple is red.",
+          "type": "example",
+          "de": "Der Mann schläft. Die Frau arbeitet. Das Kind spielt. Die Katze trinkt Milch. Der Apfel ist rot. Die Kinder spielen im Garten.",
+          "en": "The man is sleeping. The woman is working. The child is playing. The cat is drinking milk. The apple is red. The children are playing in the garden."
         },
         {
-          type: "gloss",
-          de: "Die Frau trinkt Kaffee.",
-          en: "The woman is drinking coffee.",
-          words: [
-            { word: "Die", pos: "Artikel", en: "the", detail: "Definite article, feminine nominative" },
-            { word: "Frau", pos: "Nomen", en: "woman", detail: "Noun, feminine, subject" },
-            { word: "trinkt", pos: "Verb", en: "drinks", detail: "Verb in position 2" },
-            { word: "Kaffee", pos: "Nomen", en: "coffee", detail: "Noun, masculine, direct object" },
+          "type": "table",
+          "caption": "The subject is not always first",
+          "head": [
+            "Sentence",
+            "Question",
+            "Subject (nominative)",
+            "Why"
           ],
+          "rows": [
+            [
+              "Der Bus kommt heute.",
+              "Wer kommt?",
+              "der Bus",
+              "The subject is first."
+            ],
+            [
+              "Heute kommt der Bus.",
+              "Wer kommt?",
+              "der Bus",
+              "Heute is position 1, the verb is position 2, and the subject comes after the verb."
+            ],
+            [
+              "Im Garten spielen die Kinder.",
+              "Wer spielt?",
+              "die Kinder",
+              "The subject comes after the verb; spielen is plural."
+            ],
+            [
+              "Die Kinder spielen im Garten.",
+              "Wer spielt?",
+              "die Kinder",
+              "The subject is first and the verb still agrees."
+            ]
+          ]
         },
         {
-          type: "tip",
-          text: "Find the verb and ask Wer oder was? before it. In Der Hund bellt (The dog barks), the dog is the subject, so der Hund is nominative.",
+          "type": "paragraph",
+          "text": "German statements keep the conjugated verb in position 2. Position 1 can be the subject or another idea such as a time or place. If another idea comes first, the subject moves behind the verb, but its case does not change. Heute kommt der Bus still has der Bus in the nominative because der Bus is the subject."
+        },
+        {
+          "type": "gloss",
+          "de": "Die Frau trinkt Kaffee.",
+          "en": "The woman is drinking coffee.",
+          "words": [
+            {
+              "word": "Die",
+              "pos": "Artikel",
+              "en": "the",
+              "detail": "Definite article, feminine nominative"
+            },
+            {
+              "word": "Frau",
+              "pos": "Nomen",
+              "en": "woman",
+              "detail": "Noun, feminine, subject"
+            },
+            {
+              "word": "trinkt",
+              "pos": "Verb",
+              "en": "drinks",
+              "detail": "Verb in position 2"
+            },
+            {
+              "word": "Kaffee",
+              "pos": "Nomen",
+              "en": "coffee",
+              "detail": "Noun, masculine, direct object; the article is left out in this short sentence"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "First find the verb, then ask Wer oder was? + verb. The answer is the nominative subject. Check the verb ending too: singular verbs often end in -t, plural verbs in -en."
         },
       ],
     },
     {
-      heading: "Akkusativ: Wen oder was?",
+      heading: "Akkusativ: Wen oder was? (das direkte Objekt)",
       blocks: [
         {
-          type: "paragraph",
-          text: "The accusative is the direct object. It answers Wen oder was? (whom or what?). The subject does something to the accusative object: Ich sehe den Mann. (I see the man.) Ich kaufe einen Apfel. (I buy an apple.) Only the masculine article changes visibly in the accusative: der becomes den, ein becomes einen, kein becomes keinen. Feminine, neuter, and plural stay the same as in the nominative.",
+          "type": "paragraph",
+          "text": "The accusative is the case of the direct object. The direct object is the person or thing that receives the action directly. Ask Wen oder was? after the verb. In Ich sehe den Mann, I see whom? den Mann. In Ich kaufe einen Apfel, I buy what? einen Apfel. English does not change the article for this job, so German learners must train their eye to watch der, ein, and kein when the noun is masculine."
         },
         {
-          type: "table",
-          caption: "Articles in the accusative",
-          head: ["Gender", "Definite", "Indefinite", "Negative", "Example"],
-          rows: [
-            ["Masculine", "den", "einen", "keinen", "Ich sehe den Mann."],
-            ["Feminine", "die", "eine", "keine", "Ich kaufe eine Banane."],
-            ["Neuter", "das", "ein", "kein", "Sie liest das Buch."],
-            ["Plural", "die", "no indefinite", "keine", "Er kauft keine Äpfel."],
+          "type": "table",
+          "caption": "Articles in the accusative",
+          "head": [
+            "Gender",
+            "Definite",
+            "Indefinite",
+            "Negative",
+            "Example"
           ],
+          "rows": [
+            [
+              "Masculine",
+              "den",
+              "einen",
+              "keinen",
+              "Ich sehe den Mann."
+            ],
+            [
+              "Feminine",
+              "die",
+              "eine",
+              "keine",
+              "Ich kaufe eine Banane."
+            ],
+            [
+              "Neuter",
+              "das",
+              "ein",
+              "kein",
+              "Sie liest das Buch."
+            ],
+            [
+              "Plural",
+              "die",
+              "no indefinite",
+              "keine",
+              "Er kauft keine Äpfel."
+            ]
+          ]
         },
         {
-          type: "example",
-          de: "Ich sehe den Hund. Sie liest das Buch. Er trinkt einen Kaffee. Wir kaufen einen Apfel. Ich habe keinen Hund.",
-          en: "I see the dog. She is reading the book. He is drinking a coffee. We are buying an apple. I do not have a dog.",
+          "type": "example",
+          "de": "Ich sehe den Hund. Sie liest das Buch. Er trinkt einen Kaffee. Wir kaufen einen Apfel. Ich habe keinen Hund.",
+          "en": "I see the dog. She is reading the book. He is drinking a coffee. We are buying an apple. I do not have a dog."
         },
         {
-          type: "paragraph",
-          text: "Many everyday verbs take the accusative: haben, kaufen, sehen, essen, trinken, lesen, brauchen, suchen, finden, kennen, nehmen, machen, schreiben, lieben. Learn these verbs with an example object: etwas sehen, etwas kaufen, etwas essen.",
+          "type": "paragraph",
+          "text": "Common accusative verbs: haben, kaufen, sehen, essen, trinken, lesen, brauchen, suchen, finden, kennen, nehmen, machen, schreiben, lieben. Common prepositions that always take the accusative: durch, für, gegen, ohne, um. Learn the verb and its object as one chunk: etwas kaufen, etwas sehen, etwas lesen."
         },
         {
-          type: "gloss",
-          de: "Ich kaufe einen Apfel.",
-          en: "I am buying an apple.",
-          words: [
-            { word: "Ich", pos: "Pronomen", en: "I", detail: "Subject pronoun, nominative" },
-            { word: "kaufe", pos: "Verb", en: "buy", detail: "Verb in position 2" },
-            { word: "einen", pos: "Artikel", en: "an", detail: "Indefinite article, masculine accusative" },
-            { word: "Apfel", pos: "Nomen", en: "apple", detail: "Noun, masculine, direct object" },
-          ],
+          "type": "gloss",
+          "de": "Ich kaufe einen Apfel.",
+          "en": "I am buying an apple.",
+          "words": [
+            {
+              "word": "Ich",
+              "pos": "Pronomen",
+              "en": "I",
+              "detail": "Subject pronoun, nominative"
+            },
+            {
+              "word": "kaufe",
+              "pos": "Verb",
+              "en": "buy",
+              "detail": "Verb in position 2"
+            },
+            {
+              "word": "einen",
+              "pos": "Artikel",
+              "en": "an",
+              "detail": "Indefinite article, masculine accusative"
+            },
+            {
+              "word": "Apfel",
+              "pos": "Nomen",
+              "en": "apple",
+              "detail": "Noun, masculine, direct object"
+            }
+          ]
         },
         {
-          type: "tip",
-          text: "Ask Wen oder was? after the verb. Ich sehe wen? Den Mann. Ich kaufe was? Einen Apfel. If the answer is masculine, the article changes to den or einen.",
+          "type": "tip",
+          "text": "Ask Wen oder was? after the verb. Only the masculine article changes visibly in the accusative: der becomes den, ein becomes einen, kein becomes keinen. Feminine, neuter, and plural articles look the same as in the nominative, so use the verb and meaning when the article does not change."
         },
       ],
     },
     {
-      heading: "Dativ: Wem?",
+      heading: "Dativ: Wem? (der Empfänger)",
       blocks: [
         {
-          type: "paragraph",
-          text: "The dative is the receiver. It answers Wem? (to whom? for whom?). In Ich gebe dem Kind ein Buch (I give the child a book), dem Kind is the receiver: the book goes to the child. The dative also follows certain verbs (helfen, danken, antworten, gefallen, gehören, passen, schmecken) and prepositions (mit, nach, aus, zu, von, bei, seit).",
+          "type": "paragraph",
+          "text": "The dative is the case of the receiver. It answers Wem? (to whom? for whom?). The receiver is the person who gets something or for whom something is done. In Ich gebe dem Kind ein Buch, the book goes to the child, so dem Kind is the receiver and stands in the dative. Compare Ich sehe das Kind (accusative: I see the child) with Ich helfe dem Kind (dative: I help the child)."
         },
         {
-          type: "table",
-          caption: "Articles in the dative",
-          head: ["Gender", "Definite", "Indefinite", "Negative", "Example"],
-          rows: [
-            ["Masculine", "dem", "einem", "keinem", "Ich helfe dem Mann."],
-            ["Feminine", "der", "einer", "keiner", "Ich danke der Frau."],
-            ["Neuter", "dem", "einem", "keinem", "Ich spiele mit dem Kind."],
-            ["Plural", "den (+n)", "no indefinite", "keinen (+n)", "Ich helfe den Kindern."],
+          "type": "table",
+          "caption": "Direct object or receiver?",
+          "head": [
+            "Sentence",
+            "Question",
+            "Role",
+            "Case"
           ],
+          "rows": [
+            [
+              "Ich sehe das Kind.",
+              "Wen sehe ich?",
+              "direct object",
+              "Akkusativ: das Kind"
+            ],
+            [
+              "Ich helfe dem Kind.",
+              "Wem helfe ich?",
+              "person helped",
+              "Dativ: dem Kind"
+            ],
+            [
+              "Ich gebe dem Kind ein Buch.",
+              "Wem gebe ich das Buch?",
+              "receiver",
+              "Dativ: dem Kind"
+            ],
+            [
+              "Ich spiele mit dem Kind.",
+              "Mit wem spiele ich?",
+              "person after mit",
+              "Dativ: mit dem Kind"
+            ]
+          ]
         },
         {
-          type: "example",
-          de: "Ich helfe dem Mann. Ich gebe der Frau ein Buch. Ich spiele mit dem Kind. Wir wohnen in einer kleinen Wohnung. Das Buch gefällt mir.",
-          en: "I help the man. I give the woman a book. I play with the child. We live in a small apartment. I like the book (literally: the book pleases me).",
-        },
-        {
-          type: "gloss",
-          de: "Ich gebe dem Kind ein Buch.",
-          en: "I give the child a book.",
-          words: [
-            { word: "Ich", pos: "Pronomen", en: "I", detail: "Subject, nominative" },
-            { word: "gebe", pos: "Verb", en: "give", detail: "Verb in position 2" },
-            { word: "dem", pos: "Artikel", en: "the", detail: "Definite article, neuter dative" },
-            { word: "Kind", pos: "Nomen", en: "child", detail: "Noun, neuter, receiver" },
-            { word: "ein", pos: "Artikel", en: "a", detail: "Indefinite article, neuter accusative" },
-            { word: "Buch", pos: "Nomen", en: "book", detail: "Noun, neuter, thing given" },
+          "type": "table",
+          "caption": "Articles in the dative",
+          "head": [
+            "Gender",
+            "Definite",
+            "Indefinite",
+            "Negative",
+            "Example"
           ],
+          "rows": [
+            [
+              "Masculine",
+              "dem",
+              "einem",
+              "keinem",
+              "Ich helfe dem Mann."
+            ],
+            [
+              "Feminine",
+              "der",
+              "einer",
+              "keiner",
+              "Ich danke der Frau."
+            ],
+            [
+              "Neuter",
+              "dem",
+              "einem",
+              "keinem",
+              "Ich spiele mit dem Kind."
+            ],
+            [
+              "Plural",
+              "den (+n)",
+              "no indefinite",
+              "keinen (+n)",
+              "Ich helfe den Kindern."
+            ]
+          ]
         },
         {
-          type: "tip",
-          text: "In the dative plural, add -n to the noun if it does not already end in -n or -s: die Kinder becomes mit den Kindern, die Häuser becomes in den Häusern. Learn dative verbs as chunks: helfen + Dativ, danken + Dativ, gefallen + Dativ.",
+          "type": "example",
+          "de": "Ich sehe den Mann. Ich helfe dem Mann. Ich danke der Frau. Ich spiele mit dem Kind. Ich gebe dem Kind ein Buch. Das Buch gefällt mir.",
+          "en": "I see the man. I help the man. I thank the woman. I play with the child. I give the child a book. I like the book (literally: the book pleases me)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Certain verbs always take a dative person: helfen (to help), danken (to thank), antworten (to answer), gefallen (to appeal to), gehören (to belong to), passen (to fit), schmecken (to taste good to), glauben (to believe). Certain prepositions always take the dative: mit (with), nach (after, to), aus (from, out of), zu (to), von (from), bei (at), seit (since). The article after these verbs and prepositions is dative."
+        },
+        {
+          "type": "table",
+          "caption": "Dative pronouns",
+          "head": [
+            "Person",
+            "Nominative",
+            "Dative",
+            "Example"
+          ],
+          "rows": [
+            [
+              "I",
+              "ich",
+              "mir",
+              "Das Buch gefällt mir."
+            ],
+            [
+              "you (informal)",
+              "du",
+              "dir",
+              "Ich helfe dir."
+            ],
+            [
+              "he",
+              "er",
+              "ihm",
+              "Ich danke ihm."
+            ],
+            [
+              "she",
+              "sie",
+              "ihr",
+              "Ich helfe ihr."
+            ],
+            [
+              "it",
+              "es",
+              "ihm",
+              "Ich helfe ihm."
+            ],
+            [
+              "we",
+              "wir",
+              "uns",
+              "Das passt uns."
+            ],
+            [
+              "you (plural)",
+              "ihr",
+              "euch",
+              "Ich helfe euch."
+            ],
+            [
+              "they",
+              "sie",
+              "ihnen",
+              "Ich danke ihnen."
+            ],
+            [
+              "you (formal)",
+              "Sie",
+              "Ihnen",
+              "Ich helfe Ihnen."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the dative plural, the noun adds -n if it does not already end in -n or -s: die Kinder becomes mit den Kindern; die Häuser becomes in den Häusern; die Autos stays mit den Autos because it already ends in -s. Learn dative verbs as chunks: helfen + Dativ, danken + Dativ, gefallen + Dativ."
+        },
+        {
+          "type": "gloss",
+          "de": "Ich gebe dem Kind ein Buch.",
+          "en": "I give the child a book.",
+          "words": [
+            {
+              "word": "Ich",
+              "pos": "Pronomen",
+              "en": "I",
+              "detail": "Subject, nominative"
+            },
+            {
+              "word": "gebe",
+              "pos": "Verb",
+              "en": "give",
+              "detail": "Verb in position 2"
+            },
+            {
+              "word": "dem",
+              "pos": "Artikel",
+              "en": "the",
+              "detail": "Definite article, neuter dative; signals the receiver"
+            },
+            {
+              "word": "Kind",
+              "pos": "Nomen",
+              "en": "child",
+              "detail": "Noun, neuter, receiver"
+            },
+            {
+              "word": "ein",
+              "pos": "Artikel",
+              "en": "a",
+              "detail": "Indefinite article, neuter accusative; signals the direct object"
+            },
+            {
+              "word": "Buch",
+              "pos": "Nomen",
+              "en": "book",
+              "detail": "Noun, neuter; the thing given"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Two quick contrasts to remember: Ich sehe dich (accusative: I see you) but Ich helfe dir (dative: I help you). Das Buch gefällt mir uses mir, not ich. If a preposition such as mit, bei, zu, von, nach, aus, or seit comes before the noun, the article is dative."
         },
       ],
     },
     {
-      heading: "Genitiv: Wessen? (Genitiv erkennen)",
+      heading: "Genitiv: Wessen? (Besitz erkennen)",
       blocks: [
         {
-          type: "paragraph",
-          text: "The genitive shows possession: whose thing is it? Ask Wessen? (whose?). Masculine and neuter nouns usually add -s or -es, and the article is des or eines. Feminine and plural nouns do not change their article: der or der. Some prepositions also take the genitive: wegen, trotz, während, statt.",
+          "type": "paragraph",
+          "text": "The genitive is the fourth case. It answers Wessen? (whose?) and shows possession or belonging. In das Auto des Mannes, des Mannes means of the man. In die Tasche der Frau, der Frau means of the woman. Masculine and neuter nouns usually add -s or -es, and the article is des or eines. Feminine and plural nouns use der. Some prepositions also take the genitive: wegen, trotz, während, statt."
         },
         {
-          type: "table",
-          caption: "Genitive forms for recognition",
-          head: ["Gender", "Article", "Noun change", "Example"],
-          rows: [
-            ["Masculine", "des / eines", "add -s or -es", "das Auto des Mannes"],
-            ["Feminine", "der / einer", "no change", "die Tasche der Frau"],
-            ["Neuter", "des / eines", "add -s or -es", "das Zimmer des Kindes"],
-            ["Plural", "der", "no change", "die Bücher der Kinder"],
+          "type": "table",
+          "caption": "Genitive forms for recognition",
+          "head": [
+            "Gender",
+            "Article",
+            "Noun change",
+            "Example"
           ],
+          "rows": [
+            [
+              "Masculine",
+              "des / eines",
+              "add -s or -es",
+              "das Auto des Mannes"
+            ],
+            [
+              "Feminine",
+              "der / einer",
+              "no change",
+              "die Tasche der Frau"
+            ],
+            [
+              "Neuter",
+              "des / eines",
+              "add -s or -es",
+              "das Zimmer des Kindes"
+            ],
+            [
+              "Plural",
+              "der",
+              "no change",
+              "die Bücher der Kinder"
+            ]
+          ]
         },
         {
-          type: "example",
-          de: "Das ist das Auto meines Bruders. Die Tasche der Frau ist blau. Das ist das Zimmer des Kindes. Die Bücher der Kinder sind neu.",
-          en: "This is my brother's car. The woman's bag is blue. This is the child's room. The children's books are new.",
+          "type": "example",
+          "de": "Das ist das Auto meines Bruders. Die Tasche der Frau ist blau. Das ist das Zimmer des Kindes. Die Bücher der Kinder sind neu. Wessen Auto ist das?",
+          "en": "This is my brother's car. The woman's bag is blue. This is the child's room. The children's books are new. Whose car is that?"
         },
         {
-          type: "paragraph",
-          text: "In everyday German, possession is also expressed with von + dative: das Auto von meinem Bruder, die Tasche von der Frau. Both are correct. The genitive is common in formal writing and in signs; the von form is common in speech.",
+          "type": "paragraph",
+          "text": "In everyday German, possession is also expressed with von + dative: das Auto von meinem Bruder, die Tasche von der Frau. Both are correct. The genitive is common in formal writing and in signs; the von form is common in speech. For A1, focus on recognising the genitive when you read it: des Mannes, der Frau, des Kindes, der Kinder."
         },
         {
-          type: "tip",
-          text: "For A1, recognise the genitive: des Mannes, der Frau, des Kindes. When you write your own sentences, you can always use von + dative: das Auto von meinem Bruder.",
+          "type": "tip",
+          "text": "When you write your own sentences, use von + dative: das Auto von meinem Bruder. When you read a sign or a formal text, look for des or der and the noun ending -s or -es. Ask Wessen? to find the owner."
         },
       ],
     },
@@ -1400,5 +1886,16 @@ export const nomenUndVerben: Lesson = {
       explainEn: "Check that you included nouns with correct articles, at least two different verbs, a modal verb with its infinitive at the end, and a time expression in position 1 with the verb in position 2. Compare gender, case, and word order with the model answer.",
       explainDe: "Prüfen Sie, ob Sie Nomen mit richtigen Artikeln, mindestens zwei verschiedene Verben, ein Modalverb mit Infinitiv am Ende und eine Zeitangabe an Position 1 mit dem Verb an Position 2 verwendet haben. Vergleichen Sie Genus, Kasus und Wortstellung mit der Musterlösung.",
     },
+    mc("nu78", "Fälle-Training 1: Subjekt finden", "Wählen Sie das Subjekt.", "Heute besucht meine Schwester den Arzt. Welches Wort ist das Subjekt?", ["Heute", "meine Schwester", "den Arzt"], 1, "EN: Ask Wer besucht? Meine Schwester. The subject is nominative even though it comes after the verb. Heute is a time expression and den Arzt is the direct object in the accusative. DE: Fragen Sie Wer besucht? Meine Schwester. Das Subjekt steht im Nominativ, auch wenn es nach dem Verb kommt. Heute ist eine Zeitangabe und den Arzt ist das direkte Objekt im Akkusativ."),
+    mc("nu79", "Fälle-Training 2: Direktes Objekt finden", "Wählen Sie das direkte Objekt.", "Der Hund beißt den Mann. Welches Wort ist das direkte Objekt?", ["Der Hund", "den Mann", "beißt"], 1, "EN: Ask Wen beißt der Hund? Den Mann. Den Mann is the direct object and stands in the accusative; der Hund is the nominative subject. DE: Fragen Sie Wen beißt der Hund? Den Mann. Den Mann ist das direkte Objekt im Akkusativ; der Hund ist das Subjekt im Nominativ."),
+    mc("nu80", "Fälle-Training 3: Artikel als Signal", "Wählen Sie das Subjekt.", "Den Hund beißt der Mann. Welches Wort ist das Subjekt?", ["Den Hund", "der Mann", "beißt"], 1, "EN: Do not trust word order alone. Den Hund is the direct object in the accusative, and der Mann is the nominative subject. The sentence means The man bites the dog. DE: Verlassen Sie sich nicht nur auf die Wortstellung. Den Hund ist das direkte Objekt im Akkusativ und der Mann ist das Subjekt im Nominativ. Der Satz bedeutet The man bites the dog."),
+    fill1("nu81", "Fälle-Training 4: Dativ", "Ergänzen Sie den Artikel im Dativ.", "Ich helfe ___ Frau. (the)", "der", "EN: helfen always takes the dative. Frau is feminine, so the dative definite article is der: Ich helfe der Frau. DE: helfen verlangt immer den Dativ. Frau ist feminin, deshalb heißt der bestimmte Artikel im Dativ der: Ich helfe der Frau.", "helfen + Dativ; Frau is feminine", "I help the woman."),
+    fill1("nu82", "Fälle-Training 5: Akkusativ", "Ergänzen Sie den Artikel im Akkusativ.", "Wir sehen ___ Mann. (the)", "den", "EN: sehen takes the accusative. Mann is masculine, so the accusative definite article is den: Wir sehen den Mann. DE: sehen verlangt den Akkusativ. Mann ist maskulin, deshalb heißt der bestimmte Artikel im Akkusativ den: Wir sehen den Mann.", "sehen + Akkusativ; Mann is masculine", "We see the man."),
+    fill1("nu83", "Fälle-Training 6: Dativ Plural", "Ergänzen Sie den Artikel im Dativ Plural.", "Ich spiele mit ___ Kindern. (the)", "den", "EN: mit always takes the dative. The plural dative definite article is den, and Kindern already has its final -n: Ich spiele mit den Kindern. DE: mit verlangt immer den Dativ. Der bestimmte Artikel im Dativ Plural ist den, und Kindern hat bereits das Schluss-n: Ich spiele mit den Kindern.", "mit + Dativ Plural", "I play with the children."),
+    mc("nu84", "Fälle-Training 7: Präposition mit Akkusativ", "Wählen Sie den richtigen Artikel.", "Ich kaufe das Geschenk für ___ Freund. (the)", ["der", "den", "dem"], 1, "EN: für always takes the accusative. Freund is masculine, so der becomes den: für den Freund. DE: für verlangt immer den Akkusativ. Freund ist maskulin, deshalb wird der zu den: für den Freund."),
+    mc("nu85", "Fälle-Training 8: Präposition mit Dativ", "Wählen Sie den richtigen Artikel.", "Ich fahre mit ___ Bus. (the)", ["der", "den", "dem"], 2, "EN: mit always takes the dative. Bus is masculine, so der becomes dem: mit dem Bus. DE: mit verlangt immer den Dativ. Bus ist maskulin, deshalb wird der zu dem: mit dem Bus."),
+    mc("nu86", "Fälle-Training 9: Genitiv erkennen", "Wählen Sie den richtigen Artikel.", "Das ist das Auto ___ Mannes. (the)", ["der", "den", "des"], 2, "EN: The genitive shows possession. Mann is masculine, so the genitive article is des and the noun adds -es: das Auto des Mannes. DE: Der Genitiv zeigt Besitz. Mann ist maskulin, deshalb heißt der Genitivartikel des und das Nomen bekommt -es: das Auto des Mannes."),
+    fill1("nu87", "Fälle-Training 10: Dativpronomen", "Ergänzen Sie das Dativpronomen.", "Ich helfe ___ (du).", "dir", "EN: helfen takes the dative, and the dative form of du is dir: Ich helfe dir. DE: helfen verlangt den Dativ, und die Dativform von du ist dir: Ich helfe dir.", "helfen + Dativ; du becomes dir", "I help you."),
+    mc("nu88", "Fälle-Training 11: Empfänger im Satz", "Wählen Sie den Empfänger.", "Der Lehrer gibt den Schülern die Bücher. Welcher Teil ist der Empfänger?", ["Der Lehrer", "den Schülern", "die Bücher"], 1, "EN: Ask Wem gibt der Lehrer die Bücher? Den Schülern. The receiver is dative plural, and die Bücher is the accusative direct object. DE: Fragen Sie Wem gibt der Lehrer die Bücher? Den Schülern. Der Empfänger steht im Dativ Plural, und die Bücher ist das direkte Objekt im Akkusativ."),
   ],
 };

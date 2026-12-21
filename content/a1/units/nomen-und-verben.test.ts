@@ -63,6 +63,26 @@ describe("Nomen und Verben mastery lesson", () => {
     }
   });
 
+  it("explains cases through roles, contrasts, and a clear question order", () => {
+    const content = JSON.stringify(lesson);
+    for (const concept of [
+      "Die vier Fälle: Rollen im Satz",
+      "Der Mann gibt dem Kind einen Apfel.",
+      "Der Hund beißt den Mann. Den Hund beißt der Mann.",
+      "Four steps to find the case",
+      "Wer oder was + verb?",
+      "Wen oder was + verb?",
+      "Wem + verb?",
+      "The same nouns in all four cases",
+      "The subject is not always first",
+      "Direct object or receiver?",
+      "Dative pronouns",
+      "Fälle-Training 1",
+    ]) {
+      expect(content, concept).toContain(concept);
+    }
+  });
+
   it("resolves bilingual explanations for all exercises except flashcards", () => {
     for (const exercise of lesson.exercises) {
       if (exercise.type === "flashcard") continue;

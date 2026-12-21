@@ -490,4 +490,10 @@ export const translationOverrides: Record<string, string> = {
   "Die häufigsten Fehler und wie du sie korrigierst": "Common mistakes and how to fix them",
   "Schreib- und Sprechtraining: über dich, deine Familie und deinen Alltag": "Writing and speaking practice: about yourself, your family, and your day",
   "Abschlusstest: sein und haben prüfen": "Final test: checking sein and haben",
+  "Die vier Fälle: Rollen im Satz": "The four cases: roles in a sentence",
+  "Nominativ: Wer oder was? (das Subjekt)": "Nominative: who or what? (the subject)",
+  "Akkusativ: Wen oder was? (das direkte Objekt)":
+    "Accusative: whom or what? (the direct object)",
+  "Dativ: Wem? (der Empfänger)": "Dative: to whom? (the receiver)",
+  "Genitiv: Wessen? (Besitz erkennen)": "Genitive: whose? (recognising possession)",
 };
