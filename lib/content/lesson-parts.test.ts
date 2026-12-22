@@ -10,9 +10,14 @@ describe("lesson parts", () => {
   it("covers the rebuilt long lessons", () => {
     expect(Object.keys(LESSON_PART_DEFINITIONS).sort()).toEqual([
       "a1/familie-und-freunde/adjektive-grundlagen",
+      "a1/grammatik-kompakt-1/artikel-erklaert",
       "a1/grammatik-kompakt-1/faelle-erklaert",
+      "a1/grammatik-kompakt-1/nomen-erklaert",
       "a1/grammatik-kompakt-1/pronomen-erklaert",
       "a1/grammatik-kompakt-1/verben-erklaert",
+      "a1/grammatik-kompakt-2/akkusativ-erklaert",
+      "a1/grammatik-kompakt-2/fragen-bilden-erklaert",
+      "a1/grammatik-kompakt-2/negation-erklaert",
       "a1/grammatik-kompakt-2/possessivpronomen-erklaert",
       "a1/kennenlernen/alphabet-und-aussprache",
       "a1/kennenlernen/artikel",

@@ -430,6 +430,166 @@ export const LESSON_PART_DEFINITIONS: Record<string, LessonPartDefinition[]> = {
       end: 22,
     },
   ],
+  "a1/grammatik-kompakt-1/nomen-erklaert": [
+    {
+      title: "Teil 1: Nomen erkennen",
+      summary: "Learning goals, what nouns are, capitalization, and recognizing nouns.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Geschlecht und Artikel",
+      summary: "Concrete and abstract nouns, grammatical gender, articles, and gender clues.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: Plural, Umlaute und Pronomen",
+      summary: "The five plural patterns, why plural uses die, umlauts, and pronoun replacement.",
+      start: 9,
+      end: 12,
+    },
+    {
+      title: "Teil 4: Nomen im Satz und Alltag",
+      summary: "Articles in the four cases, compound nouns, sentence building, and everyday dialogues.",
+      start: 13,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Lernen, Fehler und Wiederholung",
+      summary: "Memory strategies, common mistakes, revision, and final test.",
+      start: 17,
+      end: 20,
+    },
+  ],
+  "a1/grammatik-kompakt-1/artikel-erklaert": [
+    {
+      title: "Teil 1: Artikel und Geschlecht",
+      summary: "Why German needs articles, grammatical gender, and endings as clues.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Artikelarten",
+      summary: "Definite, indefinite, negative, and zero articles.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: Artikel in den vier Fällen",
+      summary: "Overview, nominative, accusative, dative, and genitive recognition.",
+      start: 9,
+      end: 13,
+    },
+    {
+      title: "Teil 4: Präpositionen und Alltag",
+      summary: "Articles with prepositions, contractions, countries, time expressions, and everyday use.",
+      start: 14,
+      end: 17,
+    },
+    {
+      title: "Teil 5: Fehler, Wiederholung und Abschlusstest",
+      summary: "Common mistakes, quick revision, and final test.",
+      start: 18,
+      end: 20,
+    },
+  ],
+  "a1/grammatik-kompakt-2/akkusativ-erklaert": [
+    {
+      title: "Teil 1: Das direkte Objekt verstehen",
+      summary: "Learning goals, direct objects, why articles matter, subject and object, and the accusative question.",
+      start: 1,
+      end: 5,
+    },
+    {
+      title: "Teil 2: Artikel im Akkusativ",
+      summary: "Definite, indefinite, and negative articles, why only masculine changes, and same-looking nouns.",
+      start: 6,
+      end: 10,
+    },
+    {
+      title: "Teil 3: Verben, Präpositionen und Wortstellung",
+      summary: "Accusative verbs, prepositions, article signals, and subject position.",
+      start: 11,
+      end: 14,
+    },
+    {
+      title: "Teil 4: Akkusativ im Alltag",
+      summary: "Accusative pronouns, shopping and food, dialogues, and time expressions.",
+      start: 15,
+      end: 18,
+    },
+    {
+      title: "Teil 5: Fehler, Wiederholung und Abschlusstest",
+      summary: "Common mistakes, quick revision, and final test.",
+      start: 19,
+      end: 21,
+    },
+  ],
+  "a1/grammatik-kompakt-2/negation-erklaert": [
+    {
+      title: "Teil 1: Negation verstehen",
+      summary: "Learning goals, what negation is, the nicht/kein test, and why German uses kein.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Die kein-Formen",
+      summary: "kein in nominative, accusative, and dative, plus the full table.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: nicht, nichts und nie",
+      summary: "Position of nicht, nicht before phrases, nichts, nie, niemals, and niemand.",
+      start: 9,
+      end: 12,
+    },
+    {
+      title: "Teil 4: Zeit, Fragen und Modalverben",
+      summary: "noch nicht, schon/noch, negative questions and answers, and modals with nicht.",
+      start: 13,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Alltag, Fehler und Wiederholung",
+      summary: "Everyday situations, common mistakes, revision, and final test.",
+      start: 17,
+      end: 20,
+    },
+  ],
+  "a1/grammatik-kompakt-2/fragen-bilden-erklaert": [
+    {
+      title: "Teil 1: Die zwei Frage-Systeme",
+      summary: "Learning goals, yes/no questions, W-questions, and the question words.",
+      start: 1,
+      end: 5,
+    },
+    {
+      title: "Teil 2: Fragen mit Fällen und Verben",
+      summary: "wer/wen/wem, sein and haben, modal verbs, separable verbs, and preposition questions.",
+      start: 6,
+      end: 10,
+    },
+    {
+      title: "Teil 3: Höflich fragen und antworten",
+      summary: "Formal Sie, pronunciation and intonation, and short answers with ja, nein, and doch.",
+      start: 11,
+      end: 13,
+    },
+    {
+      title: "Teil 4: Fragen im Alltag",
+      summary: "Shopping, travel, doctor, work, sentence analysis, common mistakes, and question-answer dialogues.",
+      start: 14,
+      end: 18,
+    },
+    {
+      title: "Teil 5: Ausblick und Wiederholung",
+      summary: "Recognising indirect questions, revision, and exam tips.",
+      start: 19,
+      end: 21,
+    },
+  ],
 };
 
 export function getLessonParts(
