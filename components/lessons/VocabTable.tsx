@@ -1,7 +1,7 @@
 import { SpeakButton } from "@/components/ui/SpeakButton";
-import type { VocabItem } from "@/content/schema";
+import type { VocabGroup, VocabItem } from "@/content/schema";
 
-export function VocabTable({ items }: { items: VocabItem[] }) {
+function VocabRowsTable({ items }: { items: VocabItem[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
       <table className="w-full border-collapse text-left text-sm">
@@ -47,6 +47,56 @@ export function VocabTable({ items }: { items: VocabItem[] }) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+export function VocabTable({
+  items,
+  groups,
+}: {
+  items: VocabItem[];
+  groups?: VocabGroup[];
+}) {
+  if (!groups || groups.length === 0) {
+    return <VocabRowsTable items={items} />;
+  }
+
+  const groupedParts = new Set(groups.flatMap((group) => group.parts));
+  const ungroupedItems = items.filter(
+    (item) => item.part === undefined || !groupedParts.has(item.part),
+  );
+
+  return (
+    <div className="space-y-6">
+      {groups.map((group) => {
+        const groupItems = items.filter(
+          (item) => item.part !== undefined && group.parts.includes(item.part),
+        );
+        if (groupItems.length === 0) return null;
+        return (
+          <section key={group.title}>
+            <h3 className="mb-2 text-base font-semibold text-stone-900">
+              {group.title}{" "}
+              <span className="text-sm font-normal text-stone-500">
+                ({groupItems.length})
+              </span>
+            </h3>
+            <VocabRowsTable items={groupItems} />
+          </section>
+        );
+      })}
+      {ungroupedItems.length > 0 ? (
+        <section>
+          <h3 className="mb-2 text-base font-semibold text-stone-900">
+            More words{" "}
+            <span className="text-sm font-normal text-stone-500">
+              ({ungroupedItems.length})
+            </span>
+          </h3>
+          <VocabRowsTable items={ungroupedItems} />
+        </section>
+      ) : null}
     </div>
   );
 }

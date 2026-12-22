@@ -24,6 +24,12 @@ export interface Unit {
   lessons: Lesson[];
 }
 
+export interface VocabGroup {
+  title: string;
+  /** Values matched against VocabItem.part. */
+  parts: string[];
+}
+
 export interface Lesson {
   /** Slug, unique within the level. */
   id: string;
@@ -33,6 +39,8 @@ export interface Lesson {
   /** Empty for planned lessons. */
   sections: ContentSection[];
   vocab: VocabItem[];
+  /** Optional headings for grouping the vocabulary table into categories. */
+  vocabGroups?: VocabGroup[];
   exercises: Exercise[];
 }
 
@@ -65,7 +73,24 @@ export type ContentBlock =
        * the German letter name in the alphabet table.
        */
       rowSpeak?: (string | undefined)[];
+    }
+  | {
+      type: "country-explorer";
+      title?: string;
+      items: CountryExplorerItem[];
     };
+
+export interface CountryExplorerItem {
+  country: string;
+  article: string;
+  gender: string;
+  from: string;
+  location: string;
+  to: string;
+  languages: string;
+  masculine: string;
+  feminine: string;
+}
 
 export interface GlossWord {
   /** The word exactly as it appears in the sentence. */

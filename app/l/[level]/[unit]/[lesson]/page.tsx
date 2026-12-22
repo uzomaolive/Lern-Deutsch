@@ -207,7 +207,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
               </span>
             </summary>
             <div className="border-t border-stone-200 p-4">
-              <VocabTable items={lesson.vocab} />
+              <VocabTable items={lesson.vocab} groups={lesson.vocabGroups} />
             </div>
           </details>
         </section>
