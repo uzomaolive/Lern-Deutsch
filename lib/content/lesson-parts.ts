@@ -244,30 +244,30 @@ export const LESSON_PART_DEFINITIONS: Record<string, LessonPartDefinition[]> = {
     {
       title: "Teil 3: Sprachen",
       summary:
-        "Language names, proficiency expressions, questions about languages, and capitalization.",
+        "Language names, proficiency expressions, questions about languages, capitalization, and language families.",
       start: 9,
-      end: 12,
+      end: 13,
     },
     {
       title: "Teil 4: Nationalitäten",
       summary:
         "Nationality adjectives and nouns, the full country table, and country, language, and nationality word contrasts.",
-      start: 13,
-      end: 16,
+      start: 14,
+      end: 17,
     },
     {
       title: "Teil 5: Verben und Satzanalyse",
       summary:
         "Present tense conjugation and sentence analysis for origin, location, destinations, and languages.",
-      start: 17,
-      end: 19,
+      start: 18,
+      end: 20,
     },
     {
       title: "Teil 6: Alltag, Fehler und Wiederholung",
       summary:
         "Two everyday dialogues, speaking practice, common mistakes, and revision.",
-      start: 20,
-      end: 24,
+      start: 21,
+      end: 25,
     },
   ],
 };

@@ -570,6 +570,8 @@ export const translationOverrides: Record<string, string> = {
   "Fragen über Sprachen und Lernen": "Questions about languages and learning",
   "Sprache als Nomen und Adjektiv: Großschreibung":
     "Language as noun and adjective: capitalization",
+  "Sprachen, Dialekte und Sprachfamilien":
+    "Languages, dialects, and language families",
   "Nationalitäten als Adjektiv: Ich bin deutsch":
     "Nationalities as adjectives: Ich bin deutsch",
   "Nationalitäten als Nomen: Ich bin Deutscher oder Deutsche":

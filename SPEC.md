@@ -408,11 +408,12 @@ A1 Kennenlernen mastery expansion added 2026-12-21:
 - Long lessons open with a named part roadmap and sub-section list, show one sub-section at a time with previous and next controls, split exercise lists into practice sets of eight with a compact set selector for very long lists, and keep the vocabulary table folded behind a show button.
 
 A1 Länder und Sprachen mastery rewrite added 2026-12-22:
-- Rebuilt `/l/a1/kennenlernen/laender-und-sprachen` into 24 sections, 125 vocabulary items, and 70 exercises across all seven exercise types, including 10 final test exercises.
-- Countries without articles, eight core article countries with `aus`, location `in`, and destination `in` forms, additional article countries for recognition, and the reason articles change through dative and accusative.
+- Rebuilt `/l/a1/kennenlernen/laender-und-sprachen` into 25 sections, 186 vocabulary items, and 70 exercises across all seven exercise types, including 10 final test exercises.
+- Countries without articles in Europe and around the world, eight core article countries with `aus`, location `in`, and destination `in` forms, and 13 additional article countries for recognition, with the reason articles change through dative and accusative. Every country and language list table includes pronunciation audio buttons on its rows.
 - Separate `Woher?`, `Wo?`, and `Wohin?` explanations, a preposition comparison, adjective and noun nationality forms, multilingual language facts, language proficiency expressions, capitalization, and six present-tense verb tables.
+- Expanded language lists for Europe and the world with language families, plus a dedicated section on German-speaking countries, standard German, dialects, language families, and multilingualism.
 - Sentence analysis tables, two audio-friendly everyday dialogues, speaking prompts, 30 common mistakes, and a revision summary.
-- Vocabulary is grouped by category in the lesson table, and the lesson embeds an interactive country explorer plus country flashcards.
+- Vocabulary is grouped by category in the lesson table, and the lesson embeds an interactive country explorer with country and language audio plus country flashcards.
 
 A2 completeness pass added 2026-12-14:
 - All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
@@ -457,5 +458,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 409 tests, production build (460 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 410 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz
