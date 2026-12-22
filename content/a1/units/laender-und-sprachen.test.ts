@@ -27,7 +27,7 @@ describe("Länder und Sprachen mastery lesson", () => {
     }
   });
 
-  it("has the 24 planned sections in order", () => {
+  it("has the 25 planned sections in order", () => {
     expect(lesson.sections.map((section) => section.heading)).toEqual([
       "Lernziele: Was du in dieser Lektion lernst",
       "Länder ohne Artikel: Deutschland, Frankreich und Spanien",
@@ -41,6 +41,7 @@ describe("Länder und Sprachen mastery lesson", () => {
       "Sprachkenntnisse ausdrücken: von kein bis fließend",
       "Fragen über Sprachen und Lernen",
       "Sprache als Nomen und Adjektiv: Großschreibung",
+      "Sprachen, Dialekte und Sprachfamilien",
       "Nationalitäten als Adjektiv: Ich bin deutsch",
       "Nationalitäten als Nomen: Ich bin Deutscher oder Deutsche",
       "Nationalitäten im Überblick: Land, Sprache und Menschen",
@@ -71,6 +72,56 @@ describe("Länder und Sprachen mastery lesson", () => {
       "der Jemen",
       "die Slowakei",
       "die Philippinen",
+      "Südsudan",
+      "Tschad",
+      "Mongolei",
+      "Moldau",
+      "Dominikanische Republik",
+      "Bahamas",
+      "Malediven",
+      "Seychellen",
+      "Elfenbeinküste",
+      "Belgien",
+      "Dänemark",
+      "Schweden",
+      "Norwegen",
+      "Finnland",
+      "Portugal",
+      "Rumänien",
+      "Ungarn",
+      "Tschechien",
+      "Kroatien",
+      "Marokko",
+      "Kenia",
+      "Kanada",
+      "Brasilien",
+      "Australien",
+      "Südkorea",
+      "Portugiesisch",
+      "Niederländisch",
+      "Tschechisch",
+      "Ungarisch",
+      "Rumänisch",
+      "Bulgarisch",
+      "Ukrainisch",
+      "Schwedisch",
+      "Norwegisch",
+      "Dänisch",
+      "Finnisch",
+      "Arabisch",
+      "Hebräisch",
+      "Urdu",
+      "Bengalisch",
+      "Koreanisch",
+      "Vietnamesisch",
+      "Thailändisch",
+      "Swahili",
+      "Persisch",
+      "Sprachen, Dialekte und Sprachfamilien",
+      "Sprachfamilien",
+      "German-speaking countries and regions",
+      "Luxemburg",
+      "Südtirol",
       "aus der Schweiz",
       "in der Schweiz",
       "in die Schweiz",
@@ -314,6 +365,59 @@ describe("Länder und Sprachen mastery lesson", () => {
           item.to === "in die USA",
       ),
     ).toBe(true);
+  });
+
+  it("adds pronunciation audio to every country and language list table", () => {
+    const audioCaptions = [
+      "Countries without articles in Europe",
+      "Countries without articles around the world",
+      "Core countries with an article: origin, location, destination",
+      "Additional article countries to recognise",
+      "Languages in Europe",
+      "Languages around the world",
+      "Language or country? Do not mix them",
+      "Countries, languages, and nationalities overview",
+      "German-speaking countries and regions",
+      "Language ability from zero to fluent",
+      "Questions about languages and learning",
+      "Language as noun or adjective: capitalization",
+      "Origin questions and answers",
+      "Location questions and answers",
+      "Destination questions and answers",
+      "Adjective, noun masculine, noun feminine",
+      "Germany: five words that look similar",
+      "France: country, language, adjective, nouns",
+      "Spain: country, language, adjective, nouns",
+      "Italy: country, language, adjective, nouns",
+    ];
+    const tables = lesson.sections.flatMap((section) =>
+      section.blocks.filter((block) => block.type === "table"),
+    );
+    for (const caption of audioCaptions) {
+      const table = tables.find(
+        (block) => block.type === "table" && block.caption === caption,
+      );
+      expect(table, caption).toBeDefined();
+      if (table?.type !== "table") continue;
+      expect(table.rowSpeak?.length, caption).toBe(table.rows.length);
+      table.rows.forEach((_, index) => {
+        expect(
+          table.rowSpeak?.[index]?.trim().length,
+          `${caption} row ${index + 1}`,
+        ).toBeGreaterThan(0);
+      });
+    }
+    expect(
+      lesson.sections.some((section) =>
+        section.blocks.some(
+          (block) =>
+            block.type === "table" &&
+            block.caption === "Languages in Europe" &&
+            block.rows.length >= 24,
+        ),
+      ),
+    ).toBe(true);
+    expect(lesson.vocab.length).toBeGreaterThanOrEqual(180);
   });
 
   it("resolves detailed bilingual explanations for correct and wrong answers", () => {

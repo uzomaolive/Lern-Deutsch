@@ -92,8 +92,9 @@ export function CountryExplorer({ title, items }: CountryExplorerProps) {
             <dt className="text-xs font-semibold uppercase tracking-wide text-stone-500">
               Language(s)
             </dt>
-            <dd className="mt-0.5 text-sm text-stone-800">
-              {selected.languages}
+            <dd className="mt-0.5 flex items-center gap-2 text-sm text-stone-800">
+              <span>{selected.languages}</span>
+              <SpeakButton text={selected.languages} />
             </dd>
           </div>
           <div>
