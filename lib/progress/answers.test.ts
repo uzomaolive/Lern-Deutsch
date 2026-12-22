@@ -19,6 +19,7 @@ describe("normalizeAnswer", () => {
 
   it("expands the sharp s", () => {
     expect(normalizeAnswer("Straße")).toBe("strasse");
+    expect(normalizeAnswer("STRAẞE")).toBe("strasse");
   });
 });
 
@@ -30,6 +31,12 @@ describe("checkFillBlank", () => {
   it("accepts umlaut transliteration", () => {
     expect(checkFillBlank({ answers: ["für"] }, "fuer")).toBe(true);
     expect(checkFillBlank({ answers: ["fuer"] }, "für")).toBe(true);
+  });
+
+  it("accepts ss for ß and ß for ss", () => {
+    expect(checkFillBlank({ answers: ["Straße"] }, "Strasse")).toBe(true);
+    expect(checkFillBlank({ answers: ["Straße"] }, "STRASSE")).toBe(true);
+    expect(checkFillBlank({ answers: ["ss"] }, "ß")).toBe(true);
   });
 
   it("accepts case differences", () => {

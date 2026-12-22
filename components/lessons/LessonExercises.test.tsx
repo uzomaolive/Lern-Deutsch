@@ -110,4 +110,66 @@ describe("LessonExercises with ProgressProvider", () => {
     expect(saved.vocab[`${prefix}1`]).toEqual({ correct: 0, known: false });
     expect(saved.seenFlashcards).toEqual([`${prefix}0`, `${prefix}1`]);
   });
+
+  it("splits large exercise lists into manageable practice sets", async () => {
+    const many: Exercise[] = Array.from({ length: 10 }, (_, index) => ({
+      id: `mc-${index + 1}`,
+      type: "multiple-choice",
+      title: `Frage ${index + 1}`,
+      instruction: "Pick one answer.",
+      prompt: `Prompt ${index + 1}`,
+      options: ["A", "B"],
+      correctIndex: 0,
+    }));
+    render(
+      <ProgressProvider>
+        <LessonExercises
+          levelId="a1"
+          unitId="kennenlernen"
+          lessonId="hallo-und-guten-tag"
+          exercises={many}
+          nextLesson={null}
+          lessonStatus="ready"
+        />
+      </ProgressProvider>,
+    );
+
+    expect(screen.getByText("Practice set 1 of 2")).toBeInTheDocument();
+    expect(screen.getByText("Exercise 1")).toBeInTheDocument();
+    expect(screen.getByText("Exercise 8")).toBeInTheDocument();
+    expect(screen.queryByText("Exercise 9")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next set" }));
+    expect(screen.getByText("Practice set 2 of 2")).toBeInTheDocument();
+    expect(screen.getByText("Exercise 9")).toBeInTheDocument();
+    expect(screen.queryByText("Exercise 1")).not.toBeInTheDocument();
+  });
+
+  it("uses a compact selector for very long exercise lists", () => {
+    const many: Exercise[] = Array.from({ length: 90 }, (_, index) => ({
+      id: `mc-${index + 1}`,
+      type: "multiple-choice",
+      title: `Frage ${index + 1}`,
+      instruction: "Pick one answer.",
+      prompt: `Prompt ${index + 1}`,
+      options: ["A", "B"],
+      correctIndex: 0,
+    }));
+    render(
+      <ProgressProvider>
+        <LessonExercises
+          levelId="a1"
+          unitId="exam-prep"
+          lessonId="goethe-a1-pruefung-01-alltag"
+          exercises={many}
+          nextLesson={null}
+          lessonStatus="ready"
+        />
+      </ProgressProvider>,
+    );
+    expect(screen.getByText("Practice set 1 of 12")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText("Jump to practice set"),
+    ).toBeInTheDocument();
+  });
 });

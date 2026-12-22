@@ -5,9 +5,11 @@ import { ContentBlocks } from "@/components/lessons/blocks";
 import { VocabTable } from "@/components/lessons/VocabTable";
 import { LessonExercises } from "@/components/lessons/LessonExercises";
 import { LessonNotes } from "@/components/lessons/LessonNotes";
+import { LessonSections } from "@/components/lessons/LessonSections";
 import { Sidebar } from "@/components/syllabus/Sidebar";
 import { repository } from "@/content";
 import type { LevelId } from "@/content/schema";
+import { getLessonParts } from "@/lib/content/lesson-parts";
 import { englishFor } from "@/lib/i18n/headings";
 
 interface LessonPageProps {
@@ -65,6 +67,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
       }
     : null;
 
+  const lessonKey = repository.lessonKey(level.id, unit.id, lesson.id);
+  const lessonParts = getLessonParts(lessonKey, lesson.sections);
   const sectionTargets = lesson.sections.map((section, index) => ({
     id: `section-${index + 1}`,
     heading: section.heading,
@@ -78,8 +82,16 @@ export default async function LessonPage({ params }: LessonPageProps) {
       : null,
   ].filter((target): target is { id: string; heading: string } => target !== null);
   const allTargets = [...sectionTargets, ...trailingTargets];
+  const afterSections =
+    lesson.vocab.length > 0
+      ? { href: "#vocabulary", label: "Vocabulary" }
+      : lesson.exercises.length > 0
+        ? { href: "#exercises", label: "Exercises" }
+        : nextLesson
+          ? { href: nextLesson.href, label: `Next lesson: ${nextLesson.title}` }
+          : null;
 
-  const currentLessonKey = repository.lessonKey(level.id, unit.id, lesson.id);
+  const currentLessonKey = lessonKey;
 
   const sidebarLevels = (["a1", "a2"] as LevelId[])
     .map((candidateLevelId) => repository.getLevel(candidateLevelId))
@@ -125,7 +137,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
       ) : null}
       <p className="mt-2 text-stone-600">{lesson.summary}</p>
 
-      {lesson.sections.length > 0 ? (
+      {lessonParts ? (
+        <LessonSections parts={lessonParts} afterSections={afterSections} />
+      ) : lesson.sections.length > 0 ? (
         <section className="mt-8 space-y-6">
           {lesson.sections.map((section, sectionIndex) => {
             const currentTarget = sectionTargets[sectionIndex];
@@ -179,7 +193,23 @@ export default async function LessonPage({ params }: LessonPageProps) {
               Review vocabulary
             </Link>
           </div>
-          <VocabTable items={lesson.vocab} />
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
+              <span>
+                Show vocabulary ({lesson.vocab.length}{" "}
+                {lesson.vocab.length === 1 ? "word" : "words"})
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-stone-500 transition-transform group-open:rotate-90"
+              >
+                ▸
+              </span>
+            </summary>
+            <div className="border-t border-stone-200 p-4">
+              <VocabTable items={lesson.vocab} />
+            </div>
+          </details>
         </section>
       ) : null}
 

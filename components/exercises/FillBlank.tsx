@@ -64,6 +64,11 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
   const explanation = submitted
     ? resolveExerciseExplanation(exercise, anyWrong ? "wrong" : "correct")
     : null;
+  const needsKeyboardHint =
+    /[äöüßÄÖÜ]/.test(exercise.sentence) ||
+    exercise.blanks.some((blank) =>
+      blank.answers.some((answer) => /[äöüßÄÖÜ]/.test(answer)),
+    );
 
   return (
     <div>
@@ -73,6 +78,12 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
       {exercise.translation ? (
         <p className="mt-2 text-sm italic text-stone-500">
           Translation: {exercise.translation}
+        </p>
+      ) : null}
+
+      {needsKeyboardHint ? (
+        <p className="mt-1 text-xs text-stone-500">
+          Keyboard tip: type ss for ß, and ae, oe, ue for ä, ö, ü.
         </p>
       ) : null}
 

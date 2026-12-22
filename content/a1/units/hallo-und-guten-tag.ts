@@ -881,7 +881,7 @@ export const halloUndGutenTag: Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "Special occasions have their own fixed phrases. A wish or congratulation is often called ein Glückwunsch, and the plural Glückwünsche means congratulations or best wishes. For a birthday, say Herzlichen Glückwunsch zum Geburtstag! (Happy birthday!) or Alles Gute zum Geburtstag! (All the best for your birthday!). For Christmas, Frohe Weihnachten! For the New Year, Frohes neues Jahr! At meals, Guten Appetit! (Enjoy your meal!), and when people clink glasses, Prost! or Zum Wohl! (Cheers!).",
+          text: "Special occasions have their own fixed phrases. A wish or congratulation is often called ein Glückwunsch, and the plural Glückwünsche means congratulations or best wishes. For a birthday, say Herzlichen Glückwunsch zum Geburtstag! (Happy birthday!) or Alles Gute zum Geburtstag! (All the best for your birthday!). For Christmas, Frohe Weihnachten! For the New Year, German has a short, a full, and a long form. Before midnight on New Year's Eve, say Guten Rutsch! (short), Einen guten Rutsch ins neue Jahr! (full), or the warmer long form Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! (informal) or Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! (formal). After midnight and on New Year's Day, say Frohes neues Jahr! or Ein frohes neues Jahr! At meals, Guten Appetit! (Enjoy your meal!), and when people clink glasses, Prost! or Zum Wohl! (Cheers!).",
         },
         {
           type: "table",
@@ -892,8 +892,11 @@ export const halloUndGutenTag: Lesson = {
             ["birthday, alternative", "Alles Gute zum Geburtstag!", "All the best for your birthday!", "Danke schön!"],
             ["general good wishes", "Alles Gute!", "All the best!", "Danke!"],
             ["Christmas", "Frohe Weihnachten!", "Merry Christmas!", "Danke, dir auch! / Danke, Ihnen auch!"],
-            ["New Year", "Frohes neues Jahr!", "Happy New Year!", "Danke, dir auch! / Danke, Ihnen auch!"],
-            ["New Year's Eve, before midnight", "Guten Rutsch!", "Happy New Year!", "Danke, dir auch!"],
+            ["New Year's Eve, short", "Guten Rutsch!", "Have a good start into the New Year! (short)", "Danke, dir auch! / Danke, Ihnen auch!"],
+            ["New Year's Eve, full", "Einen guten Rutsch ins neue Jahr!", "Have a good start into the New Year!", "Danke, dir auch! / Danke, Ihnen auch!"],
+            ["New Year's Eve, long informal", "Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "I wish you a good start into the New Year and a happy, healthy New Year!", "Danke, das wünsche ich dir auch!"],
+            ["New Year's Eve, long formal", "Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "I wish you a good start into the New Year and a happy, healthy New Year!", "Vielen Dank, das wünsche ich Ihnen auch!"],
+            ["New Year / New Year's Day", "Frohes neues Jahr! / Ein frohes neues Jahr!", "Happy New Year!", "Danke, dir auch! / Danke, Ihnen auch!"],
             ["weekend", "Schönes Wochenende!", "Have a nice weekend!", "Danke, dir auch! / Danke, Ihnen auch!"],
             ["meal", "Guten Appetit!", "Enjoy your meal!", "Danke, gleichfalls!"],
             ["cheers", "Prost! / Zum Wohl!", "Cheers!", "Prost! / Zum Wohl!"],
@@ -906,6 +909,28 @@ export const halloUndGutenTag: Lesson = {
         {
           type: "paragraph",
           text: "Notice the replies. German often answers good wishes with Danke! or with Danke, dir auch! (Thanks, same to you, informal) and Danke, Ihnen auch! (Thanks, same to you, formal). For Guten Appetit, the natural reply is Danke, gleichfalls! (Thanks, likewise!). For Gesundheit, simply say Danke!. For a birthday, Vielen Dank! or Danke schön! is enough. The phrase dir auch mirrors du, and Ihnen auch mirrors Sie; keep the register matched.",
+        },
+        {
+          type: "paragraph",
+          text: "Look closely at the New Year phrases. Guten Rutsch! is the short version for friends, family, and colleagues you already address with du. Einen guten Rutsch ins neue Jahr! is the full version of the same wish. The long version adds a personal wish: Ich wünsche dir ... (informal) or Ich wünsche Ihnen ... (formal), followed by einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! Rutsch literally means a slide, so the phrase pictures sliding smoothly into the new year. Use these wishes before midnight. After midnight or on New Year's Day, Frohes neues Jahr! or Ein frohes neues Jahr! is the natural greeting.",
+        },
+        {
+          type: "gloss",
+          de: "Einen guten Rutsch ins neue Jahr!",
+          en: "Have a good start into the New Year!",
+          words: [
+            { word: "Einen", pos: "Artikel", en: "a", detail: "Indefinite article, masculine accusative" },
+            { word: "guten", pos: "Adjektiv", en: "good", detail: "Adjective with the masculine accusative ending -en" },
+            { word: "Rutsch", pos: "Nomen", en: "slide", detail: "Noun, masculine; literally a slide, here a smooth start" },
+            { word: "ins", pos: "Präposition", en: "into the", detail: "Contraction of in das" },
+            { word: "neue", pos: "Adjektiv", en: "new", detail: "Adjective with the neuter accusative ending -e" },
+            { word: "Jahr", pos: "Nomen", en: "year", detail: "Noun, neuter; capitalized" },
+          ],
+        },
+        {
+          type: "example",
+          de: "Guten Rutsch, Lukas! Danke, dir auch! Einen guten Rutsch ins neue Jahr, Frau Weber! Vielen Dank, Ihnen auch! Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! Frohes neues Jahr!",
+          en: "Have a good start into the New Year, Lukas! Thanks, same to you! Have a good start into the New Year, Mrs Weber! Many thanks, same to you! I wish you a good start into the New Year and a happy, healthy New Year! Happy New Year!",
         },
         {
           type: "example",
@@ -925,7 +950,7 @@ export const halloUndGutenTag: Lesson = {
         },
         {
           type: "tip",
-          text: "Write birthday and holiday greetings with capital letters on nouns and on the first word: Herzlichen Glückwunsch zum Geburtstag! Frohes neues Jahr! Guten Appetit! On a card or message, add the person's name and a short personal sentence, for example: Herzlichen Glückwunsch zum Geburtstag, Anna! Ich wünsche dir einen schönen Tag! (Happy birthday, Anna! I wish you a lovely day!)",
+          text: "Write birthday and holiday greetings with capital letters on nouns and on the first word: Herzlichen Glückwunsch zum Geburtstag! Einen guten Rutsch ins neue Jahr! Frohes neues Jahr! Guten Appetit! On a card or message, add the person's name and a short personal sentence, for example: Herzlichen Glückwunsch zum Geburtstag, Anna! Ich wünsche dir einen schönen Tag! (Happy birthday, Anna! I wish you a lovely day!). For a formal New Year message, keep Ihnen all the way through: Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!",
         },
       ],
     },
@@ -1385,6 +1410,10 @@ export const halloUndGutenTag: Lesson = {
     { id: "hallo-herzlichen-glueckwunsch-zum-geburtstag", de: "Herzlichen Glückwunsch zum Geburtstag!", en: "Happy birthday!", part: "phrase", phrase: true, audio: true },
     { id: "hallo-frohe-weihnachten", de: "Frohe Weihnachten!", en: "Merry Christmas!", part: "phrase", phrase: true, audio: true },
     { id: "hallo-frohes-neues-jahr", de: "Frohes neues Jahr!", en: "Happy New Year!", part: "phrase", phrase: true, audio: true },
+    { id: "hallo-guten-rutsch", de: "Guten Rutsch!", en: "Have a good start into the New Year! (short)", part: "phrase", phrase: true, audio: true },
+    { id: "hallo-einen-guten-rutsch-ins-neue-jahr", de: "Einen guten Rutsch ins neue Jahr!", en: "Have a good start into the New Year! (full)", part: "phrase", phrase: true, audio: true },
+    { id: "hallo-wuensche-dir-guten-rutsch", de: "Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", en: "I wish you a good start into the New Year and a happy, healthy New Year! (informal)", part: "phrase", phrase: true, audio: true },
+    { id: "hallo-wuensche-ihnen-guten-rutsch", de: "Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", en: "I wish you a good start into the New Year and a happy, healthy New Year! (formal)", part: "phrase", phrase: true, audio: true },
     { id: "hallo-guten-appetit", de: "Guten Appetit!", en: "Enjoy your meal!", part: "phrase", phrase: true, audio: true },
     { id: "hallo-prost", de: "Prost!", en: "Cheers!", part: "interjection", phrase: true, audio: true },
     { id: "hallo-gesundheit", de: "Gesundheit!", en: "Bless you!", part: "interjection", phrase: true, audio: true },
@@ -1590,6 +1619,22 @@ Mit freundlichen Grüßen
 David Mensah`, "circa 35 Wörter"),
       explainEn: "Check that the message has a formal salutation with Frau Weber, an introduction with your name, origin, and city, the formal question Wie geht es Ihnen?, and a formal closing with Mit freundlichen Grüßen and your name. Keep the formal Sie forms consistent and capitalize all nouns.",
       explainDe: "Prüfen Sie, ob die Nachricht eine formelle Anrede mit Frau Weber, eine Vorstellung mit Name, Herkunft und Wohnort, die formelle Frage Wie geht es Ihnen? und einen formellen Abschluss mit Mit freundlichen Grüßen und Ihrem Namen enthält. Verwenden Sie die formellen Sie-Formen durchgehend und schreiben Sie alle Nomen groß.",
+    },
+    fill1("hg73", "Neujahr 1: Kurzform", "Complete the short New Year wish.", "Guten ___! (short wish for New Year's Eve)", "Rutsch", "EN: The short New Year wish is Guten Rutsch! It is used before midnight on New Year's Eve. Rutsch is a masculine noun and is capitalized. DE: Der kurze Neujahrswunsch heißt Guten Rutsch! Er wird vor Mitternacht an Silvester verwendet. Rutsch ist ein maskulines Nomen und wird großgeschrieben.", "short form of Einen guten Rutsch ins neue Jahr", "Have a good start into the New Year! (short)"),
+    fill1("hg74", "Neujahr 2: Vollständige Form", "Complete the full New Year wish.", "Einen guten Rutsch ___ neue Jahr! (into the)", "ins", "EN: The full New Year wish is Einen guten Rutsch ins neue Jahr! ins is the contraction of in das. The phrase is used before midnight on New Year's Eve. DE: Der vollständige Neujahrswunsch heißt Einen guten Rutsch ins neue Jahr! ins ist die Kurzform von in das. Die Wendung verwendet man vor Mitternacht an Silvester.", "contraction of in das", "Have a good start into the New Year!"),
+    mc("hg75", "Neujahr 3: Die vollständige Form", "Choose the full New Year wish.", "Which phrase is the full version of the New Year wish?", ["Guten Rutsch!", "Einen guten Rutsch ins neue Jahr!", "Frohes neues Jahr!"], 1, "EN: Guten Rutsch! is the short form, Einen guten Rutsch ins neue Jahr! is the full form, and Frohes neues Jahr! is the general New Year greeting used after midnight or on New Year's Day. DE: Guten Rutsch! ist die Kurzform, Einen guten Rutsch ins neue Jahr! ist die vollständige Form und Frohes neues Jahr! ist der allgemeine Neujahrsgruß nach Mitternacht oder am Neujahrstag."),
+    mc("hg76", "Neujahr 4: Lange Form informell", "Choose the long informal New Year wish for a friend.", "You write a long New Year card to a friend before midnight. Which wish fits?", ["Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "Guten Rutsch!"], 1, "EN: The long informal form uses dir: Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! Ihnen is formal and does not fit a friend, and Guten Rutsch! is only the short form. DE: Die lange informelle Form verwendet dir: Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! Ihnen ist formell und passt nicht zu einer Freundin, und Guten Rutsch! ist nur die Kurzform."),
+    mc("hg77", "Neujahr 5: Lange Form formell", "Choose the long formal New Year wish for your boss.", "You write a New Year message to your boss, Frau Weber, before midnight. Which wish is correct and polite?", ["Ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr!", "Ich wünsche Ihnen ein glückliches neues Jahr und guten Rutsch dir!"], 1, "EN: With a boss or stranger, use the formal Ihnen: Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! dir is too informal, and the third option mixes Ihnen and dir in one sentence. DE: Bei einer Chefin oder einem Fremden verwendet man das formelle Ihnen: Ich wünsche Ihnen einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! dir ist zu informell, und die dritte Option mischt Ihnen und dir in einem Satz."),
+    listen("hg78", "Neujahr 6: Hören", "Listen and choose the correct meaning.", "Einen guten Rutsch ins neue Jahr!", ["Have a good start into the New Year!", "Happy birthday!", "Have a nice weekend!"], 0, "EN: Einen guten Rutsch ins neue Jahr! is the full New Year wish used before midnight. It is not a birthday wish or a weekend wish. DE: Einen guten Rutsch ins neue Jahr! ist der vollständige Neujahrswunsch vor Mitternacht. Es ist kein Geburtstagswunsch und kein Wochenendwunsch."),
+    {
+      ...write("hg79", "Neujahr 7: Eine Neujahrsnachricht schreiben", "Write a short informal New Year message to your friend Lena. Use a short wish and a long wish.", "Schreiben Sie eine kurze informelle Neujahrsnachricht an Ihre Freundin Lena. Verwenden Sie eine kurze und eine lange Form.", ["Informelle Begrüßung mit Hallo Lena, oder Liebe Lena,", "Kurzform Guten Rutsch! oder die vollständige Form Einen guten Rutsch ins neue Jahr!", "Lange Form mit Ich wünsche dir ... und ein glückliches, gesundes neues Jahr!", "Informeller Abschluss mit Liebe Grüße oder Viele Grüße"], `Hallo Lena,
+
+ich wünsche dir einen guten Rutsch ins neue Jahr und ein glückliches, gesundes neues Jahr! Guten Rutsch!
+
+Liebe Grüße
+Ada`, "circa 25 Wörter"),
+      explainEn: "Check that the message uses informal language with a friend: Hallo Lena or Liebe Lena, a short wish such as Guten Rutsch!, the full phrase Einen guten Rutsch ins neue Jahr!, a long wish with Ich wünsche dir ... und ein glückliches, gesundes neues Jahr!, and an informal closing. Do not use Ihnen, because Lena is your friend.",
+      explainDe: "Prüfen Sie, ob die Nachricht informell ist: Hallo Lena oder Liebe Lena, eine Kurzform wie Guten Rutsch!, die vollständige Wendung Einen guten Rutsch ins neue Jahr!, eine lange Form mit Ich wünsche dir ... und ein glückliches, gesundes neues Jahr! und ein informeller Abschluss. Verwenden Sie nicht Ihnen, weil Lena Ihre Freundin ist.",
     },
   ],
 };
