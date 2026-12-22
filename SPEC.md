@@ -433,6 +433,14 @@ A1 grammar basics mastery batch 2 added 2026-12-22:
   - `/l/a1/grammatik-kompakt-2/fragen-bilden-erklaert`: 21 sections, 104 vocabulary items, 64 exercises.
 - Each lesson now opens through a guided part roadmap and includes translations, explanations of why rules work, sentence breakdowns, common mistakes, dialogues, revision, and final tests.
 
+A1 formelle und informelle Anrede mastery rewrite added 2026-12-22:
+- Rebuilt `/l/a1/kennenlernen/formelle-und-informelle-anrede` into 22 sections, 115 vocabulary items, and 92 exercises across all seven exercise types, including 12 final test exercises.
+- Simplified the introduction to du, ihr, and Sie with singular and plural explained, added full comparison tables, and included euch, dir, and Ihnen.
+- Added detailed verb conjugation for regular verbs, pronunciation-related extra e, irregular sein and haben, vowel-changing verbs, and modal verbs.
+- Added possessive forms with endings, capitalization, and sentence examples.
+- Corrected etiquette guidance: age alone does not decide du or Sie, workplace conventions matter, Sie is a safe starting point in unfamiliar formal situations, du may be offered but not always, and continuing with Sie is acceptable.
+- Added formal and informal titles, greetings, farewells, everyday question categories, duzen and siezen, formal and informal messages, real-life scenarios, three translated dialogues, pronunciation and listening guidance, expanded common mistakes, revision, and a final test.
+
 A2 completeness pass added 2026-12-14:
 - All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
 - Three grammar extension lessons: fixed verb-preposition combinations, relative clause recognition, and pronunciation for fluent speaking.
@@ -476,5 +484,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 502 tests, production build (460 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 512 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz
