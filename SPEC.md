@@ -415,6 +415,15 @@ A1 Länder und Sprachen mastery rewrite added 2026-12-22:
 - Sentence analysis tables, two audio-friendly everyday dialogues, speaking prompts, 30 common mistakes, and a revision summary.
 - Vocabulary is grouped by category in the lesson table, and the lesson embeds an interactive country explorer with country and language audio plus country flashcards.
 
+A1 grammar basics mastery batch added 2026-12-22:
+- Rebuilt five compact foundation lessons into detailed guided lessons with English translations, "why" explanations, common mistakes, daily-life examples, and bilingual exercise feedback:
+  - `/l/a1/familie-und-freunde/adjektive-grundlagen`: 22 sections, 101 vocabulary items, 61 exercises.
+  - `/l/a1/grammatik-kompakt-1/pronomen-erklaert`: 22 sections, 56 vocabulary items, 55 exercises.
+  - `/l/a1/grammatik-kompakt-2/possessivpronomen-erklaert`: 20 sections, 81 vocabulary items, 50 exercises.
+  - `/l/a1/grammatik-kompakt-1/verben-erklaert`: 22 sections, 70 vocabulary items, 66 exercises.
+  - `/l/a1/grammatik-kompakt-1/faelle-erklaert`: 22 sections, 69 vocabulary items, 60 exercises.
+- Each lesson now opens through a guided part roadmap and includes sentence breakdowns, full conjugation or declension tables, translated dialogues, vocabulary groups, revision summaries, and final tests.
+
 A2 completeness pass added 2026-12-14:
 - All remaining thematic lessons authored across the nine thematic units, covering everyday stories, work, living, shopping, health, travel, culture, learning, and nature.
 - Three grammar extension lessons: fixed verb-preposition combinations, relative clause recognition, and pronunciation for fluent speaking.
@@ -458,5 +467,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 410 tests, production build (460 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 455 tests, production build (460 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz

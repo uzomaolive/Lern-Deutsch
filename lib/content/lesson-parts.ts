@@ -270,6 +270,166 @@ export const LESSON_PART_DEFINITIONS: Record<string, LessonPartDefinition[]> = {
       end: 25,
     },
   ],
+  "a1/familie-und-freunde/adjektive-grundlagen": [
+    {
+      title: "Teil 1: Adjektive verstehen",
+      summary: "What adjectives are, how they work after sein, and how they behave before nouns.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Warum Adjektive Endungen bekommen",
+      summary: "The basic ending rule, definite and indefinite articles, no article, and the ending overview.",
+      start: 5,
+      end: 9,
+    },
+    {
+      title: "Teil 3: Großschreibung und beschreibende Wörter",
+      summary: "Adjective capitalization, colors, size, shape, and appearance.",
+      start: 10,
+      end: 13,
+    },
+    {
+      title: "Teil 4: Menschen, Gefühle und Alltag beschreiben",
+      summary: "Personality, feelings, food, home, weather, and everyday descriptions.",
+      start: 14,
+      end: 17,
+    },
+    {
+      title: "Teil 5: Üben, Fehler und Wiederholung",
+      summary: "Opposites, adjective sentences, dialogues, common mistakes, revision, and final test.",
+      start: 18,
+      end: 22,
+    },
+  ],
+  "a1/grammatik-kompakt-1/pronomen-erklaert": [
+    {
+      title: "Teil 1: Pronomen erkennen",
+      summary: "What pronouns are, how they replace nouns, and the nominative pronouns.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Formen und Fälle",
+      summary: "Formal and informal address, why pronouns change, accusative and dative forms, and the full table.",
+      start: 5,
+      end: 9,
+    },
+    {
+      title: "Teil 3: Pronomen im Satz",
+      summary: "Agreement, word order, and the difference between pronouns, articles, and possessives.",
+      start: 10,
+      end: 12,
+    },
+    {
+      title: "Teil 4: Pronomen im Gespräch",
+      summary: "Questions, answers, everyday situations, and two dialogues.",
+      start: 13,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Analyse, Fehler und Wiederholung",
+      summary: "Sentence analysis, man and es, common mistakes, practical application, revision, and final test.",
+      start: 17,
+      end: 22,
+    },
+  ],
+  "a1/grammatik-kompakt-2/possessivpronomen-erklaert": [
+    {
+      title: "Teil 1: Besitz verstehen",
+      summary: "What possession means, owner stems, and why the ending changes.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Endungen und Tabellen",
+      summary: "Nominative, accusative, dative introduction, and the full possessive table.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: Besitzer und Formen unterscheiden",
+      summary: "sein versus ihr, the forms of you, and possessive articles versus pronouns.",
+      start: 9,
+      end: 11,
+    },
+    {
+      title: "Teil 4: Besitz im Alltag",
+      summary: "Family and home vocabulary, who owns what, sentence analysis, and two dialogues.",
+      start: 12,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Weitere Ausdrücke, Fehler und Wiederholung",
+      summary: "eigen, von and gehören, common mistakes, revision, and final test.",
+      start: 17,
+      end: 20,
+    },
+  ],
+  "a1/grammatik-kompakt-1/verben-erklaert": [
+    {
+      title: "Teil 1: Verben verstehen",
+      summary: "What verbs are, four kinds of verbs, infinitives, stems, endings, and why endings change.",
+      start: 1,
+      end: 6,
+    },
+    {
+      title: "Teil 2: Konjugation und wichtige Verben",
+      summary: "Personal pronouns, regular present tense, verbs in -t and -d, sein and haben, and strong verbs.",
+      start: 7,
+      end: 11,
+    },
+    {
+      title: "Teil 3: Trennbare Verben und Modalverben",
+      summary: "Separable verbs, separable verbs with modal verbs, and what modal verbs do.",
+      start: 12,
+      end: 14,
+    },
+    {
+      title: "Teil 4: Modalverben und Satzbau",
+      summary: "Modal verb forms, verb position 2, the sentence bracket, and questions.",
+      start: 15,
+      end: 18,
+    },
+    {
+      title: "Teil 5: Negation, Alltag und Wiederholung",
+      summary: "Negation, everyday dialogues, common mistakes, revision, and final test.",
+      start: 19,
+      end: 22,
+    },
+  ],
+  "a1/grammatik-kompakt-1/faelle-erklaert": [
+    {
+      title: "Teil 1: Die Fälle verstehen",
+      summary: "Why German uses cases, the four-case overview, nominative, and accusative.",
+      start: 1,
+      end: 5,
+    },
+    {
+      title: "Teil 2: Dativ, Genitiv und eine Szene",
+      summary: "Dative, genitive recognition, one scene with three cases, and the same noun in all cases.",
+      start: 6,
+      end: 9,
+    },
+    {
+      title: "Teil 3: Artikel und Fallfragen",
+      summary: "Article tables, why articles change, four steps to find the case, word order signals, and subject position.",
+      start: 10,
+      end: 14,
+    },
+    {
+      title: "Teil 4: Verben, Präpositionen und Pronomen",
+      summary: "Direct object versus receiver, accusative and dative verbs and prepositions, dative plural, and dative pronouns.",
+      start: 15,
+      end: 19,
+    },
+    {
+      title: "Teil 5: Besitz, Analyse und Wiederholung",
+      summary: "Genitive and von + dative, sentence analysis, everyday examples, common mistakes, and revision.",
+      start: 20,
+      end: 22,
+    },
+  ],
 };
 
 export function getLessonParts(
