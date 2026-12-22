@@ -1,4 +1,5 @@
 import { SpeakButton } from "@/components/ui/SpeakButton";
+import { CountryExplorer } from "@/components/lessons/CountryExplorer";
 import type { ContentBlock } from "@/content/schema";
 
 const POS_STYLES: Record<string, string> = {
@@ -139,6 +140,14 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                   </tbody>
                 </table>
               </div>
+            );
+          case "country-explorer":
+            return (
+              <CountryExplorer
+                key={index}
+                title={block.title}
+                items={block.items}
+              />
             );
         }
       })}

@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { ContentBlocks } from "./blocks";
 import { VocabTable } from "./VocabTable";
@@ -39,6 +40,46 @@ describe("ContentBlocks", () => {
     render(<ContentBlocks blocks={blocks} />);
     expect(screen.getByRole("button", { name: "Hear ah" })).toBeInTheDocument();
   });
+
+  it("renders an interactive country explorer", async () => {
+    const blocks: ContentBlock[] = [
+      {
+        type: "country-explorer",
+        items: [
+          {
+            country: "die Schweiz",
+            article: "die",
+            gender: "feminine",
+            from: "aus der Schweiz",
+            location: "in der Schweiz",
+            to: "in die Schweiz",
+            languages: "Deutsch, Französisch, Italienisch, Rätoromanisch",
+            masculine: "der Schweizer",
+            feminine: "die Schweizerin",
+          },
+          {
+            country: "die USA",
+            article: "die",
+            gender: "plural",
+            from: "aus den USA",
+            location: "in den USA",
+            to: "in die USA",
+            languages: "Englisch und viele weitere Sprachen",
+            masculine: "der Amerikaner",
+            feminine: "die Amerikanerin",
+          },
+        ],
+      },
+    ];
+    render(<ContentBlocks blocks={blocks} />);
+
+    expect(screen.getByText("aus der Schweiz")).toBeInTheDocument();
+    expect(screen.getByText("in die Schweiz")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "die USA" }));
+    expect(screen.getByText("aus den USA")).toBeInTheDocument();
+    expect(screen.getByText("die Amerikanerin")).toBeInTheDocument();
+  });
 });
 
 describe("VocabTable", () => {
@@ -61,5 +102,41 @@ describe("VocabTable", () => {
     expect(screen.getByText("die Familien")).toBeInTheDocument();
     expect(screen.getByText("Hallo")).toBeInTheDocument();
     expect(screen.getByText("hello")).toBeInTheDocument();
+  });
+
+  it("groups vocabulary by category when groups are provided", () => {
+    const items: VocabItem[] = [
+      {
+        id: "deutschland",
+        de: "Deutschland",
+        en: "Germany",
+        part: "country",
+      },
+      {
+        id: "deutsch",
+        de: "Deutsch",
+        en: "German (language)",
+        part: "language",
+      },
+      {
+        id: "extra",
+        de: "die Welt",
+        en: "the world",
+        part: "noun",
+      },
+    ];
+    render(
+      <VocabTable
+        items={items}
+        groups={[
+          { title: "Countries", parts: ["country"] },
+          { title: "Languages", parts: ["language"] },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: /Countries/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Languages/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /More words/ })).toBeInTheDocument();
+    expect(screen.getByText("die Welt")).toBeInTheDocument();
   });
 });

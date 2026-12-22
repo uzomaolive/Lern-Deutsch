@@ -542,4 +542,50 @@ export const translationOverrides: Record<string, string> = {
     "Part 4: More expressions and Perfekt",
   "Teil 5: Dialoge, Fehler und Wiederholung":
     "Part 5: Dialogues, mistakes, and revision",
+  "Teil 1: Länder und Artikel": "Part 1: Countries and articles",
+  "Teil 2: Woher, wo und wohin": "Part 2: Woher, wo, and wohin",
+  "Teil 3: Sprachen": "Part 3: Languages",
+  "Teil 4: Nationalitäten": "Part 4: Nationalities",
+  "Teil 5: Verben und Satzanalyse": "Part 5: Verbs and sentence analysis",
+  "Teil 6: Alltag, Fehler und Wiederholung":
+    "Part 6: Everyday life, mistakes, and revision",
+  "Lernziele: Was du in dieser Lektion lernst":
+    "Learning goals: what you will learn in this lesson",
+  "Länder ohne Artikel: Deutschland, Frankreich und Spanien":
+    "Countries without articles: Germany, France, and Spain",
+  "Länder mit Artikel: die Schweiz, die Türkei und die USA":
+    "Countries with articles: Switzerland, Turkey, and the USA",
+  "Warum sich der Artikel ändert: aus, in und der Kasus":
+    "Why the article changes: aus, in, and case",
+  "Woher? Herkunft mit aus + Dativ": "Woher? Origin with aus + dative",
+  "Wo? Ort mit in + Dativ": "Wo? Location with in + dative",
+  "Wohin? Ziel mit nach oder in + Akkusativ":
+    "Wohin? Destination with nach or in + accusative",
+  "Die Präpositionen im Vergleich: aus, in, nach":
+    "Prepositions compared: aus, in, nach",
+  "Sprachen benennen: Deutsch, Englisch und Französisch":
+    "Naming languages: German, English, and French",
+  "Sprachkenntnisse ausdrücken: von kein bis fließend":
+    "Expressing language ability: from kein to fließend",
+  "Fragen über Sprachen und Lernen": "Questions about languages and learning",
+  "Sprache als Nomen und Adjektiv: Großschreibung":
+    "Language as noun and adjective: capitalization",
+  "Nationalitäten als Adjektiv: Ich bin deutsch":
+    "Nationalities as adjectives: Ich bin deutsch",
+  "Nationalitäten als Nomen: Ich bin Deutscher oder Deutsche":
+    "Nationalities as nouns: Ich bin Deutscher or Deutsche",
+  "Nationalitäten im Überblick: Land, Sprache und Menschen":
+    "Nationalities at a glance: country, language, and people",
+  "Land, Sprache, Nationalität: Wörter unterscheiden":
+    "Country, language, nationality: telling the words apart",
+  "Verben und Konjugation: kommen, wohnen, fahren, sprechen, lernen, sein":
+    "Verbs and conjugation: kommen, wohnen, fahren, sprechen, lernen, sein",
+  "Satzanalyse 1: Woher und Wo": "Sentence analysis 1: Woher and Wo",
+  "Satzanalyse 2: Wohin und Sprachen":
+    "Sentence analysis 2: Wohin and languages",
+  "Dialog 1: Sich kennenlernen": "Dialogue 1: Getting to know each other",
+  "Dialog 2: Über Reisen sprechen": "Dialogue 2: Talking about travel",
+  "Sprechen: Stell dich vor": "Speaking: introduce yourself",
+  "Wiederholung: Das Wichtigste auf einen Blick":
+    "Revision: the essentials at a glance",
 };

@@ -12,6 +12,7 @@ describe("lesson parts", () => {
       "a1/kennenlernen/alphabet-und-aussprache",
       "a1/kennenlernen/artikel",
       "a1/kennenlernen/hallo-und-guten-tag",
+      "a1/kennenlernen/laender-und-sprachen",
       "a1/kennenlernen/nomen-und-verben",
       "a1/kennenlernen/sein-und-haben",
     ]);

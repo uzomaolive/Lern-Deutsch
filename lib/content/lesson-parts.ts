@@ -226,6 +226,50 @@ export const LESSON_PART_DEFINITIONS: Record<string, LessonPartDefinition[]> = {
       end: 22,
     },
   ],
+  "a1/kennenlernen/laender-und-sprachen": [
+    {
+      title: "Teil 1: Länder und Artikel",
+      summary:
+        "Learning goals, countries without articles, countries with articles, and why articles change.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Woher, wo und wohin",
+      summary:
+        "Origin, location, destination, and the preposition comparison for aus, in, and nach.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: Sprachen",
+      summary:
+        "Language names, proficiency expressions, questions about languages, and capitalization.",
+      start: 9,
+      end: 12,
+    },
+    {
+      title: "Teil 4: Nationalitäten",
+      summary:
+        "Nationality adjectives and nouns, the full country table, and country, language, and nationality word contrasts.",
+      start: 13,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Verben und Satzanalyse",
+      summary:
+        "Present tense conjugation and sentence analysis for origin, location, destinations, and languages.",
+      start: 17,
+      end: 19,
+    },
+    {
+      title: "Teil 6: Alltag, Fehler und Wiederholung",
+      summary:
+        "Two everyday dialogues, speaking practice, common mistakes, and revision.",
+      start: 20,
+      end: 24,
+    },
+  ],
 };
 
 export function getLessonParts(
