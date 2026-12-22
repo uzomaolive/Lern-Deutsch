@@ -590,6 +590,38 @@ export const LESSON_PART_DEFINITIONS: Record<string, LessonPartDefinition[]> = {
       end: 21,
     },
   ],
+  "a1/kennenlernen/formelle-und-informelle-anrede": [
+    {
+      title: "Teil 1: du, ihr und Sie verstehen",
+      summary: "The three forms of you, singular and plural, comparison, and when to use du or Sie.",
+      start: 1,
+      end: 4,
+    },
+    {
+      title: "Teil 2: Verben und Possessivformen",
+      summary: "Verb conjugation, irregular verbs, and the possessive forms dein, euer, and Ihr.",
+      start: 5,
+      end: 8,
+    },
+    {
+      title: "Teil 3: Titel, Fragen und Begrüßungen",
+      summary: "Herr and Frau, formal and informal questions, and greetings and farewells.",
+      start: 9,
+      end: 12,
+    },
+    {
+      title: "Teil 4: duzen, siezen und Nachrichten",
+      summary: "Offering and switching to du, formal and informal messages, and typical situations.",
+      start: 13,
+      end: 16,
+    },
+    {
+      title: "Teil 5: Dialoge, Aussprache und Wiederholung",
+      summary: "Three dialogues, pronunciation and listening, common mistakes, and revision.",
+      start: 17,
+      end: 22,
+    },
+  ],
 };
 
 export function getLessonParts(
