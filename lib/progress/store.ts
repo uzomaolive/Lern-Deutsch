@@ -155,10 +155,51 @@ export interface ProgressStore {
   save(state: ProgressState): void;
 }
 
+export function parseProgressState(parsed: unknown): ProgressState {
+  const root = toRecord(parsed, () => ({}));
+  const exercisesRaw = toRecord(root.exercises, () => ({}));
+  const vocabRaw = toRecord(root.vocab, () => ({}));
+  const reviewRaw = toRecord(root.review, () => ({}));
+  const goal = Number(root.dailyGoal);
+
+  return {
+    exercises: Object.fromEntries(
+      Object.entries(exercisesRaw).map(([key, value]) => [
+        key,
+        parseExercise(value),
+      ]),
+    ),
+    vocab: Object.fromEntries(
+      Object.entries(vocabRaw).map(([key, value]) => [key, parseVocab(value)]),
+    ),
+    lastActiveDay:
+      typeof root.lastActiveDay === "string" ? root.lastActiveDay : null,
+    streak:
+      typeof root.streak === "number" && Number.isFinite(root.streak)
+        ? Math.max(0, root.streak)
+        : 0,
+    seenFlashcards: parseStringArray(root.seenFlashcards),
+    favorites: parseStringArray(root.favorites),
+    difficult: parseStringArray(root.difficult),
+    review: Object.fromEntries(
+      Object.entries(reviewRaw).map(([key, value]) => [key, parseReview(value)]),
+    ),
+    notes: parseNotes(root.notes),
+    dailyGoal: Number.isFinite(goal) && goal > 0 ? Math.floor(goal) : 10,
+    dailyActivity: parseDailyActivity(root.dailyActivity),
+    placementLevel:
+      root.placementLevel === "a1" || root.placementLevel === "a2"
+        ? root.placementLevel
+        : null,
+  };
+}
+
 export class LocalStorageProgress implements ProgressStore {
+  constructor(private readonly storageKey: string = STORAGE_KEY) {}
+
   load(): ProgressState {
     if (typeof window === "undefined") return emptyState();
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(this.storageKey);
     if (!raw) return emptyState();
 
     let parsed: unknown;
@@ -168,46 +209,11 @@ export class LocalStorageProgress implements ProgressStore {
       return emptyState();
     }
 
-    const root = toRecord(parsed, () => ({}));
-    const exercisesRaw = toRecord(root.exercises, () => ({}));
-    const vocabRaw = toRecord(root.vocab, () => ({}));
-    const reviewRaw = toRecord(root.review, () => ({}));
-    const goal = Number(root.dailyGoal);
-
-    return {
-      exercises: Object.fromEntries(
-        Object.entries(exercisesRaw).map(([key, value]) => [
-          key,
-          parseExercise(value),
-        ]),
-      ),
-      vocab: Object.fromEntries(
-        Object.entries(vocabRaw).map(([key, value]) => [key, parseVocab(value)]),
-      ),
-      lastActiveDay:
-        typeof root.lastActiveDay === "string" ? root.lastActiveDay : null,
-      streak:
-        typeof root.streak === "number" && Number.isFinite(root.streak)
-          ? Math.max(0, root.streak)
-          : 0,
-      seenFlashcards: parseStringArray(root.seenFlashcards),
-      favorites: parseStringArray(root.favorites),
-      difficult: parseStringArray(root.difficult),
-      review: Object.fromEntries(
-        Object.entries(reviewRaw).map(([key, value]) => [key, parseReview(value)]),
-      ),
-      notes: parseNotes(root.notes),
-      dailyGoal: Number.isFinite(goal) && goal > 0 ? Math.floor(goal) : 10,
-      dailyActivity: parseDailyActivity(root.dailyActivity),
-      placementLevel:
-        root.placementLevel === "a1" || root.placementLevel === "a2"
-          ? root.placementLevel
-          : null,
-    };
+    return parseProgressState(parsed);
   }
 
   save(state: ProgressState): void {
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(this.storageKey, JSON.stringify(state));
   }
 }

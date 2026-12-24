@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from "vitest";
-import { LocalStorageProgress, ProgressState, emptyState } from "./store";
+import { LocalStorageProgress, ProgressState, emptyState, parseProgressState } from "./store";
 
 const SAMPLE_EXERCISE_KEY = "a1/kennenlernen/hallo-und-guten-tag:mc-gruessen";
 
@@ -93,5 +93,24 @@ describe("LocalStorageProgress", () => {
     const state = store.load();
     expect(state.exercises["k:1"]).toEqual({ best: 0, attempts: 0 });
     expect(state.vocab["v:1"]).toEqual({ correct: 0, known: false });
+  });
+
+  it("parses remote snapshots with parseProgressState", () => {
+    const state = parseProgressState({
+      exercises: { "k:1": { best: 100, attempts: 1 } },
+      dailyGoal: 25,
+      placementLevel: "a2",
+    });
+    expect(state.exercises["k:1"]).toEqual({ best: 100, attempts: 1 });
+    expect(state.dailyGoal).toBe(25);
+    expect(state.placementLevel).toBe("a2");
+    expect(parseProgressState(null)).toEqual(emptyState());
+  });
+
+  it("supports a separate storage key for signed-in caches", () => {
+    const store = new LocalStorageProgress("lern-deutsch:progress:user:u1");
+    store.save(SAMPLE);
+    expect(localStorage.getItem("lern-deutsch:progress:v1")).toBeNull();
+    expect(store.load()).toEqual(SAMPLE);
   });
 });
