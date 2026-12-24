@@ -30,6 +30,47 @@ is offline, the app works in local-only mode.
    API. Never put the service role key in the app or in `NEXT_PUBLIC_*`
    variables.
 
+## Google sign-in setup
+
+The account page supports Google OAuth through Supabase. The Google client
+secret stays in Supabase and is never added to app environment variables.
+
+1. In Supabase, open **Authentication > Providers > Google** and enable it.
+2. Copy the **Callback URL** shown in that provider screen. It looks like:
+
+   ```text
+   https://<project-ref>.supabase.co/auth/v1/callback
+   ```
+
+3. Open the [Google Cloud Console](https://console.cloud.google.com/), create or
+   select a project, and open **APIs & Services > OAuth consent screen**.
+4. Choose **External**, fill in the app name and support email, and keep the
+   scopes `openid`, `email`, and `profile`. Add test users while the app is in
+   testing mode.
+5. Open **Credentials > Create credentials > OAuth client ID > Web
+   application**.
+6. Add these **Authorized JavaScript origins**:
+
+   ```text
+   https://uzomaolive.github.io
+   http://localhost:3000
+   ```
+
+7. Add this **Authorized redirect URI** (the exact callback URL from step 2):
+
+   ```text
+   https://<project-ref>.supabase.co/auth/v1/callback
+   ```
+
+8. Copy the Google **Client ID** and **Client Secret** into the Supabase Google
+   provider settings and save.
+9. Confirm the app `/account` URLs are still in Supabase **Authentication > URL
+   Configuration**.
+
+The Account page will then show **Continue with Google** above the email form.
+Supabase creates the user on first Google sign-in and syncs progress the same
+way as email accounts.
+
 ## Local environment
 
 Add these to `.env.local`:

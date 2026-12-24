@@ -55,7 +55,7 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 
 ## Accounts and cloud sync
 
-Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Without Supabase environment variables the site stays local-only and the account page explains setup.
+Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Learners can sign in with email and password or Google. Without Supabase environment variables the site stays local-only and the account page explains setup.
 
 1. Create a Supabase project and run `supabase/schema.sql`.
 2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to `.env.local` and GitHub Actions repository variables.

@@ -18,6 +18,9 @@ describe("auth helpers", () => {
     expect(friendlyAuthError({ message: "Rate limit exceeded", status: 429 })).toContain(
       "Too many attempts",
     );
+    expect(friendlyAuthError({ message: "Unsupported provider: provider is not enabled" })).toContain(
+      "provider",
+    );
     expect(friendlyAuthError(null)).toBe(
       "Something went wrong with the account request. Please try again.",
     );

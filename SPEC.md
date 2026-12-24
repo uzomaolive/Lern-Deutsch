@@ -162,17 +162,17 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 - `/exam/a2` and its `lesen`, `hoeren`, `schreiben`, `sprechen` subroutes mirror the A1 trainer for the A2 exam.
 - `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
 - `/placement`, `/search`, `/review`, `/dashboard`, `/survival`, and `/sentence-construction` provide the learning tools, review, survival phrases, and sentence construction sections.
-- `/account` provides email/password sign in, account creation, cloud sync status, manual sync, and sign out.
+- `/account` provides email/password sign in, Google OAuth sign in, account creation, cloud sync status, manual sync, and sign out.
 - Unknown level/lesson slugs → `notFound()`.
 
 ### Cloud sync implementation notes
 
-- `components/auth/AuthProvider.tsx` owns the Supabase session and auth actions.
+- `components/auth/AuthProvider.tsx` owns the Supabase session and auth actions, including email/password and Google OAuth.
 - `components/progress/ProgressProvider.tsx` switches between guest storage and per-user caches, merges snapshots, debounces uploads, and pulls updates on sign-in, focus, reconnect, and every 60 seconds.
 - `lib/progress/merge.ts` merges exercise, vocabulary, review, note, and activity state without losing work from either device.
 - `lib/sync/progress.ts` handles the `user_progress` row reads/writes and per-user local cache metadata.
 - `supabase/schema.sql` defines the table, size guard, grants, and row level security policies.
-- `docs/cloud-sync.md` documents setup, redirect URLs, environment variables, and security notes.
+- `docs/cloud-sync.md` documents setup, redirect URLs, Google OAuth provider setup, environment variables, and security notes.
 
 Planned shells are not routable (no lesson page exists for them); the map links them to nothing until authored, showing a "Coming soon" state instead. The completed A1 and A2 courses no longer have planned lessons.
 
@@ -495,5 +495,5 @@ Goethe A1 trainer added 2026-12-04:
   - [x] Course map shows unit progress, next-up, coming-soon states
   - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 (home + lesson, desktop + mobile)
   - [x] Goethe A1 trainer live at `/exam` and Goethe A2 trainer live at `/exam/a2` with timed reading, listening, writing, and speaking practice
-  - [x] Final gate: lint, typecheck, 537 tests, production build (461 pages), and route crawl pass
+  - [x] Final gate: lint, typecheck, 538 tests, production build (461 pages), and route crawl pass
   - [x] Landeskunde reference live at `/culture` with Germany facts, 16 states, neighbours, language facts, culture, and a 20-question quiz
