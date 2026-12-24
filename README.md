@@ -1,6 +1,6 @@
 # Lern Deutsch A1-A2
 
-Interactive German course covering the complete A1-A2 syllabus: grammar, vocabulary, and exercises. No backend: content ships as typed data files, progress lives in the browser (localStorage).
+Interactive German course covering the complete A1-A2 syllabus: grammar, vocabulary, and exercises. Content ships as typed data files. Progress saves locally in the browser, and optional Supabase accounts sync progress across devices while signed in.
 
 ## Commands
 
@@ -47,11 +47,21 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 
 ## Structure
 
-- `app/` Next.js App Router routes. `/` is the course map; `/l/[level]/[unit]/[lesson]` are lesson pages; `/exam` and `/exam/a2` are the Goethe A1 and A2 trainers with timed skill tests, writing labs, and speaking simulations; `/vocabulary` and `/vocabulary/a2` are the vocabulary tests; `/culture` is the Germany and German language reference; `/facts` collects Did You Know facts about German, Germany, culture, and learning; `/placement`, `/search`, `/dashboard`, `/review`, `/survival`, and `/sentence-construction` provide the placement test, search, progress dashboard, spaced vocabulary review, survival phrases, and sentence construction lab. Dark mode is available site-wide.
+- `app/` Next.js App Router routes. `/` is the course map; `/l/[level]/[unit]/[lesson]` are lesson pages; `/exam` and `/exam/a2` are the Goethe A1 and A2 trainers with timed skill tests, writing labs, and speaking simulations; `/vocabulary` and `/vocabulary/a2` are the vocabulary tests; `/culture` is the Germany and German language reference; `/facts` collects Did You Know facts about German, Germany, culture, and learning; `/placement`, `/search`, `/dashboard`, `/review`, `/survival`, `/sentence-construction`, and `/account` provide the placement test, search, progress dashboard, spaced vocabulary review, survival phrases, sentence construction lab, and account cloud sync. Dark mode is available site-wide.
 - `content/` typed curriculum data: levels, units, lessons, vocab, exercises. A1 is complete: 19 units, 144 lessons, 3,452 exercises, 8,537 vocabulary items, ten Goethe mock papers with 45 exercises each, the A1 Meisterklasse deep-practice unit, a quiz arena, a pronoun and sentence-structure workshop, the A1 Feinschliff unit, and the full Goethe A1 word list. A2 is complete: 13 units, 112 lessons, 1,520 exercises, 1,320 vocabulary items, 50 thematic lessons, 41 grammar lessons, the A2 Vertiefung deep-practice unit, and 11 exam-prep lessons including ten 42-exercise mock papers. German unit titles, lesson titles, and section headings show an English gloss in brackets. Long lessons open with a part-based lesson roadmap, show one sub-section at a time, split exercises into practice sets of eight, and keep the vocabulary table folded behind a show button. Vocabulary tables can be grouped into named categories, and Länder und Sprachen includes an interactive country explorer, pronunciation audio on country and language tables, and expanded country and language lists.
 - `components/` UI, syllabus, lesson, and exercise components.
 - `lib/` pure domain logic: progress store, scoring, streak, TTS.
 - `SPEC.md` the product spec (success criteria, syllabus inventory, scoring rules). `tasks/` holds the build plan and task list.
+
+## Accounts and cloud sync
+
+Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Without Supabase environment variables the site stays local-only and the account page explains setup.
+
+1. Create a Supabase project and run `supabase/schema.sql`.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to `.env.local` and GitHub Actions repository variables.
+3. Add the `/account` redirect URL in Supabase Authentication settings.
+
+Full setup steps are in `docs/cloud-sync.md`.
 
 ## Development notes
 
