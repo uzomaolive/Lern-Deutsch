@@ -25,6 +25,7 @@ function signedOut(configured = true) {
     user: null,
     signIn: vi.fn().mockResolvedValue({}),
     signUp: vi.fn().mockResolvedValue({}),
+    signInWithGoogle: vi.fn().mockResolvedValue({}),
     signOut: vi.fn().mockResolvedValue({}),
   };
 }
@@ -36,6 +37,7 @@ function signedIn() {
     user: { id: "user-1", email: "learner@example.com" },
     signIn: vi.fn(),
     signUp: vi.fn(),
+    signInWithGoogle: vi.fn().mockResolvedValue({}),
     signOut: vi.fn().mockResolvedValue({}),
   };
 }
@@ -74,6 +76,23 @@ describe("AccountView", () => {
 
     expect(auth.signIn).toHaveBeenCalledWith("learner@example.com", "secret1");
     expect(await screen.findByRole("status")).toHaveTextContent(/Signed in/);
+  });
+
+  it("starts Google sign-in and shows provider errors", async () => {
+    const auth = signedOut();
+    auth.signInWithGoogle.mockResolvedValue({
+      error: "This sign-in provider is not enabled yet.",
+    });
+    authMock.value = auth;
+    render(<AccountView />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Continue with Google" }),
+    );
+    expect(auth.signInWithGoogle).toHaveBeenCalled();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This sign-in provider is not enabled yet.",
+    );
   });
 
   it("shows an error returned by Supabase", async () => {

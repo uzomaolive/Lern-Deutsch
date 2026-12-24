@@ -28,6 +28,7 @@ export interface AuthContextValue {
   user: User | null;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signUp: (email: string, password: string) => Promise<AuthResult>;
+  signInWithGoogle: () => Promise<AuthResult>;
   signOut: () => Promise<AuthResult>;
 }
 
@@ -102,6 +103,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return {};
   }, []);
 
+  const signInWithGoogle = useCallback(async (): Promise<AuthResult> => {
+    const client = getSupabaseClient();
+    if (!client) return { error: "Cloud sync is not configured in this build." };
+    const { error } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: getAccountRedirectUrl(),
+        queryParams: { prompt: "select_account" },
+      },
+    });
+    if (error) return { error: friendlyAuthError(error) };
+    return {};
+  }, []);
+
   const signOut = useCallback(async (): Promise<AuthResult> => {
     const client = getSupabaseClient();
     if (!client) return {};
@@ -111,8 +126,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ configured, loading, user, signIn, signUp, signOut }),
-    [configured, loading, user, signIn, signUp, signOut],
+    () => ({ configured, loading, user, signIn, signUp, signInWithGoogle, signOut }),
+    [configured, loading, user, signIn, signUp, signInWithGoogle, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

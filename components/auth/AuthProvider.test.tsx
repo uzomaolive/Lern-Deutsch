@@ -16,7 +16,7 @@ vi.mock("@/lib/auth/supabase", () => ({
 import { AuthProvider, useAuth } from "./AuthProvider";
 
 function Probe() {
-  const { loading, user, signIn, signUp, signOut } = useAuth();
+  const { loading, user, signIn, signUp, signInWithGoogle, signOut } = useAuth();
   return (
     <div>
       <p data-testid="state">
@@ -33,6 +33,9 @@ function Probe() {
         onClick={() => void signUp("new@example.com", "secret1")}
       >
         Do sign up
+      </button>
+      <button type="button" onClick={() => void signInWithGoogle()}>
+        Do Google
       </button>
       <button type="button" onClick={() => void signOut()}>
         Do sign out
@@ -55,6 +58,7 @@ function fakeClient() {
         data: { user: { id: "u2" }, session: null },
         error: null,
       }),
+      signInWithOAuth: vi.fn().mockResolvedValue({ error: null }),
       signOut: vi.fn().mockResolvedValue({ error: null }),
     },
   };
@@ -101,6 +105,15 @@ describe("AuthProvider", () => {
       email: "new@example.com",
       password: "secret1",
       options: { emailRedirectTo: "https://example.test/Lern-Deutsch/account" },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Do Google" }));
+    expect(client.auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: {
+        redirectTo: "https://example.test/Lern-Deutsch/account",
+        queryParams: { prompt: "select_account" },
+      },
     });
 
     await userEvent.click(screen.getByRole("button", { name: "Do sign out" }));

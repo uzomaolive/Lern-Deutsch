@@ -18,6 +18,9 @@ export function friendlyAuthError(error: { message?: string; status?: number } |
   if (message.includes("invalid email")) {
     return "Enter a valid email address.";
   }
+  if (message.includes("provider is not enabled") || message.includes("unsupported provider")) {
+    return "This sign-in provider is not enabled yet. Check the Supabase Authentication provider settings.";
+  }
   return "Something went wrong with the account request. Please try again.";
 }
 
