@@ -195,6 +195,14 @@ Planned shells are not routable (no lesson page exists for them); the map links 
 - `LessonExercises` keeps practice sets of eight, adds set progress, exercise type badges, star scores, and a one-at-a-time focus mode with previous, next, and jump controls. Choice, fill-in-the-blank, matching, and word-order exercises include keyboard and assistive-technology improvements, and bilingual feedback labels clarify correct and incorrect states.
 - `LessonSummary` combines exercise progress, section visits, and flashcard mastery into a completion summary with weak areas, revision recommendations, and next lesson guidance. It marks a lesson complete only when every exercise reaches the completion threshold.
 
+### B1 and B2 curriculum roadmap
+
+- `tasks/b1-b2-plan.md` maps B1 and B2 as 17 units and 120 lessons each: 12 thematic units of 6 lessons, 18 grammar lessons, 18 exam preparation lessons, 4 reading lessons, 4 vocabulary lessons, and 4 Meisterklasse lessons.
+- Each level targets 6 Goethe mock papers, 6 telc mock papers, 4 skill trainers, 2 exam guides, and dedicated `/exam/b1` and `/exam/b2` hubs.
+- Phase 0 extends `LevelId`, repository, sidebar, dashboard, placement, vocabulary catalogue, search, and exam helpers to four levels before B1 content work begins.
+- B1 unlocks after the `b1-einstieg` pilot unit is ready. B2 unlocks after the `b2-kommunikation-meinungen` pilot unit is ready.
+- Detailed tasks, acceptance criteria, checkpoints, and recommended decisions live in `tasks/b1-b2-todo.md`.
+
 ## 11. Code Style
 
 - Strict TypeScript everywhere; `noUncheckedIndexedAccess` style discipline on arrays (guard before indexing).
