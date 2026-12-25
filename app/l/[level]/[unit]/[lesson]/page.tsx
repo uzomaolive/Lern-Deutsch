@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContentBlocks } from "@/components/lessons/blocks";
 import { VocabTable } from "@/components/lessons/VocabTable";
 import { LessonExercises } from "@/components/lessons/LessonExercises";
+import { LessonHeader } from "@/components/lessons/LessonHeader";
 import { LessonNotes } from "@/components/lessons/LessonNotes";
 import { LessonSections } from "@/components/lessons/LessonSections";
 import { repository } from "@/content";
-import { getLessonParts } from "@/lib/content/lesson-parts";
+import { estimateLessonMinutes } from "@/lib/content/duration";
+import { getLessonReaderParts } from "@/lib/content/lesson-parts";
 import { englishFor } from "@/lib/i18n/headings";
 
 interface LessonPageProps {
@@ -46,14 +47,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   const unitTitleEn = englishFor(unit.title);
   const lessonTitleEn = englishFor(lesson.title);
-
-  const unitIndex = level.units.findIndex((candidate) => candidate.id === unit.id);
+  const unitIndex = level.units.findIndex(
+    (candidate) => candidate.id === unit.id,
+  );
 
   const flats = repository.allLessons();
   const currentIndex = flats.findIndex(
     (flat) =>
-      flat.key ===
-      repository.lessonKey(level.id, unit.id, lesson.id),
+      flat.key === repository.lessonKey(level.id, unit.id, lesson.id),
   );
   const nextReady = flats
     .slice(currentIndex + 1)
@@ -66,20 +67,12 @@ export default async function LessonPage({ params }: LessonPageProps) {
     : null;
 
   const lessonKey = repository.lessonKey(level.id, unit.id, lesson.id);
-  const lessonParts = getLessonParts(lessonKey, lesson.sections);
-  const sectionTargets = lesson.sections.map((section, index) => ({
-    id: `section-${index + 1}`,
-    heading: section.heading,
-  }));
-  const trailingTargets = [
-    lesson.vocab.length > 0
-      ? { id: "vocabulary", heading: "Vocabulary" }
-      : null,
-    lesson.exercises.length > 0
-      ? { id: "exercises", heading: "Exercises" }
-      : null,
-  ].filter((target): target is { id: string; heading: string } => target !== null);
-  const allTargets = [...sectionTargets, ...trailingTargets];
+  const reader = getLessonReaderParts(lessonKey, lesson.sections);
+  const durationMinutes = estimateLessonMinutes({
+    sections: lesson.sections.length,
+    exercises: lesson.exercises.length,
+    vocab: lesson.vocab.length,
+  });
   const afterSections =
     lesson.vocab.length > 0
       ? { href: "#vocabulary", label: "Vocabulary" }
@@ -91,74 +84,31 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
-      <nav aria-label="Breadcrumb" className="text-sm text-stone-500">
-        <Link href="/" className="hover:text-amber-700">
-          Course
-        </Link>
-        <span aria-hidden="true"> / </span>
-        <span>
-          {level.title} · Unit {unitIndex + 1}: {unit.title}
-          {unitTitleEn ? (
-            <span className="text-stone-400"> ({unitTitleEn})</span>
-          ) : null}
-        </span>
-      </nav>
+      <LessonHeader
+        levelId={level.id}
+        levelTitle={level.title}
+        unitIndex={unitIndex}
+        unitTitle={unit.title}
+        unitTitleEn={unitTitleEn}
+        lessonTitle={lesson.title}
+        lessonTitleEn={lessonTitleEn}
+        summary={lesson.summary}
+        durationMinutes={durationMinutes}
+        sectionCount={lesson.sections.length}
+        exerciseCount={lesson.exercises.length}
+        vocabCount={lesson.vocab.length}
+      />
 
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-900">
-        {lesson.title}
-      </h1>
-      {lessonTitleEn ? (
-        <p className="mt-1 text-base text-stone-500">({lessonTitleEn})</p>
-      ) : null}
-      <p className="mt-2 text-stone-600">{lesson.summary}</p>
-
-      {lessonParts ? (
-        <LessonSections parts={lessonParts} afterSections={afterSections} />
-      ) : lesson.sections.length > 0 ? (
-        <section className="mt-8 space-y-6">
-          {lesson.sections.map((section, sectionIndex) => {
-            const currentTarget = sectionTargets[sectionIndex];
-            const nextTarget = allTargets[sectionIndex + 1];
-            return (
-              <section key={section.heading} id={currentTarget.id}>
-                <h2 className="mb-3 text-xl font-semibold text-stone-900">
-                  {section.heading}
-                  {englishFor(section.heading) ? (
-                    <>
-                      {" "}
-                      <span className="text-sm font-normal text-stone-500">
-                        ({englishFor(section.heading)})
-                      </span>
-                    </>
-                  ) : null}
-                </h2>
-                <ContentBlocks blocks={section.blocks} />
-                {nextTarget ? (
-                  <nav aria-label="Next section" className="mt-6">
-                    <a
-                      href={`#${nextTarget.id}`}
-                      className="flex w-full items-center justify-between gap-3 rounded-lg border border-amber-600 bg-amber-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-                    >
-                      <span>
-                        Next section:{" "}
-                        <span className="font-bold underline underline-offset-2">
-                          {nextTarget.heading}
-                        </span>
-                      </span>
-                      <span aria-hidden="true" className="text-lg leading-none">
-                        ↓
-                      </span>
-                    </a>
-                  </nav>
-                ) : null}
-              </section>
-            );
-          })}
-        </section>
+      {reader.parts.some((part) => part.sections.length > 0) ? (
+        <LessonSections
+          parts={reader.parts}
+          grouped={reader.grouped}
+          afterSections={afterSections}
+        />
       ) : null}
 
       {lesson.vocab.length > 0 ? (
-        <section className="mt-10" id="vocabulary">
+        <section className="mt-10 scroll-mt-24" id="vocabulary">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-xl font-semibold text-stone-900">Vocabulary</h2>
             <Link
@@ -189,7 +139,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
       ) : null}
 
       {lesson.exercises.length > 0 ? (
-        <section className="mt-10 space-y-6" id="exercises">
+        <section className="mt-10 scroll-mt-24 space-y-6" id="exercises">
           <h2 className="text-xl font-semibold text-stone-900">Exercises</h2>
           <LessonExercises
             levelId={level.id}
@@ -208,7 +158,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         <nav aria-label="Next lesson" className="mt-10">
           <Link
             href={nextLesson.href}
-            className="flex w-full items-center justify-between gap-3 rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm transition-colors hover:border-amber-600 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+            className="flex w-full items-center justify-between gap-3 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm transition-colors hover:border-amber-600 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
           >
             <span>
               <span className="block text-xs font-medium uppercase tracking-wide text-stone-500">
@@ -218,7 +168,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 {nextLesson.title}
               </span>
             </span>
-            <span aria-hidden="true" className="text-lg leading-none text-amber-700">
+            <span
+              aria-hidden="true"
+              className="text-lg leading-none text-amber-700"
+            >
               →
             </span>
           </Link>

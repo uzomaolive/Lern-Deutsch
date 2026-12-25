@@ -41,6 +41,43 @@ describe("ContentBlocks", () => {
     expect(screen.getByRole("button", { name: "Hear ah" })).toBeInTheDocument();
   });
 
+  it("hides full-sentence translations when requested and labels language", () => {
+    render(
+      <ContentBlocks
+        showTranslations={false}
+        blocks={[
+          {
+            type: "example",
+            de: "Guten Morgen.",
+            en: "Good morning.",
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Guten Morgen.")).toHaveAttribute("lang", "de");
+    expect(screen.queryByText("Good morning.")).not.toBeInTheDocument();
+  });
+
+  it("exposes horizontal tables as named keyboard-scrollable regions", () => {
+    render(
+      <ContentBlocks
+        blocks={[
+          {
+            type: "table",
+            caption: "sein",
+            head: ["ich"],
+            rows: [["bin"]],
+          },
+        ]}
+      />,
+    );
+
+    const region = screen.getByRole("region", { name: "sein table" });
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("cell", { name: "bin" })).toBeInTheDocument();
+  });
+
   it("renders an interactive country explorer", async () => {
     const blocks: ContentBlock[] = [
       {
@@ -138,5 +175,44 @@ describe("VocabTable", () => {
     expect(screen.getByRole("heading", { name: /Languages/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /More words/ })).toBeInTheDocument();
     expect(screen.getByText("die Welt")).toBeInTheDocument();
+  });
+
+  it("filters vocabulary and can hide English answers", async () => {
+    const items: VocabItem[] = [
+      {
+        id: "familie",
+        de: "die Familie",
+        en: "the family",
+        part: "noun f.",
+        plural: "die Familien",
+      },
+      {
+        id: "hallo",
+        de: "Hallo",
+        en: "hello",
+        part: "interjection",
+        phrase: true,
+      },
+    ];
+    render(<VocabTable items={items} />);
+
+    const search = screen.getByRole("searchbox", {
+      name: "Search vocabulary",
+    });
+    await userEvent.type(search, "Familie");
+    expect(screen.getByText("die Familie")).toBeInTheDocument();
+    expect(screen.queryByText("Hallo")).not.toBeInTheDocument();
+    expect(screen.getByText("1 of 2 words")).toBeInTheDocument();
+
+    await userEvent.clear(search);
+    await userEvent.click(screen.getByRole("button", { name: "Hide English" }));
+    expect(screen.queryByText("the family")).not.toBeInTheDocument();
+    expect(screen.queryByText("hello")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show English" }),
+    ).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.type(search, "xyz");
+    expect(screen.getByText(/No words match/)).toBeInTheDocument();
   });
 });

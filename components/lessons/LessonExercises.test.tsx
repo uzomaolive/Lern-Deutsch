@@ -97,6 +97,72 @@ describe("LessonExercises with ProgressProvider", () => {
     ).toHaveAttribute("href", "/l/a1/kennenlernen/alphabet-und-aussprache");
   });
 
+  it("supports one-at-a-time focus mode with exercise navigation", async () => {
+    renderLesson();
+
+    const focusToggle = screen.getByRole("button", { name: "One at a time" });
+    await userEvent.click(focusToggle);
+    expect(focusToggle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Der richtige Gruß")).toBeInTheDocument();
+    expect(screen.queryByText("Grußkarten")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Showing exercise 1 of 2: Der richtige Gruß"),
+    ).toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Next exercise" }),
+    );
+    expect(screen.getByText("Grußkarten")).toBeInTheDocument();
+    expect(screen.queryByText("Der richtige Gruß")).not.toBeInTheDocument();
+    expect(screen.getByText("Exercise 2")).toBeInTheDocument();
+    expect(
+      screen.getByText("Showing exercise 2 of 2: Grußkarten"),
+    ).toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Previous exercise" }),
+    );
+    expect(screen.getByText("Der richtige Gruß")).toBeInTheDocument();
+  });
+
+  it("resets focus mode to the first exercise when changing practice sets", async () => {
+    const many: Exercise[] = Array.from({ length: 10 }, (_, index) => ({
+      id: `mc-${index + 1}`,
+      type: "multiple-choice",
+      title: `Frage ${index + 1}`,
+      instruction: "Pick one answer.",
+      prompt: `Prompt ${index + 1}`,
+      options: ["A", "B"],
+      correctIndex: 0,
+    }));
+    render(
+      <ProgressProvider>
+        <LessonExercises
+          levelId="a1"
+          unitId="kennenlernen"
+          lessonId="hallo-und-guten-tag"
+          exercises={many}
+          nextLesson={null}
+          lessonStatus="ready"
+        />
+      </ProgressProvider>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "One at a time" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Next exercise" }),
+    );
+    expect(screen.getByText("Frage 2")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next set" }));
+    expect(screen.getByText("Practice set 2 of 2")).toBeInTheDocument();
+    expect(screen.getByText("Frage 9")).toBeInTheDocument();
+    expect(screen.queryByText("Frage 10")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Showing exercise 9 of 10: Frage 9"),
+    ).toBeInTheDocument();
+  });
+
   it("records flashcard mastery per card", async () => {
     renderLesson();
     await userEvent.click(screen.getByRole("button", { name: "Show answer" }));

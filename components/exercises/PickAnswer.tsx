@@ -92,13 +92,20 @@ export function PickAnswer({
           <SpeakButton text={prompt ?? ""} label="Play audio" className="h-12 w-12" />
         ) : prompt ? (
           <>
-            <p className="flex-1 text-lg text-stone-800">{prompt}</p>
+            <p lang="de" className="flex-1 text-lg text-stone-800">
+              {prompt}
+            </p>
             {promptAudio ? <SpeakButton text={prompt} /> : null}
           </>
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-2" role="group" aria-label="Answer options">
+      <div
+        className="mt-4 grid gap-2 sm:grid-cols-2"
+        role="group"
+        aria-label="Answer options"
+        lang="de"
+      >
         {options.map((option, index) => {
           const isCorrectOption = index === correctIndex;
           const isSelected = index === selected;
@@ -117,6 +124,7 @@ export function PickAnswer({
             <button
               key={option}
               type="button"
+              aria-pressed={isSelected}
               disabled={feedback !== "idle"}
               onClick={() => choose(index)}
               className={`rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${styles}`}

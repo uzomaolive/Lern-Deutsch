@@ -57,6 +57,14 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 
 Every route renders a persistent course sidebar on desktop and a fixed bottom tab bar on mobile. The sidebar has an A1, A2, B1, and B2 CEFR level switcher, a scrollable nested unit and lesson list with lesson numbers, estimated durations, circular progress rings, and padlock states for locked levels and planned lessons. Its pinned footer links to My Progress, Vocabulary, Speaking, Games, and Exam Prep. On smaller screens, the course list opens from a sticky Course menu bar as an accessible drawer, while the bottom tab bar keeps the five learning shortcuts one tap away.
 
+## Lesson experience
+
+Lesson pages open with a header that shows the level and unit trail, estimated study time, section, exercise, and vocabulary counts, plus quick links to the vocabulary and exercise sections. Every lesson uses the same reader: learners can move through one guided sub-section at a time or switch to the full lesson view, toggle full-sentence translations, and choose from three reading text sizes. A collapsible lesson contents list, part roadmap, section progress bar, live announcements for assistive technology, focus management on section changes, and URL hash links keep long lessons easy to navigate.
+
+Content blocks distinguish German and English with `lang` attributes, present examples, glosses, tips, and tables in clearer cards, and expose wide tables as named keyboard-scrollable regions. Vocabulary tables include search, an option to hide English answers for self-testing, labeled scroll regions, and the same language attributes.
+
+Exercises render as labeled cards with type badges, star scores, practice-set progress bars, and a focus mode that shows one exercise at a time with previous, next, and jump controls. Matching exercises label the German and English columns and announce mismatches, fill-in-the-blank inputs accept Enter to check, and option groups expose selection state.
+
 ## Accounts and cloud sync
 
 Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Learners can sign in with email and password or Google. Without Supabase environment variables the site stays local-only and the account page explains setup.

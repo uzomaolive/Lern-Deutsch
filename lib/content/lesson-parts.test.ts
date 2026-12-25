@@ -4,6 +4,7 @@ import { hasTranslation } from "@/lib/i18n/headings";
 import {
   LESSON_PART_DEFINITIONS,
   getLessonParts,
+  getLessonReaderParts,
 } from "./lesson-parts";
 
 describe("lesson parts", () => {
@@ -81,5 +82,44 @@ describe("lesson parts", () => {
     expect(
       getLessonParts("a1/familie-und-freunde/meine-familie", lesson.sections),
     ).toBeNull();
+  });
+
+  it("wraps simple lessons in one ungrouped reader part", () => {
+    const lesson = repository.getLesson("a1", "familie-und-freunde", "meine-familie");
+    expect(lesson).toBeDefined();
+    if (!lesson) return;
+
+    const reader = getLessonReaderParts(
+      "a1/familie-und-freunde/meine-familie",
+      lesson.sections,
+    );
+
+    expect(reader.grouped).toBe(false);
+    expect(reader.parts).toHaveLength(1);
+    expect(reader.parts[0].sections.map((section) => section.number)).toEqual(
+      lesson.sections.map((_, index) => index + 1),
+    );
+    expect(reader.parts[0].sections[0].id).toBe("section-1");
+    expect(reader.parts[0].sections[0].heading).toBe(
+      lesson.sections[0].heading,
+    );
+    expect(reader.parts[0].sections[0].blocks).toBe(lesson.sections[0].blocks);
+  });
+
+  it("keeps grouped lessons grouped", () => {
+    const lesson = repository.getLesson("a1", "kennenlernen", "hallo-und-guten-tag");
+    expect(lesson).toBeDefined();
+    if (!lesson) return;
+
+    const reader = getLessonReaderParts(
+      "a1/kennenlernen/hallo-und-guten-tag",
+      lesson.sections,
+    );
+
+    expect(reader.grouped).toBe(true);
+    expect(reader.parts).toHaveLength(5);
+    expect(reader.parts.flatMap((part) => part.sections)).toHaveLength(
+      lesson.sections.length,
+    );
   });
 });
