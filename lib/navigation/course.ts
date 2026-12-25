@@ -52,6 +52,7 @@ export type ShortcutIcon =
 export interface LearningShortcut {
   href: string;
   label: string;
+  compactLabel?: string;
   icon: ShortcutIcon;
 }
 
@@ -63,7 +64,12 @@ export const CEFR_LEVELS: readonly CefrLevelOption[] = [
 ];
 
 export const LEARNING_SHORTCUTS: readonly LearningShortcut[] = [
-  { href: "/dashboard", label: "My Progress", icon: "progress" },
+  {
+    href: "/dashboard",
+    label: "My Progress",
+    compactLabel: "Progress",
+    icon: "progress",
+  },
   { href: "/review", label: "Vocabulary", icon: "vocabulary" },
   { href: "/practice", label: "Speaking", icon: "speaking" },
   { href: "/games", label: "Games", icon: "games" },
