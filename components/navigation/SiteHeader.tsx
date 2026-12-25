@@ -29,7 +29,7 @@ export function SiteHeader() {
             Lern Deutsch
             <span className="hidden text-sm font-normal text-stone-500 sm:inline">
               {" "}
-              A1-A2
+              A1-B1
             </span>
           </span>
         </Link>

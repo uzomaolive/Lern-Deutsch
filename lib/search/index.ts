@@ -4,7 +4,7 @@ import { englishFor } from "@/lib/i18n/headings";
 
 export type SearchFilter = "all" | "lessons" | "vocabulary" | "grammar";
 export type SearchResultType = "lesson" | "vocabulary" | "grammar";
-export type LevelLabel = "A1" | "A2";
+export type LevelLabel = "A1" | "A2" | "B1" | "B2";
 
 export interface LessonHeading {
   heading: string;
@@ -130,7 +130,16 @@ export function normalizeSearchText(value: string): string {
 }
 
 function levelLabelFor(levelId: LevelId): LevelLabel {
-  return levelId === "a1" ? "A1" : "A2";
+  switch (levelId) {
+    case "a1":
+      return "A1";
+    case "a2":
+      return "A2";
+    case "b1":
+      return "B1";
+    case "b2":
+      return "B2";
+  }
 }
 
 function lessonUrl(
@@ -355,6 +364,8 @@ function buildIndex(): BuiltIndex {
     byLevel: {
       a1: { lessons: 0, vocabulary: 0, grammar: 0 },
       a2: { lessons: 0, vocabulary: 0, grammar: 0 },
+      b1: { lessons: 0, vocabulary: 0, grammar: 0 },
+      b2: { lessons: 0, vocabulary: 0, grammar: 0 },
     },
   };
 
@@ -376,6 +387,8 @@ export function searchIndexStats(): SearchIndexStats {
     byLevel: {
       a1: { ...SEARCH_INDEX.stats.byLevel.a1 },
       a2: { ...SEARCH_INDEX.stats.byLevel.a2 },
+      b1: { ...SEARCH_INDEX.stats.byLevel.b1 },
+      b2: { ...SEARCH_INDEX.stats.byLevel.b2 },
     },
   };
 }

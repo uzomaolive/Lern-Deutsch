@@ -5,7 +5,7 @@ describe("buildSidebarLevels", () => {
   it("builds slim level metadata with durations and exercise counts", () => {
     const levels = buildSidebarLevels();
 
-    expect(levels.map((level) => level.id)).toEqual(["a1", "a2"]);
+    expect(levels.map((level) => level.id)).toEqual(["a1", "a2", "b1"]);
     const a1 = levels[0];
     expect(a1.units.length).toBeGreaterThan(0);
     const lesson = a1.units[0].lessons[0];

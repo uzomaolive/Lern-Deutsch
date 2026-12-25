@@ -4,7 +4,7 @@
 
 Map the next two CEFR levels, B1 and B2, before authoring content. Both levels reuse the A1 and A2 architecture: typed content data, guided lesson reader, exercise engine, vocabulary tiers and cards, audio buttons, lesson summaries, progress storage, cloud sync, sidebar navigation, dashboard, placement test, and exam trainers.
 
-Status: mapping complete, implementation not started. The task checklist lives in `tasks/b1-b2-todo.md`.
+Status: mapping complete. Phase 0 level model work has started and the B1 pilot unit `b1-einstieg` is drafted and registered. B2 remains locked. The task checklist lives in `tasks/b1-b2-todo.md`.
 
 The target for each level is 17 units and 120 lessons:
 

@@ -63,14 +63,18 @@ describe("course navigation helpers", () => {
     expect(resolveCurrentLesson(levels, "/l/a1/u1/missing")).toBeNull();
   });
 
-  it("lists A1 through B2 with locked future levels", () => {
+  it("lists A1 through B2", () => {
     expect(CEFR_LEVELS.map((level) => level.id)).toEqual([
       "a1",
       "a2",
       "b1",
       "b2",
     ]);
-    expect(CEFR_LEVELS.filter((level) => level.available)).toHaveLength(2);
+    expect(parseLessonPath("/l/b1/b1-einstieg/meinungen-aeussern")).toEqual({
+      levelId: "b1",
+      unitId: "b1-einstieg",
+      lessonId: "meinungen-aeussern",
+    });
   });
 
   it("marks the active learning shortcut", () => {

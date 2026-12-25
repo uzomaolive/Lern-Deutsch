@@ -2,7 +2,7 @@
 
 Plan: `tasks/b1-b2-plan.md`
 
-Status: mapped, not yet started.
+Status: mapped. Draft progress: `LevelId` now includes B1 and B2, B1 is registered with the ready `b1-einstieg` unit (6 lessons, 120 vocabulary items, 72 exercises), and the B1 tab unlocks. B2 remains locked until its pilot. Foundation follow-ups still open: planned shells for remaining units, B1/B2 exam format doc and routes, B1 placement questions, and B2 registration.
 
 Conventions:
 

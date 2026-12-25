@@ -6,6 +6,7 @@ import { LevelSwitcher } from "./LevelSwitcher";
 export function CourseSidebarHeader({
   activeLevelId,
   activeLevel,
+  availableLevelIds,
   completedLessons,
   totalLessons,
   percent,
@@ -15,6 +16,7 @@ export function CourseSidebarHeader({
 }: {
   activeLevelId: CefrLevelId;
   activeLevel?: SidebarLevel;
+  availableLevelIds: ReadonlySet<CefrLevelId>;
   completedLessons: number;
   totalLessons: number;
   percent: number;
@@ -47,6 +49,7 @@ export function CourseSidebarHeader({
       <div className="mt-3">
         <LevelSwitcher
           activeLevelId={activeLevelId}
+          availableLevelIds={availableLevelIds}
           onSelect={onSelectLevel}
         />
       </div>

@@ -1,6 +1,6 @@
-# Lern Deutsch A1-A2
+# Lern Deutsch A1-B1
 
-Interactive German course covering the complete A1-A2 syllabus: grammar, vocabulary, and exercises. Content ships as typed data files. Progress saves locally in the browser, and optional Supabase accounts sync progress across devices while signed in.
+Interactive German course covering the complete A1 and A2 syllabuses plus the first B1 unit: grammar, vocabulary, and exercises. Content ships as typed data files. Progress saves locally in the browser, and optional Supabase accounts sync progress across devices while signed in.
 
 ## Commands
 
@@ -48,7 +48,7 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 ## Structure
 
 - `app/` Next.js App Router routes. `/` is the course map; `/l/[level]/[unit]/[lesson]` are lesson pages; `/exam` and `/exam/a2` are the Goethe A1 and A2 trainers with timed skill tests, writing labs, and speaking simulations; `/vocabulary` and `/vocabulary/a2` are the vocabulary tests; `/culture` is the Germany and German language reference; `/facts` collects Did You Know facts about German, Germany, culture, and learning; `/placement`, `/search`, `/dashboard`, `/review`, `/survival`, `/sentence-construction`, `/tools`, and `/account` provide the placement test, search, progress dashboard, spaced vocabulary review, survival phrases, sentence construction lab, tools hub, and account cloud sync. The sticky header groups links into Learn German and Tools & Guides multi-column mega menus with section headings and icons, plus an accordion mobile menu and Account action. Dark mode is available site-wide.
-- `content/` typed curriculum data: levels, units, lessons, vocab, exercises. A1 is complete: 19 units, 144 lessons, 3,452 exercises, 8,537 vocabulary items, ten Goethe mock papers with 45 exercises each, the A1 Meisterklasse deep-practice unit, a quiz arena, a pronoun and sentence-structure workshop, the A1 Feinschliff unit, and the full Goethe A1 word list. A2 is complete: 13 units, 112 lessons, 1,520 exercises, 1,320 vocabulary items, 50 thematic lessons, 41 grammar lessons, the A2 Vertiefung deep-practice unit, and 11 exam-prep lessons including ten 42-exercise mock papers. German unit titles, lesson titles, and section headings show an English gloss in brackets. Long lessons open with a part-based lesson roadmap, show one sub-section at a time, split exercises into practice sets of eight, and keep the vocabulary table folded behind a show button. Vocabulary tables can be grouped into named categories, and Länder und Sprachen includes an interactive country explorer, pronunciation audio on country and language tables, and expanded country and language lists.
+- `content/` typed curriculum data: levels, units, lessons, vocab, exercises. A1 is complete: 19 units, 144 lessons, 3,452 exercises, 8,537 vocabulary items, ten Goethe mock papers with 45 exercises each, the A1 Meisterklasse deep-practice unit, a quiz arena, a pronoun and sentence-structure workshop, the A1 Feinschliff unit, and the full Goethe A1 word list. A2 is complete: 13 units, 112 lessons, 1,520 exercises, 1,320 vocabulary items, 50 thematic lessons, 41 grammar lessons, the A2 Vertiefung deep-practice unit, and 11 exam-prep lessons including ten 42-exercise mock papers. B1 has its first ready unit, `b1-einstieg`: 6 lessons, 36 sections, 120 vocabulary items, and 72 exercises covering tense and case review, routines, opinions, comparisons, conversations, and study planning. German unit titles, lesson titles, and section headings show an English gloss in brackets. Long lessons open with a part-based lesson roadmap, show one sub-section at a time, split exercises into practice sets of eight, and keep the vocabulary table folded behind a show button. Vocabulary tables can be grouped into named categories, and Länder und Sprachen includes an interactive country explorer, pronunciation audio on country and language tables, and expanded country and language lists.
 - `components/` UI, syllabus, lesson, and exercise components.
 - `lib/` pure domain logic: progress store, scoring, streak, TTS.
 - `SPEC.md` the product spec (success criteria, syllabus inventory, scoring rules). `tasks/` holds the build plan and task list.
@@ -69,7 +69,9 @@ Every lesson ends with a progress summary covering sections viewed, exercises at
 
 ## B1 and B2 curriculum map
 
-B1 and B2 are mapped for the next build stage in `tasks/b1-b2-plan.md`, with the implementation checklist in `tasks/b1-b2-todo.md`. Each level is planned as 17 units and 120 lessons: 12 thematic units of 6 lessons, 18 grammar lessons, 18 exam preparation lessons covering Goethe and telc B1 or B2, 4 reading lessons, 4 vocabulary lessons, and 4 Meisterklasse lessons. Both level tabs stay locked until their pilot units are ready.
+B1 and B2 are mapped in `tasks/b1-b2-plan.md`, with the implementation checklist in `tasks/b1-b2-todo.md`. Each level is planned as 17 units and 120 lessons: 12 thematic units of 6 lessons, 18 grammar lessons, 18 exam preparation lessons covering Goethe and telc B1 or B2, 4 reading lessons, 4 vocabulary lessons, and 4 Meisterklasse lessons.
+
+The B1 pilot unit `b1-einstieg` is drafted and live: 6 lessons, 36 teaching sections, 120 vocabulary items, and 72 exercises. B1 is unlocked with this unit ready. B2 remains locked until its pilot unit is ready.
 
 ## Accounts and cloud sync
 

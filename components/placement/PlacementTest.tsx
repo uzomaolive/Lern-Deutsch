@@ -19,7 +19,12 @@ import {
 
 const TOTAL_QUESTIONS = countPlacementQuestions();
 
-const levelLabels: Record<LevelId, string> = { a1: "A1", a2: "A2" };
+const levelLabels: Record<LevelId, string> = {
+  a1: "A1",
+  a2: "A2",
+  b1: "B1",
+  b2: "B2",
+};
 
 const skillLabels: Record<PlacementSkill, string> = {
   grammar: "Grammar",

@@ -18,13 +18,14 @@ function allLessons(): Lesson[] {
 }
 
 describe("curriculum integrity", () => {
-  it("contains exactly the a1 and a2 levels", () => {
-    expect(levels.map((level) => level.id).sort()).toEqual(["a1", "a2"]);
+  it("contains the registered a1, a2, and b1 levels", () => {
+    expect(levels.map((level) => level.id).sort()).toEqual(["a1", "a2", "b1"]);
   });
 
   it("has the thematic units per level from the spec inventory", () => {
     expect(levels.find((l) => l.id === "a1")?.units.length).toBe(19);
     expect(levels.find((l) => l.id === "a2")?.units.length).toBe(13);
+    expect(levels.find((l) => l.id === "b1")?.units.length).toBe(1);
   });
 
   it("gives every unit at least one lesson", () => {

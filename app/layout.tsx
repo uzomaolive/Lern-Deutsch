@@ -20,11 +20,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Lern Deutsch A1-A2",
-    template: "%s | Lern Deutsch A1-A2",
+    default: "Lern Deutsch A1-B1",
+    template: "%s | Lern Deutsch A1-B1",
   },
   description:
-    "Interactive German course covering the complete A1 and A2 syllabus: grammar, vocabulary, and exercises.",
+    "Interactive German course with complete A1 and A2 syllabuses plus the first B1 unit: grammar, vocabulary, and exercises.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -54,8 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <footer className="border-t border-stone-200 bg-white pb-16 lg:pb-0">
             <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-stone-500">
-              Lern Deutsch A1-A2: complete courses, exam training, vocabulary
-              review, survival phrases, and sentence tools.
+              Lern Deutsch A1-B1: complete A1 and A2 courses, the first B1
+              unit, exam training, vocabulary review, survival phrases, and
+              sentence tools.
             </div>
           </footer>
           <BackToTop />

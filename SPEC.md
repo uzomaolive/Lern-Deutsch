@@ -199,8 +199,8 @@ Planned shells are not routable (no lesson page exists for them); the map links 
 
 - `tasks/b1-b2-plan.md` maps B1 and B2 as 17 units and 120 lessons each: 12 thematic units of 6 lessons, 18 grammar lessons, 18 exam preparation lessons, 4 reading lessons, 4 vocabulary lessons, and 4 Meisterklasse lessons.
 - Each level targets 6 Goethe mock papers, 6 telc mock papers, 4 skill trainers, 2 exam guides, and dedicated `/exam/b1` and `/exam/b2` hubs.
-- Phase 0 extends `LevelId`, repository, sidebar, dashboard, placement, vocabulary catalogue, search, and exam helpers to four levels before B1 content work begins.
-- B1 unlocks after the `b1-einstieg` pilot unit is ready. B2 unlocks after the `b2-kommunikation-meinungen` pilot unit is ready.
+- Phase 0 begins with extending `LevelId` to four levels and making sidebar, dashboard, placement, search, and navigation level-aware. B1 is now registered and unlocked.
+- The B1 pilot unit `b1-einstieg` is ready with 6 lessons, 36 sections, 120 vocabulary items, and 72 exercises. B2 remains locked until its pilot unit is ready.
 - Detailed tasks, acceptance criteria, checkpoints, and recommended decisions live in `tasks/b1-b2-todo.md`.
 
 ## 11. Code Style

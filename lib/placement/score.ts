@@ -57,8 +57,8 @@ export function recommendPlacement(input: {
 }
 
 export function scorePlacement(answers: PlacementAnswers): PlacementResult {
-  const totals: Record<LevelId, number> = { a1: 0, a2: 0 };
-  const correct: Record<LevelId, number> = { a1: 0, a2: 0 };
+  const totals: Record<LevelId, number> = { a1: 0, a2: 0, b1: 0, b2: 0 };
+  const correct: Record<LevelId, number> = { a1: 0, a2: 0, b1: 0, b2: 0 };
   let answered = 0;
 
   for (const question of placementQuestions) {
@@ -78,7 +78,7 @@ export function scorePlacement(answers: PlacementAnswers): PlacementResult {
   }
 
   const totalQuestions = placementQuestions.length;
-  const totalCorrect = correct.a1 + correct.a2;
+  const totalCorrect = Object.values(correct).reduce((sum, value) => sum + value, 0);
   const totalPercent = percentCorrect(totalCorrect, totalQuestions);
   const a1: PlacementLevelBreakdown = {
     correct: correct.a1,

@@ -4,7 +4,7 @@
  * content/ must only contain data shaped by these types, never logic.
  */
 
-export type LevelId = "a1" | "a2";
+export type LevelId = "a1" | "a2" | "b1" | "b2";
 
 export type LessonStatus = "ready" | "planned";
 

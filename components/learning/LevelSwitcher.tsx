@@ -8,9 +8,11 @@ import { LearningIcon } from "./LearningIcons";
 
 export function LevelSwitcher({
   activeLevelId,
+  availableLevelIds,
   onSelect,
 }: {
   activeLevelId: CefrLevelId;
+  availableLevelIds: ReadonlySet<CefrLevelId>;
   onSelect: (levelId: CefrLevelId) => void;
 }) {
   return (
@@ -21,7 +23,8 @@ export function LevelSwitcher({
     >
       {CEFR_LEVELS.map((level) => {
         const active = activeLevelId === level.id;
-        const label = level.available
+        const available = availableLevelIds.has(level.id);
+        const label = available
           ? `${level.label} course`
           : `${level.label} course, locked, coming soon`;
         return (
@@ -38,7 +41,7 @@ export function LevelSwitcher({
             }`}
           >
             <span>{level.label}</span>
-            {level.available ? null : (
+            {available ? null : (
               <LearningIcon name="lock" className="h-3 w-3" />
             )}
           </button>

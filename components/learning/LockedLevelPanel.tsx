@@ -24,8 +24,8 @@ export function LockedLevelPanel({
           {label} course is locked
         </p>
         <p className="mt-1 text-xs leading-5 text-amber-900">
-          This level is coming soon. Continue with A1 or A2 while the new
-          lessons are being prepared.
+          This level is coming soon. Continue with A1, A2, or the B1 pilot
+          while the new lessons are being prepared.
         </p>
         <button
           type="button"

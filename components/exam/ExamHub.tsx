@@ -25,13 +25,15 @@ interface ExamHubProps {
   level?: LevelId;
 }
 
-const LEVEL_COPY: Record<
-  LevelId,
-  {
-    label: string;
-    skills: Record<ExamSkill, { blurb: string; href: string; action: string }>;
-    more: { href: string; label: string }[];
-  }
+const LEVEL_COPY: Partial<
+  Record<
+    LevelId,
+    {
+      label: string;
+      skills: Record<ExamSkill, { blurb: string; href: string; action: string }>;
+      more: { href: string; label: string }[];
+    }
+  >
 > = {
   a1: {
     label: "Goethe-Zertifikat A1",
@@ -130,7 +132,8 @@ function percent(done: number, total: number): number {
 export function ExamHub({ skillKeys, papers, level = "a1" }: ExamHubProps) {
   const { state } = useProgress();
   const mounted = useMounted();
-  const copy = LEVEL_COPY[level];
+  const copy = LEVEL_COPY[level] ?? LEVEL_COPY.a1;
+  if (!copy) return null;
 
   const done = (keys: string[]) =>
     mounted

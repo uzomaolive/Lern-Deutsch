@@ -65,7 +65,9 @@ export function LearningShell({
 
   const contextLabel = current
     ? `${current.levelId.toUpperCase()} · ${current.title}`
-    : "A1 and A2 courses";
+    : levels.length === 1
+      ? `${levels[0].title} course`
+      : `${levels.map((level) => level.title).join(", ")} courses`;
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-start">

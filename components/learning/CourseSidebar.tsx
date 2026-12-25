@@ -109,12 +109,16 @@ export function CourseSidebar({
     [mounted, state],
   );
 
-  const activeLevel =
-    activeLevelId === "a1" || activeLevelId === "a2"
-      ? levels.find((level) => level.id === activeLevelId)
-      : undefined;
-  const lockedLevelId =
-    activeLevelId === "b1" || activeLevelId === "b2" ? activeLevelId : null;
+  const availableLevelIds = useMemo(
+    () => new Set(levels.map((level) => level.id)),
+    [levels],
+  );
+  const activeLevel = levels.find((level) => level.id === activeLevelId);
+  const lockedLevelId = activeLevel
+    ? null
+    : activeLevelId === "b1" || activeLevelId === "b2"
+      ? activeLevelId
+      : null;
 
   const readyLessons = activeLevel
     ? activeLevel.units.flatMap((unit) =>
@@ -136,10 +140,6 @@ export function CourseSidebar({
       : Math.round((completedLessons / readyLessons.length) * 100);
 
   function handleSelectLevel(levelId: CefrLevelId) {
-    if (levelId !== "a1" && levelId !== "a2") {
-      updateSelection({ activeLevelId: levelId });
-      return;
-    }
     const level = levels.find((candidate) => candidate.id === levelId);
     const targetUnitId = level
       ? current?.levelId === levelId
@@ -158,6 +158,7 @@ export function CourseSidebar({
       <CourseSidebarHeader
         activeLevelId={activeLevelId}
         activeLevel={activeLevel}
+        availableLevelIds={availableLevelIds}
         completedLessons={completedLessons}
         totalLessons={readyLessons.length}
         percent={levelPercent}
