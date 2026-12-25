@@ -53,6 +53,10 @@ The Gemini voice appears in the voice picker as "Kore (Gemini AI)". Change the v
 - `lib/` pure domain logic: progress store, scoring, streak, TTS.
 - `SPEC.md` the product spec (success criteria, syllabus inventory, scoring rules). `tasks/` holds the build plan and task list.
 
+## Learning sidebar
+
+Every route renders a persistent course sidebar on desktop and a fixed bottom tab bar on mobile. The sidebar has an A1, A2, B1, and B2 CEFR level switcher, a scrollable nested unit and lesson list with lesson numbers, estimated durations, circular progress rings, and padlock states for locked levels and planned lessons. Its pinned footer links to My Progress, Vocabulary, Speaking, Games, and Exam Prep. On smaller screens, the course list opens from a sticky Course menu bar as an accessible drawer, while the bottom tab bar keeps the five learning shortcuts one tap away.
+
 ## Accounts and cloud sync
 
 Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Learners can sign in with email and password or Google. Without Supabase environment variables the site stays local-only and the account page explains setup.

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { LearningShell } from "@/components/learning/LearningShell";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { ProgressProvider } from "@/components/progress/ProgressProvider";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { buildSidebarLevels } from "@/lib/navigation/course-data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,6 +28,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const sidebarLevels = buildSidebarLevels();
+
   return (
     <html
       lang="en"
@@ -42,9 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           <SiteHeader />
           <main className="flex-1">
-            <ProgressProvider>{children}</ProgressProvider>
+            <ProgressProvider>
+              <LearningShell levels={sidebarLevels}>{children}</LearningShell>
+            </ProgressProvider>
           </main>
-          <footer className="border-t border-stone-200 bg-white">
+          <footer className="border-t border-stone-200 bg-white pb-16 lg:pb-0">
             <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-stone-500">
               Lern Deutsch A1-A2: complete courses, exam training, vocabulary
               review, survival phrases, and sentence tools.

@@ -177,6 +177,13 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 
 Planned shells are not routable (no lesson page exists for them); the map links them to nothing until authored, showing a "Coming soon" state instead. The completed A1 and A2 courses no longer have planned lessons.
 
+### Persistent learning sidebar
+
+- `LearningShell` wraps every page below the sticky `SiteHeader` inside `ProgressProvider`. It renders a sticky left sidebar on desktop, a mobile course context bar with an accessible drawer, and a fixed five-tab bottom bar on smaller screens.
+- `CourseSidebar` uses slim metadata from `buildSidebarLevels()`: level id, title, subtitle, units, lessons, status, exercise count, and estimated duration. Full lesson content stays server-side.
+- The sidebar includes an A1 through B2 segmented level switcher, level completion summary, scrollable nested unit accordions, numbered lesson rows with estimated minutes, circular progress rings based on completed exercises, and padlock states for B1 and B2 plus any planned lessons.
+- Bottom shortcuts link to `/dashboard` (My Progress), `/review` (Vocabulary), `/practice` (Speaking), `/games` (Games), and `/exam` (Exam Prep). The mobile drawer closes on link tap, backdrop click, or Escape and traps focus while open.
+
 ## 11. Code Style
 
 - Strict TypeScript everywhere; `noUncheckedIndexedAccess` style discipline on arrays (guard before indexing).

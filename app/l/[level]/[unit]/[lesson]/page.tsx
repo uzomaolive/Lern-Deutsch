@@ -6,9 +6,7 @@ import { VocabTable } from "@/components/lessons/VocabTable";
 import { LessonExercises } from "@/components/lessons/LessonExercises";
 import { LessonNotes } from "@/components/lessons/LessonNotes";
 import { LessonSections } from "@/components/lessons/LessonSections";
-import { Sidebar } from "@/components/syllabus/Sidebar";
 import { repository } from "@/content";
-import type { LevelId } from "@/content/schema";
 import { getLessonParts } from "@/lib/content/lesson-parts";
 import { englishFor } from "@/lib/i18n/headings";
 
@@ -91,31 +89,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
           ? { href: nextLesson.href, label: `Next lesson: ${nextLesson.title}` }
           : null;
 
-  const currentLessonKey = lessonKey;
-
-  const sidebarLevels = (["a1", "a2"] as LevelId[])
-    .map((candidateLevelId) => repository.getLevel(candidateLevelId))
-    .filter((candidateLevel): candidateLevel is NonNullable<typeof candidateLevel> => candidateLevel !== undefined)
-    .map((candidateLevel) => ({
-      id: candidateLevel.id,
-      title: candidateLevel.title,
-      units: candidateLevel.units.map((candidateUnit) => ({
-        id: candidateUnit.id,
-        title: candidateUnit.title,
-        lessons: candidateUnit.lessons.map((candidateLesson) => ({
-          id: candidateLesson.id,
-          title: candidateLesson.title,
-          status: candidateLesson.status,
-        })),
-      })),
-    }));
-
   return (
-    <div className="mx-auto flex flex-col lg:flex-row max-w-6xl items-stretch gap-3 lg:gap-8 px-4 py-10">
-      <div className="lg:w-56 lg:shrink-0">
-        <Sidebar levels={sidebarLevels} currentKey={currentLessonKey} />
-      </div>
-      <article className="min-w-0 flex-1 max-w-3xl">
+    <article className="mx-auto max-w-3xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="text-sm text-stone-500">
         <Link href="/" className="hover:text-amber-700">
           Course
@@ -227,7 +202,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         </section>
       ) : null}
 
-      <LessonNotes key={currentLessonKey} lessonKey={currentLessonKey} />
+      <LessonNotes key={lessonKey} lessonKey={lessonKey} />
 
       {nextLesson ? (
         <nav aria-label="Next lesson" className="mt-10">
@@ -249,7 +224,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
           </Link>
         </nav>
       ) : null}
-      </article>
-    </div>
+    </article>
   );
 }
