@@ -1,3 +1,12 @@
+export type SiteNavIcon =
+  | "book"
+  | "target"
+  | "mic"
+  | "compass"
+  | "chart"
+  | "chat"
+  | "spark";
+
 export interface SiteNavItem {
   label: string;
   href: string;
@@ -6,6 +15,8 @@ export interface SiteNavItem {
 
 export interface SiteNavColumn {
   title: string;
+  intro?: string;
+  icon: SiteNavIcon;
   items: SiteNavItem[];
 }
 
@@ -26,6 +37,8 @@ export const siteNavGroups: SiteNavGroup[] = [
     columns: [
       {
         title: "Courses",
+        intro: "A1 and A2, step by step",
+        icon: "book",
         items: [
           { label: "A1 Course", href: "/#level-a1" },
           { label: "A2 Course", href: "/#level-a2" },
@@ -34,6 +47,8 @@ export const siteNavGroups: SiteNavGroup[] = [
       },
       {
         title: "Exam Preparation",
+        intro: "Goethe practice with timers",
+        icon: "target",
         items: [
           { label: "Goethe A1 Prep", href: "/exam" },
           { label: "Goethe A2 Prep", href: "/exam/a2" },
@@ -45,6 +60,8 @@ export const siteNavGroups: SiteNavGroup[] = [
       },
       {
         title: "Practice",
+        intro: "Speaking, words, and games",
+        icon: "mic",
         items: [
           { label: "Speaking Practice", href: "/practice" },
           { label: "Vocabulary Review", href: "/review" },
@@ -56,6 +73,8 @@ export const siteNavGroups: SiteNavGroup[] = [
       },
       {
         title: "Find Your Level",
+        intro: "Placement and progress",
+        icon: "compass",
         items: [
           {
             label: "Placement Test",
@@ -83,6 +102,8 @@ export const siteNavGroups: SiteNavGroup[] = [
     columns: [
       {
         title: "Study tools",
+        intro: "Track and plan your learning",
+        icon: "chart",
         items: [
           { label: "Dashboard", href: "/dashboard" },
           { label: "Placement Test", href: "/placement" },
@@ -93,6 +114,8 @@ export const siteNavGroups: SiteNavGroup[] = [
       },
       {
         title: "Everyday German",
+        intro: "Phrases for everyday life",
+        icon: "chat",
         items: [
           { label: "Survival Phrases", href: "/survival" },
           { label: "Sentence Construction", href: "/sentence-construction" },
@@ -101,7 +124,18 @@ export const siteNavGroups: SiteNavGroup[] = [
           { label: "Games", href: "/games" },
         ],
       },
+      {
+        title: "Practice & account",
+        intro: "Quick drills and cloud sync",
+        icon: "spark",
+        items: [
+          { label: "Vocabulary Test A1", href: "/vocabulary" },
+          { label: "Vocabulary Test A2", href: "/vocabulary/a2" },
+          { label: "Speaking Practice", href: "/practice" },
+          { label: "Account & sync", href: "/account" },
+        ],
+      },
     ],
-    footer: { label: "See all tools and guides", href: "/tools" },
+    footer: { label: "Open Tools & Guides hub", href: "/tools" },
   },
 ];
