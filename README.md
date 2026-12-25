@@ -67,6 +67,10 @@ Content blocks distinguish German and English with `lang` attributes, present ex
 
 Every lesson ends with a progress summary covering sections viewed, exercises attempted and correct, accuracy, flashcards practised and mastered, weak areas, and recommended revision. A lesson is marked complete only when every exercise reaches the completion threshold, and completion then recommends the next lesson. Matching feedback also shows the correct pairings, and correct and incorrect feedback include clear bilingual status labels.
 
+## B1 and B2 curriculum map
+
+B1 and B2 are mapped for the next build stage in `tasks/b1-b2-plan.md`, with the implementation checklist in `tasks/b1-b2-todo.md`. Each level is planned as 17 units and 120 lessons: 12 thematic units of 6 lessons, 18 grammar lessons, 18 exam preparation lessons covering Goethe and telc B1 or B2, 4 reading lessons, 4 vocabulary lessons, and 4 Meisterklasse lessons. Both level tabs stay locked until their pilot units are ready.
+
 ## Accounts and cloud sync
 
 Cloud sync is optional and uses Supabase Auth plus a Postgres table protected by row level security. Learners can sign in with email and password or Google. Without Supabase environment variables the site stays local-only and the account page explains setup.
