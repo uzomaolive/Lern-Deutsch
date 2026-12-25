@@ -16,7 +16,14 @@ const parts: LessonPart[] = [
         number: 1,
         heading: "Was ist ein Nomen?",
         headingEn: "What is a noun?",
-        blocks: [{ type: "paragraph", text: "Ein Nomen benennt eine Person." }],
+        blocks: [
+          { type: "paragraph", text: "Ein Nomen benennt eine Person." },
+          {
+            type: "example",
+            de: "Das ist ein Nomen.",
+            en: "That is a noun.",
+          },
+        ],
       },
       {
         id: "section-2",
@@ -50,13 +57,16 @@ describe("LessonSections", () => {
   });
 
   it("shows one sub-section at a time and moves to the next one", async () => {
-    render(<LessonSections parts={parts} afterSections={{ href: "#exercises", label: "Exercises" }} />);
+    render(<LessonSections parts={parts} grouped afterSections={{ href: "#exercises", label: "Exercises" }} />);
 
     expect(screen.getByText("Ein Nomen benennt eine Person.")).toBeInTheDocument();
     expect(
       screen.queryByText("Nomen schreibt man groß."),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Part 1 of 2")).toBeInTheDocument();
+    expect(
+      screen.getByRole("progressbar", { name: "Lesson section progress" }),
+    ).toHaveAttribute("aria-valuenow", "33");
 
     await userEvent.click(
       screen.getByRole("button", { name: /Next sub-section: 2\./ }),
@@ -65,10 +75,13 @@ describe("LessonSections", () => {
     expect(
       screen.queryByText("Ein Nomen benennt eine Person."),
     ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("progressbar", { name: "Lesson section progress" }),
+    ).toHaveAttribute("aria-valuenow", "67");
   });
 
   it("switches parts from the roadmap and links onward at the end", async () => {
-    render(<LessonSections parts={parts} afterSections={{ href: "#exercises", label: "Exercises" }} />);
+    render(<LessonSections parts={parts} grouped afterSections={{ href: "#exercises", label: "Exercises" }} />);
 
     await userEvent.click(screen.getByRole("button", { name: /Part 2 of 2/ }));
     expect(
@@ -86,9 +99,70 @@ describe("LessonSections", () => {
 
   it("opens a section linked from the URL hash", () => {
     window.history.replaceState(null, "", "/lesson#section-3");
-    render(<LessonSections parts={parts} />);
+    render(<LessonSections parts={parts} grouped />);
     expect(
       screen.getByText("Ein Verb beschreibt eine Handlung."),
     ).toBeInTheDocument();
+  });
+
+  it("supports full lesson view, translation visibility, and reading size", async () => {
+    const { container } = render(
+      <LessonSections parts={parts} grouped afterSections={{ href: "#exercises", label: "Exercises" }} />,
+    );
+
+    const translationToggle = screen.getByRole("button", {
+      name: "Show English translations",
+    });
+    expect(translationToggle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("That is a noun.")).toBeInTheDocument();
+
+    await userEvent.click(translationToggle);
+    expect(translationToggle).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByText("That is a noun.")).not.toBeInTheDocument();
+
+    const largeText = screen.getByRole("button", { name: "Large text size" });
+    await userEvent.click(largeText);
+    expect(largeText).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector('[data-text-size="lg"]')).not.toBeNull();
+
+    const fullView = screen.getByRole("button", { name: "Full lesson" });
+    await userEvent.click(fullView);
+    expect(fullView).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Nomen schreibt man groß.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Ein Verb beschreibt eine Handlung."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Next sub-section/ }),
+    ).not.toBeInTheDocument();
+    expect(container.querySelector('[data-text-size="lg"]')).not.toBeNull();
+  });
+
+  it("opens the section outline and moves focus to the chosen heading", async () => {
+    render(<LessonSections parts={parts} grouped />);
+
+    const outlineToggle = screen.getByRole("button", {
+      name: /Lesson contents/,
+    });
+    expect(outlineToggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(outlineToggle);
+    expect(outlineToggle).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Section 2: Großschreibung" }),
+    );
+    expect(screen.getByText("Nomen schreibt man groß.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /Großschreibung/ }),
+    ).toHaveFocus();
+  });
+
+  it("hides the part roadmap for ungrouped lessons", () => {
+    render(<LessonSections parts={[parts[0]]} />);
+
+    expect(
+      screen.queryByRole("navigation", { name: "Lesson parts" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Ein Nomen benennt eine Person.")).toBeInTheDocument();
   });
 });

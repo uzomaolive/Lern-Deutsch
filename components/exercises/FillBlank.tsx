@@ -76,7 +76,7 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
       <p className="mt-1 text-sm text-stone-600">{exercise.instruction}</p>
 
       {exercise.translation ? (
-        <p className="mt-2 text-sm italic text-stone-500">
+        <p lang="en" className="mt-2 text-sm italic text-stone-500">
           Translation: {exercise.translation}
         </p>
       ) : null}
@@ -87,7 +87,10 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
         </p>
       ) : null}
 
-      <div className="mt-4 rounded-lg border border-stone-200 bg-white p-4 text-lg leading-10 text-stone-800">
+      <div
+        lang="de"
+        className="mt-4 rounded-lg border border-stone-200 bg-white p-4 text-lg leading-10 text-stone-800"
+      >
         {parts.map((part, index) => (
           <span key={index}>
             {part}
@@ -96,6 +99,19 @@ export function FillBlank({ exercise, savedAnswer, onResult }: FillBlankProps) {
                 aria-label={`Blank ${index + 1} of ${exercise.blanks.length}`}
                 name={`blank-${index + 1}`}
                 value={values[index]}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                onKeyDown={(event) => {
+                  if (
+                    event.key === "Enter" &&
+                    allAnswered &&
+                    !submitted
+                  ) {
+                    event.preventDefault();
+                    submit();
+                  }
+                }}
                 onChange={(event) => {
                   const next = [...values];
                   next[index] = event.target.value;

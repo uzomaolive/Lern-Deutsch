@@ -158,7 +158,7 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 ## 10. Routes
 
 - `/` home = course map: A1 then A2, unit sections with progress bars, lesson cards (completed / in progress / locked? no locks, everything open), next-up callout.
-- `/l/a1/[unit-slug]/[lesson-slug]` lesson page: header w/ unit trail, sections rendered, vocab table with SpeakButtons, exercises one after another, completion banner on finish, "next lesson" link.
+- `/l/a1/[unit-slug]/[lesson-slug]` lesson page: lesson header with unit trail, study time, section, exercise, and vocabulary counts, and section jump links; unified lesson reader with guided and full-lesson views, part roadmap, collapsible contents, translation toggle, three reading sizes, progress bar, and focus-managed section navigation; searchable vocabulary table; exercise cards with practice progress, focus mode, completion banner, and next lesson link.
 - `/exam/a2` and its `lesen`, `hoeren`, `schreiben`, `sprechen` subroutes mirror the A1 trainer for the A2 exam.
 - `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
 - `/placement`, `/search`, `/review`, `/dashboard`, `/survival`, `/sentence-construction`, and `/tools` provide the learning tools, review, survival phrases, sentence construction lab, and tools hub.
@@ -183,6 +183,14 @@ Planned shells are not routable (no lesson page exists for them); the map links 
 - `CourseSidebar` uses slim metadata from `buildSidebarLevels()`: level id, title, subtitle, units, lessons, status, exercise count, and estimated duration. Full lesson content stays server-side.
 - The sidebar includes an A1 through B2 segmented level switcher, level completion summary, scrollable nested unit accordions, numbered lesson rows with estimated minutes, circular progress rings based on completed exercises, and padlock states for B1 and B2 plus any planned lessons.
 - Bottom shortcuts link to `/dashboard` (My Progress), `/review` (Vocabulary), `/practice` (Speaking), `/games` (Games), and `/exam` (Exam Prep). The mobile drawer closes on link tap, backdrop click, or Escape and traps focus while open.
+
+### Lesson reader and practice controls
+
+- `LessonHeader` shows the unit trail, estimated study time from `estimateLessonMinutes()`, section, exercise, and vocabulary counts, and anchor links to the vocabulary and exercise sections.
+- `getLessonReaderParts()` keeps explicit part definitions for long lessons and wraps every other lesson in one ungrouped part, so all 256 lessons share the same reader controls.
+- `LessonSections` offers guided one-section-at-a-time navigation and a full lesson view. It includes a horizontal part roadmap, collapsible contents, a section progress bar, a translation visibility toggle, three text sizes, focus movement to the active section heading, polite live announcements, and URL hash synchronization.
+- `ContentBlocks` and `VocabTable` use `lang="de"` and `lang="en"` attributes, named keyboard-scrollable table regions, translation visibility, and vocabulary search with a hide-English self-test toggle.
+- `LessonExercises` keeps practice sets of eight, adds set progress, exercise type badges, star scores, and a one-at-a-time focus mode with previous, next, and jump controls. Choice, fill-in-the-blank, matching, and word-order exercises include keyboard and assistive-technology improvements.
 
 ## 11. Code Style
 

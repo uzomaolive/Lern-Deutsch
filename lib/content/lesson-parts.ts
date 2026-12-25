@@ -26,6 +26,12 @@ export interface LessonPart {
   sections: LessonPartSection[];
 }
 
+export interface LessonReaderParts {
+  parts: LessonPart[];
+  /** True when the lesson uses explicit chapter definitions. */
+  grouped: boolean;
+}
+
 /**
  * Explicit chapter grouping for the longest lessons. Short lessons keep the
  * simple page layout. Each list must cover every section once, in order.
@@ -649,4 +655,40 @@ export function getLessonParts(
         };
       }),
   }));
+}
+
+/**
+ * Parts for the lesson reader. Grouped lessons keep their authored chapters;
+ * every other lesson becomes one ungrouped part so the reader controls work
+ * the same way across the whole curriculum.
+ */
+export function getLessonReaderParts(
+  lessonKey: string,
+  sections: ContentSection[],
+): LessonReaderParts {
+  const grouped = getLessonParts(lessonKey, sections);
+  if (grouped) {
+    return { parts: grouped, grouped: true };
+  }
+  return {
+    grouped: false,
+    parts: [
+      {
+        id: "part-1",
+        title: "",
+        titleEn: null,
+        summary: "",
+        sections: sections.map((section, index) => {
+          const number = index + 1;
+          return {
+            id: `section-${number}`,
+            number,
+            heading: section.heading,
+            headingEn: englishFor(section.heading),
+            blocks: section.blocks,
+          };
+        }),
+      },
+    ],
+  };
 }

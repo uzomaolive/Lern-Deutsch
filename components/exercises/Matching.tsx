@@ -104,11 +104,12 @@ export function Matching({ exercise, savedAnswer, onResult }: MatchingProps) {
       <p className="mt-1 text-sm text-stone-600">{exercise.instruction}</p>
 
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="space-y-2">
+        <div role="group" aria-label="German items" lang="de" className="space-y-2">
           {left.map((item, index) => (
             <button
               key={index}
               type="button"
+              aria-pressed={leftSel === index}
               disabled={matched.has(index) || done}
               onClick={() => pickLeft(index)}
               className={`block w-full rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${columnStyles(index, "left")}`}
@@ -117,7 +118,7 @@ export function Matching({ exercise, savedAnswer, onResult }: MatchingProps) {
             </button>
           ))}
         </div>
-        <div className="space-y-2">
+        <div role="group" aria-label="English items" lang="en" className="space-y-2">
           {right.map((item, index) => (
             <button
               key={index}
@@ -131,6 +132,9 @@ export function Matching({ exercise, savedAnswer, onResult }: MatchingProps) {
           ))}
         </div>
       </div>
+      <p role="status" aria-live="polite" className="mt-2 min-h-5 text-xs font-medium text-rose-700">
+        {wrongPair && !done ? "Not a match. Try again." : ""}
+      </p>
 
       {done ? (() => {
         const kind = firstTryErrors.size === 0 ? "correct" : "wrong";

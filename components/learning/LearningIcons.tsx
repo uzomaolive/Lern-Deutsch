@@ -8,7 +8,8 @@ export type LearningIconName =
   | "menu"
   | "close"
   | "course"
-  | "check";
+  | "check"
+  | "lightbulb";
 
 const PATHS: Record<LearningIconName, string[]> = {
   progress: ["M4 20V12", "M10 20V6", "M16 20v-4", "M2 20h20"],
@@ -46,6 +47,11 @@ const PATHS: Record<LearningIconName, string[]> = {
     "M4 20.5A2.5 2.5 0 0 1 6.5 18H20",
   ],
   check: ["m5 12 4 4L19 6"],
+  lightbulb: [
+    "M9 18h6",
+    "M10 22h4",
+    "M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z",
+  ],
 };
 
 export function LearningIcon({

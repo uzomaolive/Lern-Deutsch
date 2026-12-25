@@ -76,13 +76,15 @@ export function WordOrder({ exercise, savedAnswer, onResult }: WordOrderProps) {
       <p className="mt-1 text-sm text-stone-600">{exercise.instruction}</p>
 
       {exercise.translation ? (
-        <p className="mt-2 text-sm italic text-stone-500">
+        <p lang="en" className="mt-2 text-sm italic text-stone-500">
           Translation: {exercise.translation}
         </p>
       ) : null}
 
       <div
+        role="group"
         aria-label="Your sentence"
+        lang="de"
         className="mt-4 flex min-h-16 flex-wrap items-center gap-2 rounded-lg border border-dashed border-stone-400 bg-white p-3"
       >
         {built.length === 0 ? (
@@ -101,7 +103,12 @@ export function WordOrder({ exercise, savedAnswer, onResult }: WordOrderProps) {
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" aria-label="Available words">
+      <div
+        role="group"
+        lang="de"
+        className="mt-4 flex flex-wrap gap-2"
+        aria-label="Available words"
+      >
         {pool.map((chunk) => (
           <button
             key={chunk}

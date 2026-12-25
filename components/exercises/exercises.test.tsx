@@ -164,6 +164,16 @@ describe("fill-blank", () => {
     await userEvent.click(screen.getByRole("button", { name: "Check" }));
     expect(onResult).toHaveBeenCalledWith(100, { values: ["Strasse"] });
   });
+
+  it("submits from the keyboard with Enter", async () => {
+    const onResult = host(fillBlank);
+    const [first, second] = screen.getAllByRole("textbox");
+    await userEvent.type(first, "komme");
+    await userEvent.type(second, "lerne{enter}");
+    expect(onResult).toHaveBeenCalledWith(100, {
+      values: ["komme", "lerne"],
+    });
+  });
 });
 
 describe("matching", () => {
@@ -196,6 +206,13 @@ describe("matching", () => {
     const [[de1, en1], [de2, en2], [de3, en3]] = matching.pairs;
     await userEvent.click(screen.getByRole("button", { name: de1 }));
     await userEvent.click(screen.getByRole("button", { name: en2 }));
+    expect(
+      screen.getByRole("group", { name: "German items" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: "English items" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Not a match. Try again.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: de1 }));
     await userEvent.click(screen.getByRole("button", { name: en1 }));
     await userEvent.click(screen.getByRole("button", { name: de2 }));
