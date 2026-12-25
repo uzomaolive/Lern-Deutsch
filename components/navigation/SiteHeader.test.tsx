@@ -41,9 +41,21 @@ describe("SiteHeader", () => {
       "href",
       "/tools",
     );
-    for (const heading of ["Courses", "Exam Preparation", "Practice", "Find Your Level"]) {
+    for (const heading of [
+      "Courses",
+      "Exam Preparation",
+      "Practice",
+      "Find Your Level",
+      "Study tools",
+      "Everyday German",
+      "Practice & account",
+    ]) {
       expect(within(nav).getByText(heading)).toBeInTheDocument();
     }
+    expect(within(nav).getByRole("link", { name: "A1 Course" })).toHaveAttribute(
+      "href",
+      "/#level-a1",
+    );
     expect(within(nav).getByRole("link", { name: "Goethe A1 Prep" })).toHaveAttribute(
       "href",
       "/exam",
@@ -71,10 +83,36 @@ describe("SiteHeader", () => {
       "true",
     );
     const mobile = screen.getByRole("navigation", { name: "Mobile menu" });
+    const learnGerman = within(mobile).getByRole("button", { name: "Learn German" });
+    const tools = within(mobile).getByRole("button", { name: "Tools & Guides" });
+    expect(learnGerman).toHaveAttribute("aria-expanded", "false");
+    expect(tools).toHaveAttribute("aria-expanded", "false");
+    expect(within(mobile).queryByRole("link", { name: "A1 Course" })).not.toBeInTheDocument();
+
+    await userEvent.click(learnGerman);
+    expect(learnGerman).toHaveAttribute("aria-expanded", "true");
     expect(within(mobile).getByRole("link", { name: "A1 Course" })).toHaveAttribute(
       "href",
       "/#level-a1",
     );
+
+    await userEvent.click(tools);
+    expect(tools).toHaveAttribute("aria-expanded", "true");
+    expect(learnGerman).toHaveAttribute("aria-expanded", "false");
+    expect(within(mobile).queryByRole("link", { name: "A1 Course" })).not.toBeInTheDocument();
+    expect(within(mobile).getByRole("link", { name: "Account & sync" })).toHaveAttribute(
+      "href",
+      "/account",
+    );
+
+    await userEvent.click(within(mobile).getByRole("link", { name: "Account & sync" }));
+    expect(screen.queryByRole("navigation", { name: "Mobile menu" })).not.toBeInTheDocument();
+  });
+
+  it("closes the mobile menu with Escape", async () => {
+    render(<SiteHeader />);
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByRole("navigation", { name: "Mobile menu" })).toBeInTheDocument();
 
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("navigation", { name: "Mobile menu" })).not.toBeInTheDocument();

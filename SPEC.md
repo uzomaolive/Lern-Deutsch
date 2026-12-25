@@ -163,7 +163,7 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 - `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
 - `/placement`, `/search`, `/review`, `/dashboard`, `/survival`, `/sentence-construction`, and `/tools` provide the learning tools, review, survival phrases, sentence construction lab, and tools hub.
 - `/account` provides email/password sign in, Google OAuth sign in, account creation, cloud sync status, manual sync, and sign out.
-- `SiteHeader` renders a sticky grouped navigation bar with Learn German and Tools & Guides mega menus, mobile disclosure menu, voice and theme controls, Account link, and Start learning action.
+- `SiteHeader` renders a sticky navigation bar with multi-column Learn German and Tools & Guides mega menus. Each column has an icon, section heading, intro, and grouped links; the footer links to the full course map or tools hub. Smaller screens use an accordion mobile menu, and the bar keeps voice and theme controls, Account link, and Start learning action.
 - Unknown level/lesson slugs → `notFound()`.
 
 ### Cloud sync implementation notes
