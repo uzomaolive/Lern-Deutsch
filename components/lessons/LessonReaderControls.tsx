@@ -28,6 +28,7 @@ export function LessonReaderControls({
   onTextSizeChange,
   sectionPosition,
   sectionTotal,
+  sectionMinutes,
 }: {
   viewMode: LessonViewMode;
   onViewModeChange: (mode: LessonViewMode) => void;
@@ -37,6 +38,7 @@ export function LessonReaderControls({
   onTextSizeChange: (size: LessonTextSize) => void;
   sectionPosition: number;
   sectionTotal: number;
+  sectionMinutes: number;
 }) {
   const progress =
     sectionTotal > 0 ? Math.round((sectionPosition / sectionTotal) * 100) : 0;
@@ -50,7 +52,7 @@ export function LessonReaderControls({
           </p>
           <p className="mt-1 text-sm text-stone-600">
             {viewMode === "guided"
-              ? `Section ${sectionPosition} of ${sectionTotal}`
+              ? `Section ${sectionPosition} of ${sectionTotal} · about ${sectionMinutes} min`
               : `Full lesson · ${sectionTotal} sections`}
           </p>
         </div>

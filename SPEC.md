@@ -84,7 +84,7 @@ german-app/
 ├── components/
 │   ├── ui/                  → Button, Card, ProgressBar, Badge, SpeakButton
 │   ├── syllabus/            → CourseMap, UnitSection, LessonCard, NextUp
-│   ├── lessons/             → LessonShell, GrammarSection, VocabTable, ExampleList
+│   ├── lessons/             → lesson reader, vocabulary list, summary, exercise cards, and blocks
 │   └── exercises/           → ExerciseHost + per-type: MultipleChoice, FillBlank,
 │                               Matching, WordOrder, Flashcard, Listening
 ├── content/                 → curriculum module
@@ -158,7 +158,7 @@ A React context (`ProgressProvider`) exposes state + updater actions; components
 ## 10. Routes
 
 - `/` home = course map: A1 then A2, unit sections with progress bars, lesson cards (completed / in progress / locked? no locks, everything open), next-up callout.
-- `/l/a1/[unit-slug]/[lesson-slug]` lesson page: lesson header with unit trail, study time, section, exercise, and vocabulary counts, and section jump links; unified lesson reader with guided and full-lesson views, part roadmap, collapsible contents, translation toggle, three reading sizes, progress bar, and focus-managed section navigation; searchable vocabulary table; exercise cards with practice progress, focus mode, completion banner, and next lesson link.
+- `/l/a1/[unit-slug]/[lesson-slug]` lesson page: lesson header with unit trail, study time, section, exercise, and vocabulary counts, and section jump links; unified lesson reader with guided and full-lesson views, part roadmap, collapsible contents, section time estimates, translation toggle, three reading sizes, progress bar, resume support, and focus-managed section navigation; practice checkpoints at the end of each lesson part; progressive Essential, Useful, and Additional vocabulary cards; lesson summary with weak areas and revision recommendations; and next lesson link.
 - `/exam/a2` and its `lesen`, `hoeren`, `schreiben`, `sprechen` subroutes mirror the A1 trainer for the A2 exam.
 - `/vocabulary/a2` and `/vocabulary/a2/[batch]` run the A2 vocabulary test in batches of 30.
 - `/placement`, `/search`, `/review`, `/dashboard`, `/survival`, `/sentence-construction`, and `/tools` provide the learning tools, review, survival phrases, sentence construction lab, and tools hub.
@@ -186,11 +186,14 @@ Planned shells are not routable (no lesson page exists for them); the map links 
 
 ### Lesson reader and practice controls
 
-- `LessonHeader` shows the unit trail, estimated study time from `estimateLessonMinutes()`, section, exercise, and vocabulary counts, and anchor links to the vocabulary and exercise sections.
+- `LessonHeader` shows the unit trail, estimated study time from `estimateLessonMinutes()`, section, exercise, and vocabulary counts, and anchor links to the vocabulary section and lesson summary.
 - `getLessonReaderParts()` keeps explicit part definitions for long lessons and wraps every other lesson in one ungrouped part, so all 256 lessons share the same reader controls.
-- `LessonSections` offers guided one-section-at-a-time navigation and a full lesson view. It includes a horizontal part roadmap, collapsible contents, a section progress bar, a translation visibility toggle, three text sizes, focus movement to the active section heading, polite live announcements, and URL hash synchronization.
-- `ContentBlocks` and `VocabTable` use `lang="de"` and `lang="en"` attributes, named keyboard-scrollable table regions, translation visibility, and vocabulary search with a hide-English self-test toggle.
-- `LessonExercises` keeps practice sets of eight, adds set progress, exercise type badges, star scores, and a one-at-a-time focus mode with previous, next, and jump controls. Choice, fill-in-the-blank, matching, and word-order exercises include keyboard and assistive-technology improvements.
+- `LessonSections` offers guided one-section-at-a-time navigation and a full lesson view. It includes a responsive part roadmap with exercise counts, collapsible contents with viewed markers and per-section time estimates, a section progress bar, a translation visibility toggle, three text sizes, focus movement to the active section heading, polite live announcements, URL hash synchronization, and last-section resume support.
+- `distributeExercisesByPart()` places contiguous practice checkpoints at the end of each named lesson part, or at the end of ungrouped lessons. Practice checkpoints start in one-at-a-time focus mode and can switch to show all.
+- `resolveLessonVocabulary()` enriches vocabulary from lesson metadata and examples, assigns Essential, Useful, and Additional tiers, and extracts article, gender, plural, and pronunciation details. `LessonVocabulary` and `VocabularyCard` render audio-enabled cards with search, hide-English self-testing, examples, and folded additional vocabulary.
+- `ContentBlocks` uses `lang="de"` and `lang="en"` attributes, named keyboard-scrollable table regions, and translation visibility.
+- `LessonExercises` keeps practice sets of eight, adds set progress, exercise type badges, star scores, and a one-at-a-time focus mode with previous, next, and jump controls. Choice, fill-in-the-blank, matching, and word-order exercises include keyboard and assistive-technology improvements, and bilingual feedback labels clarify correct and incorrect states.
+- `LessonSummary` combines exercise progress, section visits, and flashcard mastery into a completion summary with weak areas, revision recommendations, and next lesson guidance. It marks a lesson complete only when every exercise reaches the completion threshold.
 
 ## 11. Code Style
 

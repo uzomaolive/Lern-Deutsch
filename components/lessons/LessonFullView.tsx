@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { ContentBlocks } from "@/components/lessons/blocks";
+import { estimateSectionMinutes } from "@/lib/content/duration";
 import type { LessonPart } from "@/lib/content/lesson-parts";
 import {
   READER_FONT_SIZE,
@@ -13,12 +15,14 @@ export function LessonFullView({
   showTranslations,
   textSize,
   afterSections,
+  renderPractice,
 }: {
   parts: LessonPart[];
   grouped: boolean;
   showTranslations: boolean;
   textSize: LessonTextSize;
   afterSections?: { href: string; label: string } | null;
+  renderPractice?: (partIndex: number) => ReactNode;
 }) {
   return (
     <div className="space-y-8">
@@ -59,6 +63,10 @@ export function LessonFullView({
                 id={partSection.id}
                 className="scroll-mt-24 rounded-xl border border-stone-200 bg-white p-4 sm:p-6"
               >
+                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-stone-500">
+                  Section {partSection.number} · about{" "}
+                  {estimateSectionMinutes(partSection.blocks)} min
+                </p>
                 <SectionHeading
                   id={`${partSection.id}-heading`}
                   tabIndex={-1}
@@ -86,6 +94,7 @@ export function LessonFullView({
                 </div>
               </section>
             ))}
+            {renderPractice ? renderPractice(partIndex) : null}
           </section>
         );
       })}

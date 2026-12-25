@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { ContentBlocks } from "./blocks";
-import { VocabTable } from "./VocabTable";
+import { LessonVocabulary } from "./LessonVocabulary";
+import { resolveLessonVocabulary } from "@/lib/content/vocabulary";
 import type { ContentBlock, VocabItem } from "@/content/schema";
 
 describe("ContentBlocks", () => {
@@ -119,100 +120,99 @@ describe("ContentBlocks", () => {
   });
 });
 
-describe("VocabTable", () => {
-  it("lists vocab with German, English, part, and plural", () => {
-    const items: VocabItem[] = [
-      {
-        id: "familie",
-        de: "die Familie",
-        en: "the family",
-        part: "noun f.",
-        plural: "die Familien",
-        tip: "stress on the first syllable",
-      },
-      { id: "hallo", de: "Hallo", en: "hello", part: "interjection", phrase: true },
-    ];
-    render(<VocabTable items={items} />);
-    expect(screen.getByText("die Familie")).toBeInTheDocument();
-    expect(screen.getByText("the family")).toBeInTheDocument();
-    expect(screen.getByText("noun f.")).toBeInTheDocument();
-    expect(screen.getByText("die Familien")).toBeInTheDocument();
-    expect(screen.getByText("Hallo")).toBeInTheDocument();
-    expect(screen.getByText("hello")).toBeInTheDocument();
+describe("LessonVocabulary", () => {
+  const rawItems: VocabItem[] = [
+    {
+      id: "gruss",
+      de: "der Gruß",
+      en: "the greeting",
+      part: "noun m.",
+      plural: "die Grüße",
+      tip: "stress on the first syllable",
+    },
+    {
+      id: "wie-geht-es-dir",
+      de: "Wie geht es dir?",
+      en: "How are you?",
+      part: "phrase",
+      phrase: true,
+    },
+    {
+      id: "moin",
+      de: "Moin!",
+      en: "Hello! (northern Germany)",
+      part: "interjection",
+      phrase: true,
+    },
+  ];
+  const resolved = resolveLessonVocabulary(rawItems, {
+    gruss: {
+      importance: "essential",
+      example: "Ein freundlicher Gruß.",
+      exampleEn: "A friendly greeting.",
+      pronunciation: "dair groos",
+    },
+    "wie-geht-es-dir": { importance: "useful" },
+    moin: { importance: "additional" },
   });
 
-  it("groups vocabulary by category when groups are provided", () => {
-    const items: VocabItem[] = [
-      {
-        id: "deutschland",
-        de: "Deutschland",
-        en: "Germany",
-        part: "country",
-      },
-      {
-        id: "deutsch",
-        de: "Deutsch",
-        en: "German (language)",
-        part: "language",
-      },
-      {
-        id: "extra",
-        de: "die Welt",
-        en: "the world",
-        part: "noun",
-      },
-    ];
-    render(
-      <VocabTable
-        items={items}
-        groups={[
-          { title: "Countries", parts: ["country"] },
-          { title: "Languages", parts: ["language"] },
-        ]}
-      />,
-    );
-    expect(screen.getByRole("heading", { name: /Countries/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Languages/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /More words/ })).toBeInTheDocument();
-    expect(screen.getByText("die Welt")).toBeInTheDocument();
+  it("renders vocabulary cards with audio, grammar details, example, and translation", () => {
+    render(<LessonVocabulary items={resolved} />);
+
+    expect(screen.getByText("der Gruß")).toBeInTheDocument();
+    expect(screen.getByText("the greeting")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Hear der Gruß" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Article: der")).toBeInTheDocument();
+    expect(screen.getByText("Gender: Masculine")).toBeInTheDocument();
+    expect(screen.getByText("Plural: die Grüße")).toBeInTheDocument();
+    expect(screen.getByText("Ein freundlicher Gruß.")).toBeInTheDocument();
+    expect(screen.getByText("A friendly greeting.")).toBeInTheDocument();
+    expect(screen.getByText("dair groos")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Hear Ein freundlicher Gruß." }),
+    ).toBeInTheDocument();
   });
 
-  it("filters vocabulary and can hide English answers", async () => {
-    const items: VocabItem[] = [
-      {
-        id: "familie",
-        de: "die Familie",
-        en: "the family",
-        part: "noun f.",
-        plural: "die Familien",
-      },
-      {
-        id: "hallo",
-        de: "Hallo",
-        en: "hello",
-        part: "interjection",
-        phrase: true,
-      },
-    ];
-    render(<VocabTable items={items} />);
+  it("separates essential, useful, and additional vocabulary and searches all tiers", async () => {
+    render(<LessonVocabulary items={resolved} />);
+
+    expect(
+      screen.getByRole("heading", { name: /Essential/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Useful/ })).toBeInTheDocument();
+    const additionalDetails = screen
+      .getByText(/Additional vocabulary/)
+      .closest("details");
+    expect(additionalDetails).not.toHaveAttribute("open");
 
     const search = screen.getByRole("searchbox", {
       name: "Search vocabulary",
     });
-    await userEvent.type(search, "Familie");
-    expect(screen.getByText("die Familie")).toBeInTheDocument();
-    expect(screen.queryByText("Hallo")).not.toBeInTheDocument();
-    expect(screen.getByText("1 of 2 words")).toBeInTheDocument();
+    await userEvent.type(search, "Moin");
+    expect(screen.getByText("Moin!")).toBeInTheDocument();
+    expect(screen.queryByText("der Gruß")).not.toBeInTheDocument();
+    expect(screen.getByText("1 of 3 words")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Additional vocabulary/),
+    ).not.toBeInTheDocument();
+  });
 
-    await userEvent.clear(search);
+  it("can hide English answers and shows an empty search state", async () => {
+    render(<LessonVocabulary items={resolved} />);
+
     await userEvent.click(screen.getByRole("button", { name: "Hide English" }));
-    expect(screen.queryByText("the family")).not.toBeInTheDocument();
-    expect(screen.queryByText("hello")).not.toBeInTheDocument();
+    expect(screen.queryByText("the greeting")).not.toBeInTheDocument();
+    expect(screen.queryByText("A friendly greeting.")).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Show English" }),
     ).toHaveAttribute("aria-pressed", "false");
 
-    await userEvent.type(search, "xyz");
+    await userEvent.type(
+      screen.getByRole("searchbox", { name: "Search vocabulary" }),
+      "xyz",
+    );
     expect(screen.getByText(/No words match/)).toBeInTheDocument();
   });
 });

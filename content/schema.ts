@@ -41,6 +41,8 @@ export interface Lesson {
   vocab: VocabItem[];
   /** Optional headings for grouping the vocabulary table into categories. */
   vocabGroups?: VocabGroup[];
+  /** Optional per-item teaching metadata such as priority, examples, and pronunciation. */
+  vocabMeta?: Record<string, VocabMeta>;
   exercises: Exercise[];
 }
 
@@ -107,6 +109,15 @@ export interface GlossWord {
   detail?: string;
 }
 
+export type VocabImportance = "essential" | "useful" | "additional";
+
+export interface VocabMeta {
+  importance?: VocabImportance;
+  example?: string;
+  exampleEn?: string;
+  pronunciation?: string;
+}
+
 export interface VocabItem {
   /** Unique within the lesson. */
   id: string;
@@ -121,6 +132,11 @@ export interface VocabItem {
   /** Speak via TTS when true. */
   audio?: boolean;
   tip?: string;
+  /** Optional explicit category, example, and pronunciation guide. */
+  importance?: VocabImportance;
+  example?: string;
+  exampleEn?: string;
+  pronunciation?: string;
 }
 
 interface ExerciseBase {

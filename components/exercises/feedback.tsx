@@ -116,7 +116,13 @@ export function FeedbackBanner({
     const translations = findTranslations(reason || correctText);
     return (
       <div role="status" className="mt-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-        <div>{pickMessage(CORRECT_MESSAGES)}</div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span aria-hidden="true">✓</span>
+          <span>{pickMessage(CORRECT_MESSAGES)}</span>
+          <span lang="en" className="text-xs font-normal uppercase tracking-wide">
+            Correct
+          </span>
+        </div>
         {reason || explainEn ? <Explanation reason={reason || explainEn || ""} kind="correct" explainEn={explainEn} explainDe={explainDe} /> : null}
         {translation ? (
           <div className="mt-1 font-normal text-emerald-700">
@@ -143,7 +149,13 @@ export function FeedbackBanner({
   const translations = findTranslations(reason || correctText);
   return (
     <div role="status" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-900">
-      <p className="font-medium">Fast! Schau noch einmal hin.</p>
+      <p className="flex flex-wrap items-center gap-2 font-medium">
+        <span aria-hidden="true">×</span>
+        <span>Fast! Schau noch einmal hin.</span>
+        <span lang="en" className="text-xs font-normal uppercase tracking-wide">
+          Not quite yet
+        </span>
+      </p>
       {correctText ? (
         <p className="mt-1">
           Die richtige Antwort: <span className="font-semibold">{correctText}</span>

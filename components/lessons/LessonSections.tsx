@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { LessonPart, LessonPartSection } from "@/lib/content/lesson-parts";
+import type { Exercise, LessonStatus, LevelId } from "@/content/schema";
+import {
+  readLastLessonSection,
+  recordLessonSectionVisit,
+  useVisitedSections,
+} from "@/lib/lessons/section-visits";
+import { LessonExercises, type NextLesson } from "./LessonExercises";
+import { estimateSectionMinutes } from "@/lib/content/duration";
 import { LessonFullView } from "./LessonFullView";
 import { LessonGuidedSection } from "./LessonGuidedSection";
 import { LessonPartTabs } from "./LessonPartTabs";
@@ -11,11 +19,28 @@ import {
   type LessonViewMode,
 } from "./LessonReaderControls";
 
+export interface LessonPracticeGroup {
+  partIndex: number;
+  exercises: Exercise[];
+}
+
+export interface LessonPracticeConfig {
+  levelId: LevelId;
+  unitId: string;
+  lessonId: string;
+  lessonStatus: LessonStatus;
+  nextLesson: NextLesson | null;
+  completionKeys: string[];
+  groups: LessonPracticeGroup[];
+}
+
 interface LessonSectionsProps {
   parts: LessonPart[];
   /** Set for lessons with explicit chapter definitions. */
   grouped?: boolean;
   afterSections?: { href: string; label: string } | null;
+  lessonKey?: string;
+  practice?: LessonPracticeConfig;
 }
 
 interface FlatSection {
@@ -37,6 +62,8 @@ export function LessonSections({
   parts,
   grouped = parts.length > 1,
   afterSections,
+  lessonKey,
+  practice,
 }: LessonSectionsProps) {
   const entries = useMemo<FlatSection[]>(
     () =>
@@ -68,21 +95,56 @@ export function LessonSections({
   const [outlineOpen, setOutlineOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const pendingFocusRef = useRef(false);
+  const skipVisitRef = useRef(false);
+  const visitedSectionIds = useVisitedSections(lessonKey ?? "");
+  const visitedSet = useMemo(
+    () => new Set(visitedSectionIds),
+    [visitedSectionIds],
+  );
+  const exerciseCounts = useMemo(() => {
+    const counts: Record<number, number> = {};
+    for (const group of practice?.groups ?? []) {
+      counts[group.partIndex] = group.exercises.length;
+    }
+    return counts;
+  }, [practice]);
 
   useEffect(() => {
     function syncFromHash() {
       const hash = window.location.hash.slice(1);
-      if (!hash) return;
-      const index = entries.findIndex((entry) => entry.section.id === hash);
-      if (index >= 0) setActiveIndex(index);
+      if (hash) {
+        const index = entries.findIndex((entry) => entry.section.id === hash);
+        if (index >= 0) {
+          if (index > 0) skipVisitRef.current = true;
+          setActiveIndex(index);
+          return;
+        }
+      }
+      if (!lessonKey) return;
+      const saved = readLastLessonSection(lessonKey);
+      if (!saved) return;
+      const savedIndex = entries.findIndex((entry) => entry.section.id === saved);
+      if (savedIndex >= 0) {
+        if (savedIndex > 0) skipVisitRef.current = true;
+        setActiveIndex(savedIndex);
+      }
     }
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [entries]);
+  }, [entries, lessonKey]);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, entries.length - 1));
   const activeEntry = entries[safeIndex];
+
+  useEffect(() => {
+    if (skipVisitRef.current) {
+      skipVisitRef.current = false;
+      return;
+    }
+    if (!lessonKey || !activeEntry) return;
+    recordLessonSectionVisit(lessonKey, activeEntry.section.id);
+  }, [activeEntry, lessonKey]);
 
   useEffect(() => {
     if (!pendingFocusRef.current || !activeEntry) return;
@@ -144,6 +206,46 @@ export function LessonSections({
     );
   }
 
+  function renderPractice(partIndex: number): ReactNode {
+    if (!practice) return null;
+    const group = practice.groups.find(
+      (candidate) => candidate.partIndex === partIndex,
+    );
+    if (!group || group.exercises.length === 0) return null;
+    const label = grouped ? `Part ${partIndex + 1} practice` : "Lesson practice";
+    return (
+      <section
+        id={`practice-part-${partIndex + 1}`}
+        aria-label={label}
+        className="mt-8 scroll-mt-24 border-t border-stone-200 pt-6"
+      >
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
+          {label}
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-stone-600">
+          Pause and practise what you just learned. Your answers are saved
+          automatically.
+        </p>
+        <div className="mt-4 space-y-4">
+          <LessonExercises
+            levelId={practice.levelId}
+            unitId={practice.unitId}
+            lessonId={practice.lessonId}
+            exercises={group.exercises}
+            completionKeys={practice.completionKeys}
+            nextLesson={practice.nextLesson}
+            lessonStatus={practice.lessonStatus}
+            showCompletion={false}
+            initialDisplayMode="focus"
+          />
+        </div>
+      </section>
+    );
+  }
+
+  const isLastSectionOfPart =
+    activeEntry.partSectionIndex === activeEntry.part.sections.length - 1;
+
   return (
     <div id="lesson-reader" className="mt-8 space-y-4">
       <p role="status" aria-live="polite" className="sr-only">
@@ -160,12 +262,14 @@ export function LessonSections({
           onTextSizeChange={setTextSize}
           sectionPosition={safeIndex + 1}
           sectionTotal={entries.length}
+          sectionMinutes={estimateSectionMinutes(activeEntry.section.blocks)}
         />
         {grouped ? (
           <LessonPartTabs
             parts={parts}
             activePartIndex={activeEntry.partIndex}
             onSelect={(partIndex) => goTo(partStartIndexes[partIndex] ?? 0)}
+            exerciseCounts={exerciseCounts}
           />
         ) : null}
       </div>
@@ -204,6 +308,10 @@ export function LessonSections({
           onNext={() => goTo(safeIndex + 1)}
           showTranslations={showTranslations}
           textSize={textSize}
+          practice={
+            isLastSectionOfPart ? renderPractice(activeEntry.partIndex) : null
+          }
+          visitedSectionIds={visitedSet}
         />
       ) : (
         <LessonFullView
@@ -212,6 +320,7 @@ export function LessonSections({
           showTranslations={showTranslations}
           textSize={textSize}
           afterSections={afterSections}
+          renderPractice={practice ? renderPractice : undefined}
         />
       )}
     </div>

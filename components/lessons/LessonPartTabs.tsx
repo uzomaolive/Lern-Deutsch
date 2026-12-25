@@ -6,10 +6,12 @@ export function LessonPartTabs({
   parts,
   activePartIndex,
   onSelect,
+  exerciseCounts,
 }: {
   parts: LessonPart[];
   activePartIndex: number;
   onSelect: (partIndex: number) => void;
+  exerciseCounts?: Readonly<Record<number, number>>;
 }) {
   if (parts.length <= 1) return null;
 
@@ -42,6 +44,9 @@ export function LessonPartTabs({
                 </span>
                 <span className="mt-1 text-[11px] font-normal text-stone-500">
                   {part.sections.length} sub-sections
+                  {exerciseCounts?.[partIndex]
+                    ? ` · ${exerciseCounts[partIndex]} exercises`
+                    : ""}
                 </span>
               </button>
             </li>

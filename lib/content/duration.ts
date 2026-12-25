@@ -1,7 +1,24 @@
+import type { ContentBlock } from "@/content/schema";
+
 export interface LessonDurationInput {
   sections: number;
   exercises: number;
   vocab: number;
+}
+
+const BLOCK_WEIGHTS: Record<ContentBlock["type"], number> = {
+  paragraph: 1,
+  tip: 1,
+  example: 2,
+  gloss: 3,
+  table: 2,
+  "country-explorer": 3,
+};
+
+/** Rough reading time for one sub-section, shown in the reader outline. */
+export function estimateSectionMinutes(blocks: readonly ContentBlock[]): number {
+  const total = blocks.reduce((sum, block) => sum + BLOCK_WEIGHTS[block.type], 0);
+  return Math.max(1, Math.round(total * 0.8));
 }
 
 const MIN_MINUTES = 5;

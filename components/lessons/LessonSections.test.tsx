@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
+import { ProgressProvider } from "@/components/progress/ProgressProvider";
+import type { Exercise } from "@/content/schema";
 import type { LessonPart } from "@/lib/content/lesson-parts";
 import { LessonSections } from "./LessonSections";
 
@@ -138,6 +140,30 @@ describe("LessonSections", () => {
     expect(container.querySelector('[data-text-size="lg"]')).not.toBeNull();
   });
 
+  it("resumes the last viewed section for a lesson", async () => {
+    localStorage.clear();
+    window.history.replaceState(null, "", "/");
+    const { unmount } = render(
+      <ProgressProvider>
+        <LessonSections parts={parts} grouped lessonKey="a1/u1/resume" />
+      </ProgressProvider>,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: /Next sub-section: 2\./ }),
+    );
+    expect(screen.getByText("Nomen schreibt man groß.")).toBeInTheDocument();
+    unmount();
+
+    render(
+      <ProgressProvider>
+        <LessonSections parts={parts} grouped lessonKey="a1/u1/resume" />
+      </ProgressProvider>,
+    );
+    expect(
+      await screen.findByText("Nomen schreibt man groß."),
+    ).toBeInTheDocument();
+  });
+
   it("opens the section outline and moves focus to the chosen heading", async () => {
     render(<LessonSections parts={parts} grouped />);
 
@@ -164,5 +190,65 @@ describe("LessonSections", () => {
       screen.queryByRole("navigation", { name: "Lesson parts" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Ein Nomen benennt eine Person.")).toBeInTheDocument();
+  });
+
+  it("places practice at the end of the part in guided and full views", async () => {
+    localStorage.clear();
+    const exercises: Exercise[] = [
+      {
+        id: "p1",
+        type: "multiple-choice",
+        title: "Practice one",
+        instruction: "Pick one.",
+        prompt: "Prompt one",
+        options: ["A", "B"],
+        correctIndex: 0,
+      },
+      {
+        id: "p2",
+        type: "multiple-choice",
+        title: "Practice two",
+        instruction: "Pick one.",
+        prompt: "Prompt two",
+        options: ["A", "B"],
+        correctIndex: 0,
+      },
+    ];
+    const practice = {
+      levelId: "a1" as const,
+      unitId: "u1",
+      lessonId: "l1",
+      lessonStatus: "ready" as const,
+      nextLesson: null,
+      completionKeys: ["a1/u1/l1:p1", "a1/u1/l1:p2"],
+      groups: [{ partIndex: 0, exercises }],
+    };
+
+    render(
+      <ProgressProvider>
+        <LessonSections
+          parts={parts}
+          grouped
+          lessonKey="a1/u1/l1"
+          practice={practice}
+        />
+      </ProgressProvider>,
+    );
+
+    expect(screen.queryByText("Part 1 practice")).not.toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: /Next sub-section: 2\./ }),
+    );
+    expect(screen.getByText("Part 1 practice")).toBeInTheDocument();
+    expect(screen.getByText("Practice one")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "One at a time" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await userEvent.click(screen.getByRole("button", { name: "Full lesson" }));
+    expect(screen.getByText("Nomen schreibt man groß.")).toBeInTheDocument();
+    expect(screen.getByText("Part 1 practice")).toBeInTheDocument();
+    expect(screen.getByText("Practice one")).toBeInTheDocument();
   });
 });
