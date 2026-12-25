@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { repository } from "@/content";
+import { levels, repository } from "@/content";
 import { englishFor, hasTranslation } from "./headings";
 
 describe("heading translations", () => {
   it("covers every ready lesson title and section heading", () => {
-    for (const level of ["a1", "a2"] as const) {
-      const data = repository.getLevel(level)!;
+    for (const level of levels) {
+      const data = repository.getLevel(level.id)!;
       for (const unit of data.units) {
         if (!unit.lessons.some((lesson) => lesson.status === "ready")) continue;
         expect(hasTranslation(unit.title), unit.title).toBe(true);

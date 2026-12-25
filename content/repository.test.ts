@@ -46,7 +46,7 @@ describe("createRepository lookups", () => {
   });
 
   it("returns undefined for an unknown level", () => {
-    expect(repo.getLevel("b2" as never)).toBeUndefined();
+    expect(repo.getLevel("c1" as never)).toBeUndefined();
   });
 
   it("returns a unit within a level", () => {

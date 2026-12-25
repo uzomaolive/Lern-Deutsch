@@ -26,11 +26,12 @@ export default function Home() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <header className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-stone-900">
-          Lern Deutsch <span className="text-amber-700">A1-A2</span>
+          Lern Deutsch <span className="text-amber-700">A1-B1</span>
         </h1>
         <p className="mt-2 max-w-2xl text-stone-600">
-          The complete A1 and A2 course: grammar, vocabulary, and interactive
-          exercises for everyday German, work, travel, and exam preparation.
+          The complete A1 and A2 courses plus the first B1 unit: grammar,
+          vocabulary, and interactive exercises for everyday German, work,
+          travel, and exam preparation.
         </p>
       </header>
       <div className="mb-6 grid gap-4 sm:grid-cols-2">

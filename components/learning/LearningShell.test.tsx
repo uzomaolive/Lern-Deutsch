@@ -59,7 +59,7 @@ describe("LearningShell", () => {
       within(sidebar).getByRole("group", { name: "Course level" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Page content")).toBeInTheDocument();
-    expect(screen.getByText("A1 and A2 courses")).toBeInTheDocument();
+    expect(screen.getByText("A1 course")).toBeInTheDocument();
 
     const mobileShortcuts = screen.getByRole("navigation", {
       name: "Mobile learning shortcuts",

@@ -182,13 +182,22 @@ describe("site search index", () => {
       stats.rawVocabulary - stats.vocabulary,
     );
     expect(
-      stats.byLevel.a1.lessons + stats.byLevel.a2.lessons,
+      stats.byLevel.a1.lessons +
+        stats.byLevel.a2.lessons +
+        stats.byLevel.b1.lessons +
+        stats.byLevel.b2.lessons,
     ).toBe(stats.lessons);
     expect(
-      stats.byLevel.a1.vocabulary + stats.byLevel.a2.vocabulary,
+      stats.byLevel.a1.vocabulary +
+        stats.byLevel.a2.vocabulary +
+        stats.byLevel.b1.vocabulary +
+        stats.byLevel.b2.vocabulary,
     ).toBe(stats.vocabulary);
     expect(
-      stats.byLevel.a1.grammar + stats.byLevel.a2.grammar,
+      stats.byLevel.a1.grammar +
+        stats.byLevel.a2.grammar +
+        stats.byLevel.b1.grammar +
+        stats.byLevel.b2.grammar,
     ).toBe(stats.grammar);
   });
 });

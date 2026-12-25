@@ -41,9 +41,11 @@ const TYPE_BADGE: Record<SearchResultType, string> = {
   grammar: "border-amber-500 bg-amber-100 text-amber-950",
 };
 
-const LEVEL_BADGE: Record<"A1" | "A2", string> = {
+const LEVEL_BADGE: Record<"A1" | "A2" | "B1" | "B2", string> = {
   A1: "border-amber-300 bg-amber-100 text-amber-950",
   A2: "border-stone-800 bg-stone-800 text-stone-50",
+  B1: "border-amber-300 bg-amber-50 text-amber-900",
+  B2: "border-stone-300 bg-stone-100 text-stone-700",
 };
 
 const PAGE_SIZE = 40;

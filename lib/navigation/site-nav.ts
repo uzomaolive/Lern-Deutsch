@@ -37,11 +37,12 @@ export const siteNavGroups: SiteNavGroup[] = [
     columns: [
       {
         title: "Courses",
-        intro: "A1 and A2, step by step",
+        intro: "A1, A2, and the B1 pilot",
         icon: "book",
         items: [
           { label: "A1 Course", href: "/#level-a1" },
           { label: "A2 Course", href: "/#level-a2" },
+          { label: "B1 Pilot Unit", href: "/#level-b1" },
           { label: "Full course map", href: "/" },
         ],
       },
@@ -94,7 +95,7 @@ export const siteNavGroups: SiteNavGroup[] = [
         ],
       },
     ],
-    footer: { label: "Browse all A1 and A2 lessons", href: "/" },
+    footer: { label: "Browse all A1 to B1 lessons", href: "/" },
   },
   {
     label: "Tools & Guides",

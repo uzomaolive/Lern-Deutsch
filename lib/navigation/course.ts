@@ -1,6 +1,6 @@
 import type { LevelId } from "@/content/schema";
 
-export type CefrLevelId = LevelId | "b1" | "b2";
+export type CefrLevelId = LevelId;
 
 export type SidebarLessonStatus = "ready" | "planned";
 
@@ -28,7 +28,6 @@ export interface SidebarLevel {
 export interface CefrLevelOption {
   id: CefrLevelId;
   label: string;
-  available: boolean;
 }
 
 export interface CurrentLessonLocation {
@@ -57,11 +56,15 @@ export interface LearningShortcut {
 }
 
 export const CEFR_LEVELS: readonly CefrLevelOption[] = [
-  { id: "a1", label: "A1", available: true },
-  { id: "a2", label: "A2", available: true },
-  { id: "b1", label: "B1", available: false },
-  { id: "b2", label: "B2", available: false },
+  { id: "a1", label: "A1" },
+  { id: "a2", label: "A2" },
+  { id: "b1", label: "B1" },
+  { id: "b2", label: "B2" },
 ];
+
+export function isLevelId(value: string): value is LevelId {
+  return value === "a1" || value === "a2" || value === "b1" || value === "b2";
+}
 
 export const LEARNING_SHORTCUTS: readonly LearningShortcut[] = [
   {
@@ -84,7 +87,7 @@ export function parseLessonPath(pathname: string): {
   const match = /^\/l\/([^/]+)\/([^/]+)\/([^/]+)\/?$/.exec(pathname);
   if (!match) return null;
   const [, levelId, unitId, lessonId] = match;
-  if (levelId !== "a1" && levelId !== "a2") return null;
+  if (!isLevelId(levelId)) return null;
   return { levelId, unitId, lessonId };
 }
 

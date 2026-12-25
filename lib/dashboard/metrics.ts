@@ -65,15 +65,21 @@ function average(values: number[]): number {
   return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
 }
 
+function emptyLevelSummary(): LevelProgressSummary {
+  return { total: 0, completed: 0, remaining: 0, percent: 0, mastered: 0 };
+}
+
 export function computeDashboardMetrics(
   levels: readonly DashboardLevel[],
   state: ProgressState,
   today: string,
 ): DashboardMetrics {
-  const summaries = {
-    a1: { total: 0, completed: 0, remaining: 0, percent: 0, mastered: 0 },
-    a2: { total: 0, completed: 0, remaining: 0, percent: 0, mastered: 0 },
-  } as Record<LevelId, LevelProgressSummary>;
+  const summaries: Record<LevelId, LevelProgressSummary> = {
+    a1: emptyLevelSummary(),
+    a2: emptyLevelSummary(),
+    b1: emptyLevelSummary(),
+    b2: emptyLevelSummary(),
+  };
   const weakest: WeakUnit[] = [];
 
   for (const level of levels) {

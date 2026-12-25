@@ -7,6 +7,7 @@ import { LessonSections } from "@/components/lessons/LessonSections";
 import { LessonSummary } from "@/components/lessons/LessonSummary";
 import { LessonVocabulary } from "@/components/lessons/LessonVocabulary";
 import { repository } from "@/content";
+import type { LevelId } from "@/content/schema";
 import { estimateLessonMinutes } from "@/lib/content/duration";
 import { distributeExercisesByPart } from "@/lib/content/exercise-distribution";
 import { getLessonReaderParts } from "@/lib/content/lesson-parts";
@@ -33,7 +34,7 @@ export async function generateMetadata({
 }: LessonPageProps): Promise<Metadata> {
   const { level: levelId, unit: unitId, lesson: lessonId } = await params;
   const lesson = repository.getLesson(
-    levelId as "a1" | "a2",
+    levelId as LevelId,
     unitId,
     lessonId,
   );
@@ -43,7 +44,7 @@ export async function generateMetadata({
 
 export default async function LessonPage({ params }: LessonPageProps) {
   const { level: levelId, unit: unitId, lesson: lessonId } = await params;
-  const level = repository.getLevel(levelId as "a1" | "a2");
+  const level = repository.getLevel(levelId as LevelId);
   if (!level) notFound();
   const unit = repository.getUnit(level.id, unitId);
   if (!unit) notFound();
