@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { ContentBlocks } from "@/components/lessons/blocks";
 import type { LessonPart, LessonPartSection } from "@/lib/content/lesson-parts";
 import { LessonOutline } from "./LessonOutline";
@@ -30,6 +31,8 @@ export function LessonGuidedSection({
   onNext,
   showTranslations,
   textSize,
+  practice,
+  visitedSectionIds,
 }: {
   part: LessonPart;
   section: LessonPartSection;
@@ -47,6 +50,8 @@ export function LessonGuidedSection({
   onNext: () => void;
   showTranslations: boolean;
   textSize: LessonTextSize;
+  practice?: ReactNode;
+  visitedSectionIds?: ReadonlySet<string>;
 }) {
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-4 sm:p-6">
@@ -56,6 +61,7 @@ export function LessonGuidedSection({
         open={outlineOpen}
         onToggle={onToggleOutline}
         onSelect={onSelectOutline}
+        visitedSectionIds={visitedSectionIds}
       />
 
       <div className="mt-4 border-t border-stone-200 pt-5">
@@ -103,6 +109,8 @@ export function LessonGuidedSection({
             showTranslations={showTranslations}
           />
         </div>
+
+        {practice}
 
         <nav
           aria-label="Sub-section navigation"

@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { VocabTable } from "@/components/lessons/VocabTable";
-import { LessonExercises } from "@/components/lessons/LessonExercises";
 import { LessonHeader } from "@/components/lessons/LessonHeader";
 import { LessonNotes } from "@/components/lessons/LessonNotes";
 import { LessonSections } from "@/components/lessons/LessonSections";
+import { LessonSummary } from "@/components/lessons/LessonSummary";
+import { LessonVocabulary } from "@/components/lessons/LessonVocabulary";
 import { repository } from "@/content";
 import { estimateLessonMinutes } from "@/lib/content/duration";
+import { distributeExercisesByPart } from "@/lib/content/exercise-distribution";
 import { getLessonReaderParts } from "@/lib/content/lesson-parts";
+import {
+  countVocabImportance,
+  resolveLessonVocabulary,
+} from "@/lib/content/vocabulary";
 import { englishFor } from "@/lib/i18n/headings";
 
 interface LessonPageProps {
@@ -73,14 +78,54 @@ export default async function LessonPage({ params }: LessonPageProps) {
     exercises: lesson.exercises.length,
     vocab: lesson.vocab.length,
   });
+  const vocabulary = resolveLessonVocabulary(
+    lesson.vocab,
+    lesson.vocabMeta,
+    lesson.sections,
+  );
+  const vocabCounts = countVocabImportance(vocabulary);
+  const totalSections = reader.parts.reduce(
+    (total, part) => total + part.sections.length,
+    0,
+  );
+  const exerciseKeys = lesson.exercises.map((exercise) =>
+    repository.exerciseKey(level.id, unit.id, lesson.id, exercise.id),
+  );
+  const distributed = distributeExercisesByPart(
+    lesson.exercises,
+    reader.parts,
+  );
+  const practice =
+    lesson.exercises.length > 0
+      ? {
+          levelId: level.id,
+          unitId: unit.id,
+          lessonId: lesson.id,
+          lessonStatus: lesson.status,
+          nextLesson,
+          completionKeys: exerciseKeys,
+          groups: distributed,
+        }
+      : undefined;
+  const exerciseSummaryItems = lesson.exercises.map((exercise, index) => ({
+    key: exerciseKeys[index],
+    title: exercise.title,
+    type: exercise.type,
+  }));
+  const flashcardKeys = lesson.exercises.flatMap((exercise) => {
+    if (exercise.type !== "flashcard") return [];
+    const exerciseKey = repository.exerciseKey(
+      level.id,
+      unit.id,
+      lesson.id,
+      exercise.id,
+    );
+    return exercise.items.map((_, index) => `${exerciseKey}:${index}`);
+  });
   const afterSections =
     lesson.vocab.length > 0
       ? { href: "#vocabulary", label: "Vocabulary" }
-      : lesson.exercises.length > 0
-        ? { href: "#exercises", label: "Exercises" }
-        : nextLesson
-          ? { href: nextLesson.href, label: `Next lesson: ${nextLesson.title}` }
-          : null;
+      : { href: "#summary", label: "Lesson summary" };
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
@@ -104,6 +149,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
           parts={reader.parts}
           grouped={reader.grouped}
           afterSections={afterSections}
+          lessonKey={lessonKey}
+          practice={practice}
         />
       ) : null}
 
@@ -122,7 +169,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
               <span>
                 Show vocabulary ({lesson.vocab.length}{" "}
-                {lesson.vocab.length === 1 ? "word" : "words"})
+                {lesson.vocab.length === 1 ? "word" : "words"}:{" "}
+                {vocabCounts.essential} essential, {vocabCounts.useful} useful,{" "}
+                {vocabCounts.additional} additional)
               </span>
               <span
                 aria-hidden="true"
@@ -132,27 +181,22 @@ export default async function LessonPage({ params }: LessonPageProps) {
               </span>
             </summary>
             <div className="border-t border-stone-200 p-4">
-              <VocabTable items={lesson.vocab} groups={lesson.vocabGroups} />
+              <LessonVocabulary items={vocabulary} />
             </div>
           </details>
         </section>
       ) : null}
 
-      {lesson.exercises.length > 0 ? (
-        <section className="mt-10 scroll-mt-24 space-y-6" id="exercises">
-          <h2 className="text-xl font-semibold text-stone-900">Exercises</h2>
-          <LessonExercises
-            levelId={level.id}
-            unitId={unit.id}
-            lessonId={lesson.id}
-            exercises={lesson.exercises}
-            nextLesson={nextLesson}
-            lessonStatus={lesson.status}
-          />
-        </section>
-      ) : null}
-
       <LessonNotes key={lessonKey} lessonKey={lessonKey} />
+
+      <LessonSummary
+        key={`summary:${lessonKey}`}
+        lessonKey={lessonKey}
+        totalSections={totalSections}
+        exerciseItems={exerciseSummaryItems}
+        flashcardKeys={flashcardKeys}
+        nextLesson={nextLesson}
+      />
 
       {nextLesson ? (
         <nav aria-label="Next lesson" className="mt-10">

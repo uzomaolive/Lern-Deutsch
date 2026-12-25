@@ -105,28 +105,24 @@ export function LessonHeader({
       ) : null}
       <p className="mt-3 text-base leading-relaxed text-stone-600">{summary}</p>
 
-      {vocabCount > 0 || exerciseCount > 0 ? (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {vocabCount > 0 ? (
-            <Link
-              href="#vocabulary"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-            >
-              Vocabulary ({vocabCount})
-              <span aria-hidden="true">↓</span>
-            </Link>
-          ) : null}
-          {exerciseCount > 0 ? (
-            <Link
-              href="#exercises"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-            >
-              Exercises ({exerciseCount})
-              <span aria-hidden="true">↓</span>
-            </Link>
-          ) : null}
-        </div>
-      ) : null}
+      <div className="mt-4 flex flex-wrap gap-2">
+        {vocabCount > 0 ? (
+          <Link
+            href="#vocabulary"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          >
+            Vocabulary ({vocabCount})
+            <span aria-hidden="true">↓</span>
+          </Link>
+        ) : null}
+        <Link
+          href="#summary"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+        >
+          Lesson summary
+          <span aria-hidden="true">↓</span>
+        </Link>
+      </div>
     </header>
   );
 }

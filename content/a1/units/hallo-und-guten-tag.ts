@@ -1420,6 +1420,78 @@ export const halloUndGutenTag: Lesson = {
     { id: "hallo-willkommen", de: "Willkommen!", en: "Welcome!", part: "phrase", phrase: true, audio: true },
     { id: "hallo-geburtstag", de: "der Geburtstag", en: "the birthday", part: "noun m.", plural: "die Geburtstage", audio: true },
   ],
+  vocabMeta: {
+    "hallo-gruss": {
+      importance: "essential",
+      example: "Ein freundlicher Gruß.",
+      exampleEn: "A friendly greeting.",
+      pronunciation: "dair groos",
+    },
+    "hallo-hallo": {
+      importance: "essential",
+      example: "Hallo, Anna!",
+      exampleEn: "Hello, Anna!",
+    },
+    "hallo-guten-morgen": {
+      importance: "essential",
+      example: "Guten Morgen, Frau Weber!",
+      exampleEn: "Good morning, Mrs Weber!",
+      pronunciation: "GOO-ten MOR-gen",
+    },
+    "hallo-guten-tag": {
+      importance: "essential",
+      example: "Guten Tag, Herr Braun!",
+      exampleEn: "Good day, Mr Braun!",
+      pronunciation: "GOO-ten tahk",
+    },
+    "hallo-guten-abend": {
+      importance: "essential",
+      example: "Guten Abend, Frau Müller!",
+      exampleEn: "Good evening, Mrs Müller!",
+      pronunciation: "GOO-ten AH-bent",
+    },
+    "hallo-tschuss": {
+      importance: "essential",
+      example: "Tschüss, bis morgen!",
+      exampleEn: "Bye, see you tomorrow!",
+      pronunciation: "tschuess",
+    },
+    "hallo-auf-wiedersehen": {
+      importance: "essential",
+      example: "Auf Wiedersehen, Frau Weber!",
+      exampleEn: "Goodbye, Mrs Weber!",
+      pronunciation: "owf VEE-der-zay-en",
+    },
+    "hallo-wie-geht-es-dir": {
+      importance: "useful",
+      example: "Hallo Anna! Wie geht es dir?",
+      exampleEn: "Hello Anna! How are you?",
+    },
+    "hallo-wie-heissen-sie": {
+      importance: "useful",
+      example: "Guten Tag! Wie heißen Sie?",
+      exampleEn: "Good day! What is your name?",
+    },
+    "hallo-ich-heisse": {
+      importance: "useful",
+      example: "Ich heiße Anna.",
+      exampleEn: "My name is Anna.",
+    },
+    "hallo-freut-mich": {
+      importance: "useful",
+      example: "Freut mich! Ich heiße Anna.",
+      exampleEn: "Nice to meet you! My name is Anna.",
+    },
+    "hallo-bis-morgen": {
+      importance: "useful",
+      example: "Tschüss, bis morgen!",
+      exampleEn: "Bye, see you tomorrow!",
+    },
+    "hallo-moin": { importance: "additional" },
+    "hallo-servus": { importance: "additional" },
+    "hallo-gruess-gott": { importance: "additional" },
+    "hallo-gruezi": { importance: "additional" },
+  },
   exercises: [
     mc("hg01", "Übung 1: Was heißt Begrüßung?", "Choose the correct English meaning.", "Which German word means 'the greeting'?", ["die Verabschiedung", "die Begrüßung", "der Nachbar"], 1, "EN: Die Begrüßung means the greeting. Die Verabschiedung means the farewell, and der Nachbar means the neighbor. The verb grüßen means to greet. DE: Die Begrüßung ist der Gruß beim Treffen. Die Verabschiedung ist der Abschied, und der Nachbar ist eine Person, die nebenan wohnt. Das Verb grüßen bedeutet, jemanden zu begrüßen."),
     mc("hg02", "Übung 2: Am Morgen", "Choose the greeting for the situation.", "It is 8:30 a.m. and you meet your neighbor. What do you say?", ["Guten Abend!", "Gute Nacht!", "Guten Morgen!"], 2, "EN: Guten Morgen is the morning greeting, used until about 11 a.m. Guten Abend is for the evening, and Gute Nacht is only for going to bed. DE: Guten Morgen ist die Begrüßung am Morgen, etwa bis 11 Uhr. Guten Abend verwendet man am Abend, und Gute Nacht sagt man nur, wenn man ins Bett geht."),

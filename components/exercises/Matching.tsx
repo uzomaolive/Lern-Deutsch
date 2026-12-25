@@ -142,6 +142,13 @@ export function Matching({ exercise, savedAnswer, onResult }: MatchingProps) {
         return (
           <FeedbackBanner
             kind={kind}
+            correctText={
+              kind === "wrong"
+                ? pairs
+                    .map(([leftItem, rightItem]) => `${leftItem} = ${rightItem}`)
+                    .join(" · ")
+                : undefined
+            }
             explainCorrect={exercise.explainCorrect}
             explainWrong={exercise.explainWrong}
             explain={exercise.explain}

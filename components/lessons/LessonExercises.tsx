@@ -44,6 +44,12 @@ interface LessonExercisesProps {
   exercises: Exercise[];
   nextLesson: NextLesson | null;
   lessonStatus: LessonStatus;
+  /** Keys for the whole lesson when this block only renders one practice group. */
+  completionKeys?: string[];
+  /** Hide the lesson completion banner for non-final practice groups. */
+  showCompletion?: boolean;
+  /** Practice groups default to focused, one-at-a-time work. */
+  initialDisplayMode?: ExerciseDisplayMode;
 }
 
 export function LessonExercises({
@@ -53,17 +59,21 @@ export function LessonExercises({
   exercises,
   nextLesson,
   lessonStatus,
+  completionKeys,
+  showCompletion = true,
+  initialDisplayMode = "list",
 }: LessonExercisesProps) {
   const { state, recordExercise, recordFlashcard } = useProgress();
   const mounted = useMounted();
   const [activeSet, setActiveSet] = useState(0);
-  const [displayMode, setDisplayMode] = useState<ExerciseDisplayMode>("list");
+  const [displayMode, setDisplayMode] =
+    useState<ExerciseDisplayMode>(initialDisplayMode);
   const [focusIndex, setFocusIndex] = useState(0);
 
   const keys = exercises.map((exercise) =>
     repository.exerciseKey(levelId, unitId, lessonId, exercise.id),
   );
-  const completed = isLessonCompleted(state, keys);
+  const completed = isLessonCompleted(state, completionKeys ?? keys);
   const practiceSets = buildPracticeSets(exercises);
   const safeSetIndex = Math.min(activeSet, Math.max(0, practiceSets.length - 1));
   const currentSet = practiceSets[safeSetIndex] ?? [];
@@ -161,7 +171,7 @@ export function LessonExercises({
         </div>
       ) : null}
 
-      {mounted && lessonStatus === "ready" && completed ? (
+      {mounted && showCompletion && lessonStatus === "ready" && completed ? (
         <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-5">
           <p className="text-lg font-semibold text-emerald-900">
             Lesson complete! Alle Übungen geschafft.
